@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
 
   // Every page is a folder with an index.html, which is how GitHub Pages likes its addresses.
   trailingSlash: true,
+
+  // Next.js can stop a build to hand an upgrade to an AI helper. This switches that off: upgrades
+  // arrive as tested pull requests instead.
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;
