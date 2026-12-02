@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CodeIcon, GithubLogoIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import Link from "next/link";
+import { CodeIcon, GithubLogoIcon, MapTrifoldIcon, ShieldCheckIcon } from "@phosphor-icons/react";
 import type { Session } from "@/data/schedule";
 import { occurrences } from "@/lib/sessions";
 import WelcomeAgain from "@/components/chrome/WelcomeAgain";
@@ -18,6 +19,8 @@ interface StatusBarProps {
   source: { label: string; short: string; href: string; home: { label: string; short: string; href: string } };
   /** The button that opens the welcome again. */
   welcome: { label: string; short: string };
+  /** The never-lost page: every door of the site on one page. */
+  lost: { href: string; door: string; label: string };
 }
 
 const TICK = 30_000;
@@ -31,10 +34,11 @@ const serverNow = () => null;
 /**
  * The thin bar fixed at the foot of every page, like the status line of a
  * trading screen: the next scheduled session in the visitor's own time (or the
- * one scheduled now, and until when), the risk line, his home on GitHub and
- * this site's source there. It says what is scheduled, never that a stream is live.
+ * one scheduled now, and until when), the welcome, the risk line, the never-lost
+ * page, his home on GitHub and this site's source there. It says what is
+ * scheduled, never that a stream is live.
  */
-export default function StatusBar({ sessions, days, zone, posted, words, source, welcome }: StatusBarProps) {
+export default function StatusBar({ sessions, days, zone, posted, words, source, welcome, lost }: StatusBarProps) {
   const now = useSyncExternalStore(subscribe, clientNow, serverNow);
   /* Days and times in the page's language: Spanish on /es/, the visitor's own otherwise. */
   const dateLocale = useLocale() === "es" ? "es" : undefined;
@@ -70,6 +74,10 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
         <ShieldCheckIcon weight="duotone" aria-hidden="true" />
         <span className="status-risk-word">{words.risk}</span>
       </button>
+      <Link href={lost.href} className="status-link status-lost" title={lost.label} aria-label={lost.label}>
+        <MapTrifoldIcon weight="duotone" aria-hidden="true" />
+        <span className="status-source-word">{lost.door}</span>
+      </Link>
       <a href={source.home.href} rel="noopener noreferrer" className="status-link" title={source.home.label} aria-label={source.home.label}>
         <GithubLogoIcon weight="duotone" aria-hidden="true" />
         <span className="status-source-word">{source.home.short}</span>

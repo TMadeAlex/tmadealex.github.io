@@ -67,6 +67,27 @@ export interface ShareCard {
   alt: string;
 }
 
+/**
+ * The never-lost page: every door of the site on one page. It has an address of its own and a
+ * door in the menu, and a wrong address opens onto it too (with notFound's words on top).
+ */
+export interface Lost {
+  href: string;
+  /** The menu's word, and the fuller words a screen reader and a tooltip say. */
+  door: string;
+  doorLabel: string;
+  kicker: string;
+  title: string;
+  line: string;
+  /** Said under notFound.line when the address was wrong. */
+  wrong: string;
+  /** The four pages, each drawn as a box with its address over it, and one line each. */
+  pages: { title: string; home: string; trading: string; photography: string; contact: string };
+  his: { title: string; intro: string };
+  behind: { title: string; intro: string };
+  always: { title: string; intro: string };
+}
+
 export interface Site {
   name: string;
   /** The site's own address, so a shared link's preview can name its picture in full. */
@@ -109,6 +130,7 @@ export interface Site {
     gift: { line: string; by?: { name: string; href: string } };
   };
   notFound: { kicker: string; title: string; line: string; back: string; box: string };
+  lost: Lost;
   footer: { lines: string[] };
   ui: {
     skip: string;
@@ -355,6 +377,42 @@ export const site: Site = {
     back: "Go to the front page",
     /* The label over the empty session box drawn under it. */
     box: "Out of hours",
+  },
+
+  /*
+   * The never-lost page. It lists every door of this site: the four pages, his own pages
+   * elsewhere, his home on GitHub, and the three windows that open from any page. It lives at
+   * /lost/ ("Lost?" in the menu, the phone menu, the status bar and the end note), and a wrong
+   * address shows it too, under the words of notFound above. The lines about his pages say only
+   * what those pages hold; nothing here is his words.
+   */
+  lost: {
+    href: "/lost/",
+    door: "Lost?",
+    doorLabel: "Lost? Every door of this site, on one page",
+    kicker: "Lost?",
+    title: "You are never lost here",
+    line: "Every door of this site is on this one page.",
+    wrong: "You are not lost. Every door of this site is just below.",
+    pages: {
+      title: "The pages of this site",
+      home: "The front page, from the top.",
+      trading: "His sessions, the names from his streams, his figures.",
+      photography: "His story in his own words, and his personal work.",
+      contact: "Links only, each to a page of his own.",
+    },
+    his: {
+      title: "His own pages",
+      intro: "Each one opens a page of his own, away from this site.",
+    },
+    behind: {
+      title: "Behind this site",
+      intro: "His home on GitHub, this site's source, and the record of every change made to it.",
+    },
+    always: {
+      title: "On every page",
+      intro: "Three windows that open from any page: the ways to support him, the welcome, and the risk note.",
+    },
   },
 
   /* The foot of every page. */

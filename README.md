@@ -18,7 +18,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact. A fifth address, [`/lost/`](https://tmadealex.github.io/lost/), lists every door of the site on one page (*Lost?* in the menu and in the bar at the foot of every page); a wrong address opens onto the same page, so nobody is left lost.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** TMade Alex. A member of his community set it up as a gift. Every page says so near its top, and says that Alex decides what stays.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. Everything below is how the site works and who holds the keys. None of it needs doing.
 
@@ -30,7 +30,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 
 | To change | Open this file |
 | --- | --- |
-| The name, the gift line, the menu, the colours, the footer, the small words on buttons, and the three switches | [`src/data/site.ts`](./src/data/site.ts) |
+| The name, the gift line, the menu, the colours, the footer, the never-lost page (`lost`) and the words for a wrong address (`notFound`), the small words on buttons, and the three switches | [`src/data/site.ts`](./src/data/site.ts) |
 | The front page | [`src/data/home.ts`](./src/data/home.ts) |
 | When he streams (in Eastern time; the site shows each visitor their own time) | [`src/data/schedule.ts`](./src/data/schedule.ts) |
 | The trading page: the sessions, the names used on stream, the figures, the risk note | [`src/data/trading.ts`](./src/data/trading.ts) |
@@ -161,11 +161,11 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | Path | What it holds |
 | --- | --- |
 | [`src/data/`](./src/data) | Every word and setting |
-| [`src/app/`](./src/app) | The pages: `/`, `/trading/`, `/photography/`, `/contact/` and the page for a wrong address |
-| [`src/components/`](./src/components) | The menu and the status bar (`chrome/`), the front page's layers (`home/`), the trading desk (`trading/`), the lens and the film roll (`photo/`), the candles, crosshair and cursor (`fx/`), the contact sheet and viewer, the support window |
+| [`src/app/`](./src/app) | The pages: `/`, `/trading/`, `/photography/`, `/contact/`, `/lost/` (every door on one page) and the page for a wrong address, which shows the same view |
+| [`src/components/`](./src/components) | The menu and the status bar (`chrome/`), the front page's layers (`home/`), the trading desk (`trading/`), the lens and the film roll (`photo/`), the candles, crosshair and cursor (`fx/`), the contact sheet and viewer, the support window, the never-lost page's three buttons (`lost/`) |
 | [`src/lib/sessions.ts`](./src/lib/sessions.ts) | Turns his posted Eastern times into each visitor's own time, with the browser's own clock |
 | [`src/app/globals.css`](./src/app/globals.css) | The look. Every colour is mixed from the six values in `site.ts`: night first, and morning, a misty teal that is never plain white |
-| [`src/styles/`](./src/styles) | The menu, the front page, the trading desk, the photography page, and what moves (`motion.css`, PARTY_MODE included) |
+| [`src/styles/`](./src/styles) | The menu (`chrome.css` lists what the bar shows at each screen width), the front page, the trading desk, the photography page, the never-lost page (`lost.css`), and what moves (`motion.css`, PARTY_MODE included) |
 | [`src/lib/look.ts`](./src/lib/look.ts) | Night, morning and PARTY_MODE: set before the page is drawn, so it never flashes the wrong look |
 | [`scripts/check-links.py`](./scripts/check-links.py) | The link check, in plain Python |
 | [`scripts/make-share-cards.py`](./scripts/make-share-cards.py) | Draws the picture each page shows when its link is shared, and the phone icons, into [`public/social/`](./public/social) (`npm run build`, then `npm run share-cards`, then commit them) |

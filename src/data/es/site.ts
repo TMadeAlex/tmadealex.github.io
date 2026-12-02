@@ -153,6 +153,35 @@ export const site: Site = {
     box: "Fuera de horario",
   },
 
+  lost: {
+    ...en.lost,
+    door: "¿Te perdiste?",
+    doorLabel: "¿Te perdiste? Todas las puertas de este sitio, en una página",
+    kicker: "¿Te perdiste?",
+    title: "Aquí nunca te pierdes",
+    line: "Todas las puertas de este sitio están en esta página.",
+    wrong: "No te perdiste. Todas las puertas de este sitio están aquí abajo.",
+    pages: {
+      title: "Las páginas de este sitio",
+      home: "La página principal, desde arriba.",
+      trading: "Sus sesiones, los nombres de sus streams, sus cifras.",
+      photography: "Su historia en sus propias palabras, y su obra personal.",
+      contact: "Solo enlaces, cada uno a una página suya.",
+    },
+    his: {
+      title: "Sus propias páginas",
+      intro: "Cada una abre una página suya, fuera de este sitio.",
+    },
+    behind: {
+      title: "Detrás de este sitio",
+      intro: "Su casa en GitHub, el código de este sitio y el registro de cada cambio que se le ha hecho.",
+    },
+    always: {
+      title: "En cada página",
+      intro: "Tres ventanas que se abren desde cualquier página: las formas de apoyarlo, la bienvenida y la nota de riesgo.",
+    },
+  },
+
   footer: {
     lines: [
       "Cada cifra y cita aquí es de TMade Alex, de sus páginas públicas, leídas el 23 de noviembre de 2026, y enlaza a donde se leyó. Sus citas quedan en inglés, como él las dijo, con una traducción debajo; las de videos son como las imprimen los subtítulos automáticos de YouTube.",
