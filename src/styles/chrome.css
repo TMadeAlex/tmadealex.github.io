@@ -335,13 +335,50 @@
     width: 2.5rem;
   }
 
-  @media (min-width: 30rem) {
+  @media (min-width: 32rem) {
     .support-open-word {
       display: inline;
     }
   }
 
-  @media (min-width: 60rem) {
+  /*
+   * What the bar shows, by width. Every step was measured in English and in Spanish, on every
+   * page, so the row never runs past its frame: before, the Support button slid off the right
+   * edge of the screen at some widths, and on a narrow phone the menu button did. No word in
+   * the bar wraps. The page's column is 80rem at most; from 80rem the bar may take a little
+   * more room than the column, evenly on both sides, so that every word fits.
+   *
+   *   under 23rem   the name, the language, Support, the menu button (the look is in the panel)
+   *   23rem         the look
+   *   27rem         the home mark, and the language's two letters
+   *   32rem         the word "Support"
+   *   under 72rem   all of these with the menu button and its panel
+   *   72rem         the pages, Explore, GitHub, the language, the look, Support
+   *   80rem         the PARTY_MODE button
+   *   88rem         the word "GitHub"
+   *   92rem         the word "PARTY_MODE"
+   *   100rem        the name of the page you are on, beside the home mark
+   */
+  .nav-pill,
+  .nav-brand-here,
+  .support-open {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 26.99rem) {
+    .nav-brand-home,
+    .lang-word {
+      display: none;
+    }
+  }
+
+  @media (max-width: 22.99rem) {
+    .nav-tools .look-toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 72rem) {
     .nav-pages {
       display: flex;
     }
@@ -351,13 +388,16 @@
     }
   }
 
-  @media (min-width: 74rem) {
-    .nav-brand-here {
-      display: inline;
+  /* A little less air in each pill until the bar has room to spare. */
+  @media (min-width: 72rem) and (max-width: 91.99rem) {
+    .nav-pill {
+      padding-inline: 0.6rem;
     }
+  }
 
-    .nav-source-word {
-      display: inline;
+  @media (min-width: 80rem) {
+    .nav-bar .nav-inner {
+      max-width: 96rem;
     }
 
     .nav-party-wide {
@@ -365,9 +405,25 @@
     }
   }
 
-  @media (max-width: 73.99rem) {
+  @media (min-width: 88rem) {
+    .nav-source-word {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 91.99rem) {
     .nav-tools .party-word {
       display: none;
+    }
+  }
+
+  @media (min-width: 100rem) {
+    .nav-bar .nav-inner {
+      max-width: 100rem;
+    }
+
+    .nav-brand-here {
+      display: inline;
     }
   }
 
