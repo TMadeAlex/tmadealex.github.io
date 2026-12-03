@@ -6,23 +6,31 @@
 
 import { trading as en } from "../trading";
 
-const heard = [
-  "Oído en su stream de Nueva York del 19 de noviembre",
-  "Un nombre usado en la Asia Session de su canal",
-  "Entrevista ALPHAS",
-  "Entrevista ALPHAS",
-  "Su Instagram",
-  "Entrevista ALPHAS",
-];
-
-const lines = [
-  "Es parte de la estrategia lunchbox, ¿verdad?",
-  "Así que seguimos dentro de Sushi Box.",
-  "La número dos es operar con VWAP.",
-  "Dejé de intentar atrapar reversiones. Estoy operando continuaciones.",
-  "un trade hermoso desde el PO3 de las 10 AM, confirmado con orderflow.",
-  "Soy de los que van por base hits.",
-];
+/*
+ * Cada nombre por su `id` (en ../trading.ts): dónde se oye y la traducción de su línea. Un nombre
+ * sin línea pública todavía (Breakfast Box) lleva `note` en vez de traducción.
+ */
+const names: Record<string, { heard: string; translation?: string; note?: string }> = {
+  lunchbox: {
+    heard: "Oído en su stream de Nueva York del 19 de noviembre",
+    translation: "Es parte de la estrategia lunchbox, ¿verdad?",
+  },
+  "sushi-box": {
+    heard: "Un nombre usado en la Asia Session de su canal",
+    translation: "Así que seguimos dentro de Sushi Box.",
+  },
+  "breakfast-box": {
+    heard: "Un nombre de su comunidad",
+    note: "Ninguna página pública suya leída hasta ahora lo nombra, así que aquí no hay cita. Su propia línea queda guardada para él.",
+  },
+  vwap: { heard: "Entrevista ALPHAS", translation: "La número dos es operar con VWAP." },
+  continuations: {
+    heard: "Entrevista ALPHAS",
+    translation: "Dejé de intentar atrapar reversiones. Estoy operando continuaciones.",
+  },
+  po3: { heard: "Su Instagram", translation: "un trade hermoso desde el PO3 de las 10 AM, confirmado con orderflow." },
+  "base-hits": { heard: "Entrevista ALPHAS", translation: "Soy de los que van por base hits." },
+};
 
 export const trading: typeof en = {
   ...en,
@@ -96,7 +104,7 @@ export const trading: typeof en = {
     ...en.names,
     title: "Nombres que oirás en el stream",
     text: "Sus streams tienen sus propias palabras. Esta página solo las nombra. Lo que significan se enseña en vivo en YouTube y en TRADERMADE.",
-    list: en.names.list.map((entry, i) => ({ ...entry, heard: heard[i], translation: lines[i] })),
+    list: en.names.list.map((entry) => ({ ...entry, ...names[entry.id] })),
   },
 
   host: {

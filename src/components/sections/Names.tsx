@@ -16,12 +16,13 @@ export default function Names() {
           <li key={entry.id} className="name-card">
             <p className="name-heard">{entry.heard}</p>
             <p className="name-word">{entry.name}</p>
-            <p className="name-line">
-              “{entry.line}”
-            </p>
-            <p className="name-cite">
-              <Cite {...entry.cite} />
-            </p>
+            {entry.line ? <p className="name-line">“{entry.line}”</p> : null}
+            {entry.note ? <p className="name-note">{entry.note}</p> : null}
+            {entry.cite ? (
+              <p className="name-cite">
+                <Cite {...entry.cite} />
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

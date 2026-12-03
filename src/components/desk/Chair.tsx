@@ -287,13 +287,20 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
                     <li key={entry.id} className="chair-name">
                       <p className="chair-name-title">{entry.name}</p>
                       <p className="chair-name-heard">{entry.heard}</p>
-                      <p className="chair-name-line" lang="en">
-                        “{entry.line}”
-                      </p>
-                      <Translation text={entry.translation} />
-                      <p className="chair-name-cite">
-                        <Cite {...entry.cite} />
-                      </p>
+                      {entry.line ? (
+                        <>
+                          <p className="chair-name-line" lang="en">
+                            “{entry.line}”
+                          </p>
+                          <Translation text={entry.translation} />
+                        </>
+                      ) : null}
+                      {entry.note ? <p className="chair-name-note">{entry.note}</p> : null}
+                      {entry.cite ? (
+                        <p className="chair-name-cite">
+                          <Cite {...entry.cite} />
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>

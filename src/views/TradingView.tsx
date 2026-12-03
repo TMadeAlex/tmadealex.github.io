@@ -103,11 +103,18 @@ export default function TradingView({ locale }: { locale: Locale }) {
                           <LockSimpleOpenIcon weight="duotone" aria-hidden="true" className="ind-lock ind-lock-open" />
                         </summary>
                         <div className="ind-body">
-                          <p className="ind-line" lang="en">“{entry.line}”</p>
-                          <Translation text={entry.translation} />
-                          <p className="ind-cite">
-                            <Cite {...entry.cite} />
-                          </p>
+                          {entry.line ? (
+                            <>
+                              <p className="ind-line" lang="en">“{entry.line}”</p>
+                              <Translation text={entry.translation} />
+                            </>
+                          ) : null}
+                          {entry.note ? <p className="ind-note">{entry.note}</p> : null}
+                          {entry.cite ? (
+                            <p className="ind-cite">
+                              <Cite {...entry.cite} />
+                            </p>
+                          ) : null}
                           <p className="ind-taught">{desk.taught}</p>
                         </div>
                       </details>
