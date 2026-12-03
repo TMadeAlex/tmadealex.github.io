@@ -4,6 +4,7 @@ import { useRef } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import type { GalleryItem } from "@/data/gallery";
+import { Gloss } from "@/components/Cite";
 import { useStill } from "@/lib/use-media";
 
 interface IrisHeroProps {
@@ -77,6 +78,7 @@ export default function IrisHero({ cover, children }: IrisHeroProps) {
             <figcaption className="iris-caption">
               <span className="iris-caption-title">{cover.title}</span>
               {cover.caption ? <span className="iris-caption-place">{cover.caption}</span> : null}
+              <Gloss text={cover.gloss} />
               {cover.credit ? (
                 <a href={cover.credit.href} rel="noopener noreferrer" className="iris-caption-credit">
                   {cover.credit.text}

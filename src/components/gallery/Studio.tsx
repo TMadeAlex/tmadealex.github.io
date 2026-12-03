@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent, WheelEvent } from "react";
 import { CaretLeftIcon, CaretRightIcon, LampPendantIcon, MagnifyingGlassPlusIcon, XIcon } from "@phosphor-icons/react";
 import type { GalleryItem } from "@/data/gallery";
+import { Gloss } from "@/components/Cite";
 import Lightbox from "@/components/lightbox/Lightbox";
 import type { LightboxWords } from "@/components/lightbox/Lightbox";
 import { useStill } from "@/lib/use-media";
@@ -197,7 +198,9 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
   const announce = useCallback(
     (index: number) => {
       const item = items[index];
-      setAnnouncement([`${countOf(index)}: ${item.title}.`, item.caption ?? ""].join(" ").trim());
+      setAnnouncement(
+        [`${countOf(index)}: ${item.title}.`, item.caption ?? "", item.gloss ? `(${item.gloss})` : ""].join(" ").trim(),
+      );
     },
     [items, countOf],
   );
@@ -416,7 +419,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
               ref={stageRef}
               className="studio-stage"
               tabIndex={0}
-              aria-label={`${words.title}. ${countOf(current)}: ${item.title}`}
+              aria-label={`${words.title}. ${countOf(current)}: ${item.title}${item.gloss ? ` (${item.gloss})` : ""}`}
               style={stageStyle}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
@@ -496,6 +499,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                     </a>
                   ) : null}
                 </p>
+                <Gloss text={item.gloss} />
               </div>
               <button type="button" className="studio-closer" onClick={() => lookCloser()}>
                 <MagnifyingGlassPlusIcon weight="duotone" aria-hidden="true" />
