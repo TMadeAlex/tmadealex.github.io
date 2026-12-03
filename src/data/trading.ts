@@ -123,9 +123,13 @@ export const trading = {
     text: "His streams have their own words. This page only names them. What they mean is taught live on YouTube and in TRADERMADE.",
     list: [
       {
+        /*
+         * Named by the stream it was heard on, not by an hour: that stream's title says New York AM, but nothing
+         * public read so far says which hour the lunchbox belongs to, so this line does not say one either.
+         */
         id: "lunchbox",
         name: "Lunchbox",
-        heard: "New York AM Session",
+        heard: "Heard on his New York stream of 19 Nov",
         line: "It's part of the lunchbox strategy, right?",
         cite: { source: "streamNyAm", at: 12619 },
       },

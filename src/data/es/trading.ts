@@ -7,7 +7,7 @@
 import { trading as en } from "../trading";
 
 const heard = [
-  "New York AM Session",
+  "Oído en su stream de Nueva York del 19 de noviembre",
   "Un nombre usado en la Asia Session de su canal",
   "Entrevista ALPHAS",
   "Entrevista ALPHAS",
