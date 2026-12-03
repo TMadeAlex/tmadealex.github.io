@@ -5,8 +5,9 @@
 
 When a link to the site is pasted into a message, a chat or a post, the app shows a picture
 with it (an Open Graph card). This draws one card for each page, 1200 by 630 pixels, in his
-TRADERMADE colours, in English and in Spanish (og-*-es.png), and writes them to public/social/. It also draws the round mark as PNG
-icons for phones (public/apple-touch-icon.png, public/icon-512.png).
+TRADERMADE colours, in English and in Spanish (og-*-es.png), and writes them to public/social/. It also draws his mark as PNG
+icons, from the two drawings in public/: "TA." (icon.svg) for a browser tab (public/icon-32.png), and "TMade" over
+"Alex." (icon-tmade-alex.svg) for phones and apps (public/apple-touch-icon.png, public/icon-512.png).
 
 The words come from src/data (the same files as the site), the colours from src/data/site.ts,
 and the fonts from the built site, so nothing is fetched from anywhere. No photograph of his is
@@ -273,23 +274,25 @@ def cards(w: dict) -> dict[str, str]:
     }
 
 
-def mark(size: int) -> str:
-    t = TONE
+def mark(drawing: str, size: int, clear: bool = False) -> str:
+    """One of his two marks in public/, at size px. A phone cuts its own corners, so its icons
+    carry the mark's darkest ground out to the edges; a tab icon (clear) keeps its corners clear."""
+    svg = (ROOT / "public" / drawing).read_text()
+    ground = "transparent" if clear else re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', svg)[-1]
+    svg = re.sub(r' width="\d+" height="\d+"', f' width="{size}" height="{size}"', svg, count=1)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: {t['deep']}; }}
+html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: {ground}; }}
 svg {{ display: block; }}</style></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="{size}" height="{size}">
-<rect width="32" height="32" fill="{t['deep']}"/>
-<circle cx="16" cy="16" r="11.5" fill="none" stroke="{t['mid']}" stroke-width="1.2"/>
-<circle cx="16" cy="16" r="4.6" fill="{t['primary']}"/></svg></body></html>"""
+{svg}</body></html>"""
 
 
-def shoot(markup: str, target: pathlib.Path, width: int, height: int, work: pathlib.Path) -> None:
+def shoot(markup: str, target: pathlib.Path, width: int, height: int, work: pathlib.Path, clear: bool = False) -> None:
     source = work / f"{target.stem}.html"
     source.write_text(markup)
     run = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
          "--allow-file-access-from-files", f"--window-size={width},{height}", "--virtual-time-budget=4000",
+         *(["--default-background-color=00000000"] if clear else []),
          f"--screenshot={target}", source.as_uri()],
         capture_output=True, text=True, timeout=90,
     )
@@ -308,8 +311,9 @@ def main() -> None:
         for words in WORDS.values():
             for name, body in cards(words).items():
                 shoot(page(body, faces), OUT / f"{name}.png", W, H, work)
-        shoot(mark(180), ROOT / "public" / "apple-touch-icon.png", 180, 180, work)
-        shoot(mark(512), ROOT / "public" / "icon-512.png", 512, 512, work)
+        shoot(mark("icon.svg", 32, clear=True), ROOT / "public" / "icon-32.png", 32, 32, work, clear=True)
+        shoot(mark("icon-tmade-alex.svg", 180), ROOT / "public" / "apple-touch-icon.png", 180, 180, work)
+        shoot(mark("icon-tmade-alex.svg", 512), ROOT / "public" / "icon-512.png", 512, 512, work)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

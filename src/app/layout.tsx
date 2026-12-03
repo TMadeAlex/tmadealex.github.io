@@ -39,23 +39,21 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-/* The tab icon: a ring and the cyan dot, drawn from his colours and written into the page, so it is not a file to fetch. */
-const mark =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-  `<circle cx="16" cy="16" r="16" fill="${site.tone.deep}"/>` +
-  `<circle cx="16" cy="16" r="12.5" fill="none" stroke="${site.tone.mid}" stroke-width="1.2"/>` +
-  `<circle cx="16" cy="16" r="5" fill="${site.tone.primary}"/></svg>`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
   description: site.ready ? site.description : site.holding.title,
   /* Search engines: the switch is `indexable` in src/data/site.ts. A shared link still shows its preview. */
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
-  /* The ring and dot: drawn into the page for browsers, and as pictures for phones and apps (scripts/make-share-cards.py). */
+  /*
+   * His mark, served from this site (public/; PROVENANCE.md says how it was drawn). In a browser tab, 16 to 32 px,
+   * only the short "TA." can be read, so the tab gets that; from 180 px up, phones and apps get "TMade" over "Alex.".
+   * The PNGs are drawn from the two SVGs by scripts/make-share-cards.py.
+   */
   icons: {
     icon: [
-      { url: `data:image/svg+xml,${encodeURIComponent(mark)}`, type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
