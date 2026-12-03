@@ -162,7 +162,7 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | --- | --- |
 | [`src/data/`](./src/data) | Every word and setting |
 | [`src/app/`](./src/app) | The pages: `/`, `/trading/`, `/photography/`, `/contact/`, `/lost/` (every door on one page) and the page for a wrong address, which shows the same view |
-| [`src/components/`](./src/components) | The menu and the status bar (`chrome/`), the front page's layers (`home/`), the trading desk (`trading/`), the lens and the film roll (`photo/`), the candles, crosshair and cursor (`fx/`), the contact sheet and viewer, the support window, the never-lost page's three buttons (`lost/`) |
+| [`src/components/`](./src/components) | The menu and the status bar (`chrome/`), the front page's layers (`home/`), the trading desk (`trading/`), the chair at the end of the trading page, a desk drawn as seen from the seat (`desk/`), the lens and the film roll (`photo/`), the candles, crosshair and cursor (`fx/`), the contact sheet and viewer, the support window, the never-lost page's three buttons (`lost/`) |
 | [`src/lib/sessions.ts`](./src/lib/sessions.ts) | Turns his posted Eastern times into each visitor's own time, with the browser's own clock |
 | [`src/app/globals.css`](./src/app/globals.css) | The look. Every colour is mixed from the six values in `site.ts`: night first, and morning, a misty teal that is never plain white |
 | [`src/styles/`](./src/styles) | The menu (`chrome.css` lists what the bar shows at each screen width), the front page, the trading desk, the photography page, the never-lost page (`lost.css`), and what moves (`motion.css`, PARTY_MODE included) |

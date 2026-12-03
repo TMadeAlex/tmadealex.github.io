@@ -59,6 +59,24 @@ export const trading: typeof en = {
     },
   },
 
+  chair: {
+    title: "Acerca una silla",
+    intro: "Su escritorio visto desde el asiento: dibujado para esta página, no es una foto del suyo. Cada cosa que hay en él abre una parte de este sitio.",
+    label: "Un escritorio de trading dibujado para esta página, visto desde la silla",
+    madeUp: "Inventado",
+    note: "Cada vela de estas pantallas la inventa esta página. Nada de esto son datos de mercado ni operaciones suyas.",
+    objects: {
+      screen: { label: "El gráfico, a pantalla completa", line: "La pantalla principal: un gráfico inventado, la hora de Nueva York y la tuya." },
+      sessions: { label: "Sus sesiones", line: "La pantalla izquierda: sus dos sesiones, en tu propia hora." },
+      names: { label: "Nombres de sus streams", line: "La pantalla lateral: los nombres que oirás en el stream." },
+      notebook: { label: "Sus cifras", line: "El cuaderno: sus cifras en sus propias palabras, con la nota de riesgo." },
+      mic: { label: "Míralo en vivo", line: "El micrófono: su canal de YouTube, de lunes a viernes." },
+      camera: { label: "Su fotografía", line: "La cámara: su fotografía, en este sitio." },
+      phone: { label: "Sus enlaces", line: "El teléfono: cada enlace a una página suya." },
+    },
+    back: "Volver a la silla",
+  },
+
   intro: {
     ...en.intro,
     title: "El trader",

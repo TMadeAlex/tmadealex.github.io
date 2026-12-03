@@ -79,6 +79,31 @@ export const trading = {
     },
   },
 
+  /*
+   * The chair, at the end of the page: a desk drawn for this page, seen from the
+   * seat. It is not a picture of his own desk. Every object on it opens something
+   * this site already has, and says what in `label` (on the object) and `line`
+   * (when it is pointed at or chosen). The chart on its screens is made up, as
+   * everywhere on this page, and says so.
+   */
+  chair: {
+    title: "Pull up a chair",
+    intro: "His desk as it looks from the seat: drawn for this page, not a picture of his own. Everything on it opens a part of this site.",
+    label: "A trading desk drawn for this page, seen from the chair",
+    madeUp: "Made up",
+    note: "Every candle on these screens is made up by this page. None of it is market data or a trade of his.",
+    objects: {
+      screen: { label: "The chart, full screen", line: "The main screen: a made-up chart, New York's time and yours." },
+      sessions: { label: "His sessions", line: "The left screen: his two sessions, in your own time." },
+      names: { label: "Names from his streams", line: "The side screen: the names you will hear on stream." },
+      notebook: { label: "His figures", line: "The notebook: his figures in his own words, with the risk note." },
+      mic: { label: "Watch him live", line: "The microphone: his YouTube channel, Monday to Friday." },
+      camera: { label: "His photography", line: "The camera: his photography, on this site." },
+      phone: { label: "His links", line: "The phone: every link to a page of his own." },
+    },
+    back: "Back to the chair",
+  },
+
   intro: {
     title: "The trader",
     text: "He trades NQ and ES futures live, Monday to Friday. In his own words, the kind of trader he is:",
