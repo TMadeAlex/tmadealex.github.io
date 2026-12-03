@@ -172,6 +172,43 @@ export const trading = {
     action: { label: "TRADERMADE on Whop", href: "https://whop.com/tradermade/" },
   },
 
+  /*
+   * Two free Chrome extensions made in his community. Not his: each listing names
+   * its maker, @DroobyTrades from TraderMade. Every word in quotation marks is the
+   * listing's own, read on its Chrome Web Store page on 3 December 2026. No
+   * discount code is repeated here, and no picture from the store is shown.
+   */
+  tools: {
+    title: "Two free tools",
+    text: "Chrome extensions from TraderMade, free, as each listing says. This site only points to them.",
+    warning:
+      "Both copy real orders between trading accounts and handle the sign-in details of those accounts. Read each listing in full before you install anything.",
+    kind: "Free Chrome extension",
+    list: [
+      {
+        id: "my-funded-perps",
+        name: "TMADE x My Funded Perps Hub and Copy Trader",
+        line: "Copy groups, P&L, locks, break-even + max loss lines, chart TP/SL tools, TMADE indicators.",
+        maker: "Made by @DroobyTrades from TraderMade.",
+        official: "Not an official MyFundedPerps product.",
+        href: "https://chromewebstore.google.com/detail/tmade-x-my-funded-perps-h/apmnlkkjfeebdcecohniolchkbeokogg",
+      },
+      {
+        id: "vest",
+        name: "TMADE Vest Account Hub and Copy Trader",
+        line: "Copy trades across your Vest accounts in groups, track P&L, request payouts.",
+        maker: "Made by @DroobyTrades from TraderMade.",
+        official: "Community-built, not an official Vest product.",
+        href: "https://chromewebstore.google.com/detail/tmade-vest-account-hub-an/aamppkmjapgidepnpcllndndndcapmic",
+      },
+    ] as { id: string; name: string; line: string; translation?: string; maker: string; official: string; href: string }[],
+    link: "Its listing on the Chrome Web Store",
+    /* Said under each one: everything above it is the listing's own word. */
+    read: "As its listing says, read 3 December 2026",
+    risk: "Nothing on this site is financial advice. Trading futures involves substantial risk of loss.",
+    riskLink: "The risk note",
+  },
+
   figures: {
     title: "As he states it",
     text: "One line each, in his own words, with where each was read.",

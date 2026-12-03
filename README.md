@@ -33,7 +33,7 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | The name, the gift line, the menu, the colours, the footer, the never-lost page (`lost`) and the words for a wrong address (`notFound`), the small words on buttons, and the three switches | [`src/data/site.ts`](./src/data/site.ts) |
 | The front page | [`src/data/home.ts`](./src/data/home.ts) |
 | When he streams (in Eastern time; the site shows each visitor their own time) | [`src/data/schedule.ts`](./src/data/schedule.ts) |
-| The trading page: the sessions, the names used on stream, the figures, the risk note | [`src/data/trading.ts`](./src/data/trading.ts) |
+| The trading page: the sessions, the names used on stream, the figures, the risk note, and two free tools from his community (each as its own listing words it) | [`src/data/trading.ts`](./src/data/trading.ts) |
 | The photography page | [`src/data/photography.ts`](./src/data/photography.ts) |
 | The pictures in the photography gallery (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |
 | The contact page: links only | [`src/data/contact.ts`](./src/data/contact.ts) |

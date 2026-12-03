@@ -108,6 +108,33 @@ export const trading: typeof en = {
     action: { ...en.community.action, label: "TRADERMADE en Whop" },
   },
 
+  tools: {
+    ...en.tools,
+    title: "Dos herramientas gratis",
+    text: "Extensiones de Chrome de TraderMade, gratis, según cada ficha. Este sitio solo las señala.",
+    warning:
+      "Las dos copian órdenes reales entre cuentas de trading y manejan los datos de acceso de esas cuentas. Lee cada ficha completa antes de instalar nada.",
+    kind: "Extensión de Chrome gratis",
+    list: [
+      {
+        ...en.tools.list[0],
+        translation: "Grupos de copia, P&L, bloqueos, líneas de break-even y de pérdida máxima, herramientas TP/SL en el gráfico, indicadores de TMADE.",
+        maker: "Hecha por @DroobyTrades de TraderMade.",
+        official: "No es un producto oficial de MyFundedPerps.",
+      },
+      {
+        ...en.tools.list[1],
+        translation: "Copia operaciones entre tus cuentas de Vest en grupos, sigue el P&L, pide pagos.",
+        maker: "Hecha por @DroobyTrades de TraderMade.",
+        official: "Hecha por la comunidad, no es un producto oficial de Vest.",
+      },
+    ],
+    link: "Su ficha en la Chrome Web Store (en inglés)",
+    read: "Según su ficha, leída el 3 de diciembre de 2026",
+    risk: "Nada en este sitio es asesoría financiera. Operar futuros implica un riesgo sustancial de pérdida.",
+    riskLink: "La nota de riesgo",
+  },
+
   figures: {
     ...en.figures,
     title: "Como él lo dice",
