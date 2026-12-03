@@ -13,6 +13,7 @@ function bundle(locale: Locale): NavBundle {
     name: site.name,
     homeLabel: site.ui.homeWord,
     links: site.nav,
+    lost: { href: site.lost.href, door: site.lost.door, label: site.lost.doorLabel },
     explore: site.explore,
     source: site.source,
     look: site.look,

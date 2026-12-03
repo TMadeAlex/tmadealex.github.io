@@ -12,9 +12,11 @@ export function shareMetadata(
   page: "home" | "trading" | "photography" | "contact",
   title: string,
   locale: Locale = "en",
+  /** For a page with no picture of its own (the never-lost page): its own address and sentence, with that page's picture. */
+  own: { path?: string; description?: string } = {},
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const { site } = content(locale);
-  const card = site.share[page];
+  const card = { ...site.share[page], ...own };
   return {
     openGraph: {
       type: "website",

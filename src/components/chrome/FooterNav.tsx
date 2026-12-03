@@ -9,6 +9,7 @@ import {
   CodeIcon,
   GithubLogoIcon,
   HouseIcon,
+  MapTrifoldIcon,
   PlanetIcon,
   ShieldCheckIcon,
 } from "@phosphor-icons/react";
@@ -27,20 +28,24 @@ interface FooterNavProps {
   github: { home: { label: string; href: string }; source: { label: string; href: string }; log: { short: string; href: string } };
   risk: string;
   welcome: string;
+  /** The never-lost page: every door of the site on one page. */
+  lost: { href: string; door: string };
 }
 
 /**
  * The links at the very end of each page, each with its picture, the page you
- * are on lit, as the menu at the top lights it. Then his GitHub home, this
- * site's source and his AstroLog, the risk window, and the welcome.
+ * are on lit, as the menu at the top lights it, the never-lost page among
+ * them. Then his GitHub home, this site's source and his AstroLog, the risk
+ * window, and the welcome.
  */
-export default function FooterNav({ locale, homeLabel, links, github, risk, welcome }: FooterNavProps) {
+export default function FooterNav({ locale, homeLabel, links, github, risk, welcome, lost }: FooterNavProps) {
   const pathname = usePathname();
   const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const pages = [{ href: "/", label: homeLabel, icon: null }, ...links].map((link) => ({
     ...link,
     href: localizeHref(locale, link.href),
   }));
+  const lostHref = localizeHref(locale, lost.href);
 
   return (
     <ul className="footer-nav">
@@ -56,6 +61,12 @@ export default function FooterNav({ locale, homeLabel, links, github, risk, welc
           </li>
         );
       })}
+      <li>
+        <Link href={lostHref} aria-current={here === lostHref ? "page" : undefined} className="footer-link">
+          <MapTrifoldIcon weight="duotone" aria-hidden="true" />
+          {lost.door}
+        </Link>
+      </li>
       <li>
         <a href={github.home.href} rel="noopener noreferrer" className="footer-link">
           <GithubLogoIcon weight="duotone" aria-hidden="true" />

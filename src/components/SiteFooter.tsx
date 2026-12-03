@@ -28,6 +28,7 @@ function EndNote({ locale }: { locale: Locale }) {
             }}
             risk={site.status.risk}
             welcome={site.arrival.again}
+            lost={{ href: site.lost.href, door: site.lost.door }}
           />
         </div>
         <div className="footer-lines">
@@ -52,6 +53,7 @@ function Bar({ locale }: { locale: Locale }) {
       words={{ ...site.status, in: schedule.words.in, h: schedule.words.hours, min: schedule.words.minutes }}
       source={site.source}
       welcome={{ label: site.arrival.again, short: site.arrival.againShort }}
+      lost={{ href: localizeHref(locale, site.lost.href), door: site.lost.door, label: site.lost.doorLabel }}
     />
   );
 }

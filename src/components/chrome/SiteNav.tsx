@@ -22,6 +22,7 @@ import {
   InstagramLogoIcon,
   LinkedinLogoIcon,
   ListIcon,
+  MapTrifoldIcon,
   PlanetIcon,
   ShieldCheckIcon,
   StorefrontIcon,
@@ -57,6 +58,8 @@ export interface NavBundle {
   name: string;
   homeLabel: string;
   links: NavLink[];
+  /** The never-lost page: its address, the menu's word, and the fuller words for a screen reader. */
+  lost: { href: string; door: string; label: string };
   explore: { label: string; links: ExternalLink[] };
   source: {
     menu: string;
@@ -171,8 +174,9 @@ function NavDropdown({ id, label, icon: Icon, links, labelClass }: NavDropdownPr
  * The menu, fixed at the top of the screen on frosted glass, in the way the
  * Find Your Feathers and iamoneself sites lay theirs out: his name and the home
  * mark, the three pages as pills with their pictures (a glowing pill slides to
- * the page you are on), Explore for his own pages elsewhere, GitHub (his home
- * there and this site's source), the night and morning looks, PARTY_MODE, and Support.
+ * the page you are on), "Lost?" (the never-lost page: every door on one page),
+ * Explore for his own pages elsewhere, GitHub (his home there and this site's
+ * source), the night and morning looks, PARTY_MODE, and Support.
  *
  * On a narrow screen the pages fold into a menu button that opens a panel from
  * the right. That panel is the browser's own modal dialog, so Tab stays inside
@@ -185,6 +189,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
   const { name, homeLabel, explore, source, look, party, languages, welcomeAgain, thisPage, words } = bundles[locale];
   const links = bundles[locale].links.map((link) => ({ ...link, href: localizeHref(locale, link.href) }));
   const homeHref = localizeHref(locale, "/");
+  const lost = { ...bundles[locale].lost, href: localizeHref(locale, bundles[locale].lost.href) };
   const twin = twinHref(here);
   const [scrolled, setScrolled] = useState(false);
   /* The panel is open on the page it was opened on; moving to another page closes it by itself. */
@@ -264,7 +269,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
           </span>
           <HouseIcon weight="duotone" aria-hidden="true" className="nav-brand-home" />
           <span className="nav-brand-here" aria-hidden="true">
-            {here === homeHref ? homeLabel : links.find((l) => l.href === here)?.label ?? ""}
+            {here === homeHref ? homeLabel : here === lost.href ? lost.door : links.find((l) => l.href === here)?.label ?? ""}
           </span>
         </Link>
 
@@ -285,6 +290,21 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href={lost.href}
+                aria-current={here === lost.href ? "page" : undefined}
+                aria-label={lost.label}
+                title={lost.label}
+                className="nav-pill nav-pill-lost"
+              >
+                {here === lost.href ? (
+                  <motion.span layoutId="nav-here" className="nav-pill-here" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                ) : null}
+                <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />
+                <span className="nav-lost-word">{lost.door}</span>
+              </Link>
+            </li>
           </ul>
 
           <span className="nav-rule" aria-hidden="true" />
@@ -365,6 +385,12 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 </li>
               );
             })}
+            <li>
+              <Link href={lost.href} className="drawer-link" aria-current={here === lost.href ? "page" : undefined}>
+                <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />
+                <span>{lost.door}</span>
+              </Link>
+            </li>
           </ul>
 
           <p className="drawer-heading drawer-sub">{explore.label}</p>

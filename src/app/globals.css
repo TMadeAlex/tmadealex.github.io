@@ -5,6 +5,7 @@
 @import "../styles/photo.css";
 @import "../styles/motion.css";
 @import "../styles/arrival.css";
+@import "../styles/lost.css";
 @import "../styles/polish.css";
 
 /*
@@ -1097,7 +1098,9 @@
     transform: translate(2px, -2px);
   }
 
-  /* ---------------------------------------------------------------- not found */
+  /* ---------------------------------------------------------------- not found
+     The wrong-address page is now drawn by src/views/LostView.tsx with src/styles/lost.css.
+     These two rules belonged to its first drawing and are kept, unused. */
 
   .not-found-chart {
     position: relative;
