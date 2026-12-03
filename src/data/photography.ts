@@ -80,6 +80,30 @@ export const photography = {
       "Photographs: Alexander Saladrigas, from the Personal page of his site. All rights reserved: they are his, and are not covered by this repository's licences.",
   },
 
+  /*
+   * The studio: a second way to see the same photographs. They hang round the
+   * curved wall of a photo studio drawn by this page, and the visitor stands in
+   * the middle and turns. The print in front of them is lit by a small lamp (the
+   * cyan dot of his wordmark), and "Lights down" leaves only that one lit. It
+   * opens from the switch above the contact sheet and closes back to it. The
+   * photographs are shown from his own site, as everywhere on this page.
+   */
+  studio: {
+    /* The switch above the contact sheet: its name for a screen reader, and its two sides. */
+    view: "How to see his personal work",
+    sheet: "Contact sheet",
+    room: "The studio",
+    /* The line beside the switch. */
+    line: "Or stand in a studio drawn by this page, with his prints round its curved wall, one lit at a time.",
+    title: "The studio",
+    hint: "Turn with the arrow keys, a drag or the two buttons. Enter, or a click on the print in front of you, looks closer.",
+    turnLeft: "Turn left",
+    turnRight: "Turn right",
+    closer: "Look closer",
+    lightsDown: "Lights down",
+    leave: "Back to the contact sheet",
+  },
+
   links: [
     { label: "alexandersaladrigas.com", href: "https://www.alexandersaladrigas.com/" },
     { label: "Instagram @alexandersaladrigas", href: "https://www.instagram.com/alexandersaladrigas" },
