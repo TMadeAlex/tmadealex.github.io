@@ -17,6 +17,8 @@ interface ChartSession {
 interface TerminalChartProps {
   sessions: ChartSession[];
   words: { chartLabel: string; illustration: string; illustrationLong: string; axis: string; average: string };
+  /** The chart panel's id: a second chart on the same page (the chair's full screen) needs its own. */
+  panelId?: string;
 }
 
 /** How many candles show, how long a new one takes to form, and the made-up size of a unit move, in percent. */
@@ -45,7 +47,7 @@ function clock(total: number) {
  * trade of his. It only runs while it is on screen, and stands still for
  * anyone whose device asks for less motion.
  */
-export default function TerminalChart({ sessions, words }: TerminalChartProps) {
+export default function TerminalChart({ sessions, words, panelId = "term-chart-panel" }: TerminalChartProps) {
   const [tab, setTab] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -330,7 +332,7 @@ export default function TerminalChart({ sessions, words }: TerminalChartProps) {
             type="button"
             role="tab"
             aria-selected={i === tab}
-            aria-controls="term-chart-panel"
+            aria-controls={panelId}
             className="term-tab"
             onClick={() => setTab(i)}
           >
@@ -342,7 +344,7 @@ export default function TerminalChart({ sessions, words }: TerminalChartProps) {
           {words.illustration}
         </span>
       </div>
-      <div id="term-chart-panel" role="tabpanel" className="term-chart-box" ref={boxRef}>
+      <div id={panelId} role="tabpanel" className="term-chart-box" ref={boxRef}>
         <canvas ref={canvasRef} role="img" aria-label={`${session.name}. ${words.illustrationLong}`} />
         <span className="term-legend" aria-hidden="true">
           <span className="term-legend-line" />

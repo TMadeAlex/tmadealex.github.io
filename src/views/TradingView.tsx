@@ -19,7 +19,9 @@ import DeskClock from "@/components/trading/DeskClock";
 import DeskRise from "@/components/trading/DeskRise";
 import PillSwitch from "@/components/trading/PillSwitch";
 import TerminalChart from "@/components/trading/TerminalChart";
+import Chair from "@/components/desk/Chair";
 import { content } from "@/data";
+import { localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
 
@@ -27,13 +29,16 @@ import type { Locale } from "@/i18n/config";
  * Trading: his desk first, drawn as a trading screen (a made-up chart over his
  * session windows, the names used on his streams as locked indicators, his
  * figures and code with his risk note right beside them, and a tape of his own
- * words), then the trader in his words, the community and the show he hosts.
+ * words), then the trader in his words, the community and the show he hosts,
+ * and last the chair: the desk as it looks from his seat, every object on it a
+ * way into this site (components/desk/Chair.tsx).
  */
 export default function TradingView({ locale }: { locale: Locale }) {
   const { site, schedule, trading, support } = content(locale);
   if (!site.ready) return <Holding />;
 
-  const { desk, intro, names, figures, risk, host, community } = trading;
+  const { desk, chair, intro, names, figures, risk, host, community } = trading;
+  const youtube = site.explore.links.find((link) => link.icon === "youtube")?.href ?? "https://www.youtube.com/@TMadeAlex";
   const tape = [...intro.quotes, host.quote, community.quote, risk.rule];
 
   return (
@@ -215,6 +220,25 @@ export default function TradingView({ locale }: { locale: Locale }) {
       <Section id="host" title={host.title} intro={<p>{host.text}</p>}>
         <Quote quote={host.quote} size="large" />
       </Section>
+
+      <section id="chair" className="frame chair" aria-labelledby="chair-title">
+        <div className="chair-head">
+          <h2 id="chair-title" className="section-title">
+            {chair.title}
+          </h2>
+          <p className="section-intro">{chair.intro}</p>
+        </div>
+        <Chair
+          words={chair}
+          desk={desk}
+          names={names.list}
+          figures={figures.list}
+          risk={risk}
+          schedule={schedule}
+          links={{ mic: youtube, camera: localizeHref(locale, "/photography/"), phone: localizeHref(locale, "/contact/") }}
+          close={site.ui.close}
+        />
+      </section>
     </div>
   );
 }
