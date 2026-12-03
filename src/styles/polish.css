@@ -331,8 +331,14 @@ html:has(dialog.risk-window[open]) {
 
 /* ---------------------------------------------------------------- the red pill */
 
-/* The market's own colours on his desk and in the rain of numbers: green up, red down, an amber average. */
+/*
+ * The market's own colours on his desk and in the rain of numbers: green up, red down, an amber average.
+ * In the morning look the desk keeps its night ground, and globals.css hands the screen back its night candles
+ * with a rule just as specific as this one and later in the file. So the morning look is named here as well,
+ * and the red pill wins in both looks.
+ */
 :root[data-pill="red"] .terminal,
+:root[data-pill="red"][data-theme="morning"] .terminal,
 :root[data-pill="red"] .trading-title {
   --candle-up: #26d07c;
   --candle-down: #ff4d5e;

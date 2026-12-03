@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { readParty, readPill } from "@/lib/look";
+import { readLook, readParty, readPill } from "@/lib/look";
 
 /*
  * What falls: fragments of Pine Script, the language of TradingView's charts,
@@ -41,7 +41,7 @@ interface Column {
  * A soft rain of Pine Script and candles behind the trading page's title, as if
  * the page were about to step into the screen below it. Blue pill (the
  * default): his cyan. Red pill: the classic green of a terminal, with green and
- * red candles. Decoration only. It runs slowly (fewer columns and frames on a
+ * red candles (deeper in the morning look, so they show on its light ground). Decoration only. It runs slowly (fewer columns and frames on a
  * phone), stops while it is off screen, and is not drawn at all for anyone
  * whose device asks for less motion.
  */
@@ -95,7 +95,10 @@ export default function MatrixRain() {
       last = now;
       const red = readPill() === "red";
       const party = readParty();
-      const green = "#3bff6e";
+      /* The rain falls on the page's own ground: a terminal's bright green at night, deeper greens and reds on the morning's light ground, so it can be seen. */
+      const morning = readLook() === "morning";
+      const green = morning ? "#0a9443" : "#3bff6e";
+      const down = morning ? "#d42a3c" : "#ff4d5e";
       context.globalCompositeOperation = "destination-out";
       context.fillStyle = "rgba(0, 0, 0, 0.12)";
       context.fillRect(0, 0, width, height);
@@ -113,7 +116,7 @@ export default function MatrixRain() {
             : red
               ? col.up
                 ? green
-                : "#ff4d5e"
+                : down
               : col.up
                 ? cyan
                 : soft;
