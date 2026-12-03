@@ -1,4 +1,5 @@
 import {
+  ArrowUpRightIcon,
   ClockIcon,
   FunctionIcon,
   LockSimpleIcon,
@@ -213,6 +214,40 @@ export default function TradingView({ locale }: { locale: Locale }) {
         <p className="mt-6">
           <a href={community.action.href} rel="noopener noreferrer" className="button button-solid">
             {community.action.label}
+          </a>
+        </p>
+      </Section>
+
+      <Section id="tools" title={trading.tools.title} intro={<p>{trading.tools.text}</p>}>
+        <p className="tools-warning" role="note">
+          <WarningIcon weight="duotone" aria-hidden="true" />
+          <span>{trading.tools.warning}</span>
+        </p>
+        <ul className="tools">
+          {trading.tools.list.map((tool) => (
+            <li key={tool.id} className="tool">
+              <p className="tool-kind">{trading.tools.kind}</p>
+              <h3 className="tool-name">{tool.name}</h3>
+              <p className="tool-line" lang="en">
+                “{tool.line}”
+              </p>
+              <Translation text={tool.translation} />
+              <p className="tool-maker">{tool.maker}</p>
+              <p className="tool-official">{tool.official}</p>
+              <p className="tool-action">
+                <a href={tool.href} rel="noopener noreferrer" className="text-link">
+                  {trading.tools.link}
+                  <ArrowUpRightIcon aria-hidden="true" className="text-link-icon" />
+                </a>
+              </p>
+              <p className="tool-read">{trading.tools.read}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="tools-risk">
+          {trading.tools.risk}{" "}
+          <a href="#risk" className="text-link">
+            {trading.tools.riskLink}
           </a>
         </p>
       </Section>
