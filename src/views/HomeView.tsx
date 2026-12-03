@@ -20,6 +20,7 @@ import WordReveal from "@/components/fx/WordReveal";
 import HeroStage from "@/components/home/HeroStage";
 import RoleTicker from "@/components/home/RoleTicker";
 import { content } from "@/data";
+import { translationLabel } from "@/data/es/sources";
 import { localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
@@ -102,7 +103,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
                   href={citeHref(seat.quote)}
                   rel="noopener noreferrer"
                   className={`seat seat-${seat.id}`}
-                  aria-label={`${seat.role}. ${home.roles.watch}: “${seat.quote.text}”, ${seat.video.channel}${at !== undefined ? `, ${timecode(at)}` : ""}.`}
+                  aria-label={`${seat.role}. ${home.roles.watch}: “${seat.quote.text}”${seat.quote.translation ? ` (${translationLabel}: ${seat.quote.translation})` : ""}, ${seat.video.channel}${at !== undefined ? `, ${timecode(at)}` : ""}.`}
                 >
                   <span className="seat-media" aria-hidden="true">
                     <span className="seat-video">

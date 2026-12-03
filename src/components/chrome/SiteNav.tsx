@@ -70,7 +70,7 @@ export interface NavBundle {
     log: ExternalLink & { short: string };
   };
   look: { heading: string; night: string; morning: string; toNight: string; toMorning: string };
-  party: { heading: string; name: string; hint: string };
+  party: { heading: string; name: string; label: string; hint: string };
   languages: { heading: string; other: string; otherShort: string; otherLabel: string; otherLang: string };
   welcomeAgain: string;
   thisPage: { heading: string; top: string; bottom: string; risk: string };
@@ -335,7 +335,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
           ) : null}
           <LookToggle words={look} />
           <span className="nav-party-wide">
-            <PartyToggle name={party.name} hint={party.hint} />
+            <PartyToggle name={party.name} label={party.label} hint={party.hint} />
           </span>
           {support}
           <button
@@ -429,7 +429,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
           </div>
           <div className="drawer-row">
             <span>{party.heading}</span>
-            <PartyToggle name={party.name} hint={party.hint} />
+            <PartyToggle name={party.name} label={party.label} hint={party.hint} />
           </div>
 
           <p className="drawer-heading drawer-sub">{thisPage.heading}</p>

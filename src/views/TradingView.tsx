@@ -50,7 +50,9 @@ export default function TradingView({ locale }: { locale: Locale }) {
         title={trading.title}
         lead={
           <>
-            <p className="page-lead-big">{trading.lead.text}</p>
+            <p className="page-lead-big" lang="en">
+              {trading.lead.text}
+            </p>
             <Translation text={trading.lead.translation} />
             <p className="cite-line">
               <Cite source={trading.lead.source} dated />

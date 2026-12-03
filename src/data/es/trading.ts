@@ -171,6 +171,7 @@ export const trading: typeof en = {
       {
         ...en.figures.list[2],
         label: "Patrocinadores",
+        translation: "Vest, E8, Top One Futures, Lucid y Tradeify",
         note: "Agradecidos en su stream como patrocinadores, entre otros. Los nombres van escritos como los imprimen los subtítulos automáticos.",
       },
     ],
