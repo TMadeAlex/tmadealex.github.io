@@ -683,8 +683,6 @@
     position: relative;
     min-height: 0;
     overflow: hidden;
-    perspective: var(--perspective, 2000px);
-    perspective-origin: 50% 46%;
     touch-action: pan-y pinch-zoom;
     cursor: grab;
     user-select: none;
@@ -699,26 +697,19 @@
     cursor: grabbing;
   }
 
+  /* The room: the eye stands at its middle, a little above the middle of the screen. */
   .studio-room {
     position: absolute;
-    left: 50%;
-    top: 46%;
-    width: 0;
-    height: 0;
-    transform-style: preserve-3d;
-  }
-
-  .studio-ring {
-    position: absolute;
     inset: 0;
-    transform-style: preserve-3d;
+    perspective: var(--perspective, 2000px);
+    perspective-origin: 50% 46%;
   }
 
   /* One bay of the curved wall, with its print, its lamp and its label. The floor is its foot. */
   .studio-bay {
     position: absolute;
-    left: calc(var(--bay) / -2);
-    top: calc(var(--floor) - var(--wall-h));
+    left: calc(50% - var(--bay) / 2);
+    top: calc(46% + var(--floor) - var(--wall-h));
     width: var(--bay);
     height: var(--wall-h);
     overflow: hidden;
@@ -991,11 +982,11 @@
 
   /* The room turns, and the light changes, only for a visitor whose device allows motion. Otherwise each is a cut. */
   @media (prefers-reduced-motion: no-preference) {
-    .studio-ring {
+    .studio-bay {
       transition: transform 900ms cubic-bezier(0.22, 0.7, 0.18, 1);
     }
 
-    .studio[data-dragging] .studio-ring {
+    .studio[data-dragging] .studio-bay {
       transition: none;
     }
 

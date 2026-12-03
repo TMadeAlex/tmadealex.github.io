@@ -96,7 +96,10 @@ const wrap = (n: number, count: number) => ((n % count) + count) % count;
 /**
  * His personal work, a second way: the photographs hang round the curved wall
  * of a photo studio, and the visitor stands in the middle and turns. Drawn with
- * the browser's own 3D for web pages (no WebGL, nothing else loaded).
+ * the browser's own 3D for web pages (no WebGL, nothing else loaded). Each bay
+ * of wall is placed on its own, not inside one shared 3D space: from inside a
+ * round room no bay ever hides another, so none needs sorting, and browsers
+ * draw bays that share one 3D space and meet at their edges unreliably.
  *
  * - The switch above the contact sheet opens it as a full-screen window (the
  *   browser's own modal dialog); Escape, the close button or "Contact sheet"
@@ -246,8 +249,8 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
     const key = event.key;
     if (key === "ArrowLeft") turn(-1);
     else if (key === "ArrowRight") turn(1);
-    else if (key === "Home") turnTo(pos - current);
-    else if (key === "End") turnTo(pos - current + count - 1);
+    else if (key === "Home") turnTo(pos + offset(0, current, count));
+    else if (key === "End") turnTo(pos + offset(count - 1, current, count));
     else if ((key === "Enter" || key === " ") && event.target === stageRef.current) lookCloser();
     else return;
     event.preventDefault();
@@ -281,7 +284,9 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
     setDragging(false);
     if (start.moved) {
       const dx = event.clientX - start.x;
-      const steps = still ? (Math.abs(dx) > 40 ? -Math.sign(dx) : 0) : Math.round(-dx / room.stride);
+      /* A drag turns as far as it went; a short flick still turns one print. */
+      const flick = Math.abs(dx) > 40 ? -Math.sign(dx) : 0;
+      const steps = still ? flick : Math.round(-dx / room.stride) || flick;
       setDrag(0);
       if (steps !== 0) turnTo(pos + steps);
       return;
@@ -334,10 +339,6 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
         "--rail": `${room.rail}px`,
         "--eye": `${room.eye}px`,
       } as CSSProperties)
-    : undefined;
-
-  const ringStyle = room
-    ? ({ transform: `translateZ(${room.radius}px) rotateY(${turning * step}deg)` } as CSSProperties)
     : undefined;
 
   return (
@@ -426,8 +427,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
               <div className="studio-floor" aria-hidden="true" />
               {room ? (
                 <div className="studio-room" aria-hidden="true">
-                  <div className="studio-ring" style={ringStyle}>
-                    {items.map((entry, i) => {
+                  {items.map((entry, i) => {
                       const d = offset(i, facing, count);
                       /* A bay is drawn only while all of it is in front of the eye. */
                       const angle = (Math.abs(d) * step * Math.PI) / 180;
@@ -443,7 +443,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                           data-near={near ? "true" : undefined}
                           style={
                             {
-                              transform: `rotateY(${-i * step}deg) translateZ(calc(var(--radius) * -1))`,
+                              transform: `translateZ(${room.radius}px) rotateY(${(turning - i) * step}deg) translateZ(${-room.radius}px)`,
                               "--ratio": ratio,
                             } as CSSProperties
                           }
@@ -476,8 +476,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                           </span>
                         </div>
                       );
-                    })}
-                  </div>
+                  })}
                 </div>
               ) : null}
             </div>
