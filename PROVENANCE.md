@@ -42,6 +42,29 @@ copied here, like his photographs. The ids are in `src/data/home.ts` (`video`).
 | Host | https://www.youtube.com/watch?v=DjtViPPtE7c | FundedNext (Meet the Trader) | the video's cover (`maxresdefault`) |
 | Fashion photographer | https://www.youtube.com/watch?v=-oA2tyZEsfw | TradersPost (ALPHAS) | a still from the video (`hq2`) |
 
+## His own mark: the tab and phone icons
+
+The little picture in a browser tab, on a phone's home screen and in an app is TMade Alex's own name. It was drawn on
+3 December 2026 by a helper (Alfred · ClaudeCodeCLI · Anthropic [Opus-5.5]) at Christopher's request, one of three
+candidates for his own mark; all three, and how they were drawn, are on his brand shelf, the `brand-assets`
+repository (`logo/`). **None is chosen yet. The name is his, and they come down on his word.**
+
+| File | What it is | Where it shows |
+| --- | --- | --- |
+| `public/icon.svg` | "TA." | the browser tab |
+| `public/icon-32.png` | "TA.", 32 px, drawn from `icon.svg` | the tab, in a browser that does not take an SVG icon |
+| `public/icon-tmade-alex.svg` | "TMade" over "Alex." | the drawing the two below are made from |
+| `public/apple-touch-icon.png` | "TMade" over "Alex.", 180 px | a phone's home screen |
+| `public/icon-512.png` | "TMade" over "Alex.", 512 px | apps, and anywhere a large icon is asked for |
+
+- **Why two.** A tab icon is 16 to 32 px, too small for "TMade Alex." to be read, so the tab shows his initials. From
+  180 px up, his name is shown in full.
+- **The lettering** is this site's: Poppins SemiBold, as the header sets "TMade Alex.", with the letters drawn as
+  outlines. **The colours** are this site's too: white letters and one dot in `#34d4d8`.
+- **The ground and the ring** are those of his community's TRADERMADE badge, measured from it, so the two read as
+  siblings. No part of the badge itself is in these files.
+- **The PNGs** are drawn from the two SVGs by `scripts/make-share-cards.py`.
+
 ## Not used
 
 - **His TRADERMADE art** (the wordmark, the Whop banner and avatar). The site draws on its colours and typefaces but
