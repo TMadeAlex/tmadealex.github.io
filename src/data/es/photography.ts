@@ -42,4 +42,18 @@ export const photography: typeof en = {
     credit:
       "Fotografías: Alexander Saladrigas, de la página Personal de su sitio. Todos los derechos reservados: son suyas y no las cubren las licencias de este repositorio.",
   },
+
+  studio: {
+    view: "Cómo ver su obra personal",
+    sheet: "Hoja de contactos",
+    room: "El estudio",
+    line: "O entra en un estudio dibujado por esta página, con sus copias en la pared curva, iluminadas de una en una.",
+    title: "El estudio",
+    hint: "Gira con las flechas del teclado, arrastrando o con los dos botones. Enter, o un clic en la copia que tienes delante, la muestra de cerca.",
+    turnLeft: "Girar a la izquierda",
+    turnRight: "Girar a la derecha",
+    closer: "Ver de cerca",
+    lightsDown: "Bajar las luces",
+    leave: "Volver a la hoja de contactos",
+  },
 };

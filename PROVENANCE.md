@@ -15,6 +15,9 @@ emptying that list takes them all off this one.
 - Shown: each one is credited *Photograph: Alexander Saladrigas* in the picture viewer, with a link back to
   <https://www.alexandersaladrigas.com/doc>, and the gallery carries the same credit underneath. Nothing was changed: no
   crop, no colour change.
+- The studio (the switch above the gallery) shows the same pictures, at the grid's 750 px, round a drawn wall, with
+  the same credit under the one in front. With its lights down, the prints not in front stand in shadow; the
+  photographs themselves are not changed.
 - Titles and places: as his Personal page captions them.
 
 | In the gallery as | Title, as his site captions it | Page it is on | Image address on his site |
