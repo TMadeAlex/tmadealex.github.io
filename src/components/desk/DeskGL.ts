@@ -19,6 +19,7 @@
  */
 import {
   ACESFilmicToneMapping,
+  AdditiveBlending,
   Box3,
   BoxGeometry,
   CanvasTexture,
@@ -191,6 +192,19 @@ function blobTexture() {
   return new CanvasTexture(canvas);
 }
 
+/** The glow of the strip of light on the wall behind the desk: brightest along the desk's back edge, fading up and to the sides. */
+function glowTexture() {
+  const { canvas, g } = sheet(256, 128);
+  const gradient = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gradient.addColorStop(0, "rgba(255,255,255,1)");
+  gradient.addColorStop(0.35, "rgba(255,255,255,0.5)");
+  gradient.addColorStop(0.7, "rgba(255,255,255,0.14)");
+  gradient.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gradient;
+  g.fillRect(0, 0, 256, 128);
+  return new CanvasTexture(canvas);
+}
+
 /** A rod from one point to another, as a cylinder. */
 function rod(from: V3, to: V3, radius: number, material: unknown, segments = 16) {
   const length = from.distanceTo(to);
@@ -236,12 +250,13 @@ export function createDesk(options: DeskOptions): DeskGL {
   satin.repeat.set(4, 2);
   const grain = keep(slatGrain());
   const blob = keep(blobTexture());
+  const glow = keep(glowTexture());
 
   const M = {
     wall: keep(new MeshStandardMaterial({ roughness: 0.82, metalness: 0, map: grain })),
     backing: keep(new MeshStandardMaterial({ roughness: 1, metalness: 0 })),
     floor: keep(new MeshStandardMaterial({ roughness: 0.9, metalness: 0 })),
-    desk: keep(new MeshStandardMaterial({ roughness: 0.5, metalness: 0.05, roughnessMap: satin, bumpMap: satin, bumpScale: 0.15 })),
+    desk: keep(new MeshStandardMaterial({ roughness: 0.4, metalness: 0.05, roughnessMap: satin, bumpMap: satin, bumpScale: 0.15 })),
     mat: keep(new MeshStandardMaterial({ roughness: 1, metalness: 0, bumpMap: felt, bumpScale: 0.6, roughnessMap: felt })),
     metal: keep(new MeshStandardMaterial({ roughness: 0.32, metalness: 0.85 })),
     housing: keep(new MeshStandardMaterial({ roughness: 0.45, metalness: 0.25 })),
@@ -258,6 +273,9 @@ export function createDesk(options: DeskOptions): DeskGL {
     pen: keep(new MeshStandardMaterial({ roughness: 0.25, metalness: 0.7 })),
     diffuser: keep(new MeshStandardMaterial({ roughness: 1, metalness: 0, emissiveIntensity: 1 })),
     strip: keep(new MeshBasicMaterial({ toneMapped: false })),
+    halo: keep(new MeshBasicMaterial({ map: glow, transparent: true, blending: AdditiveBlending, depthWrite: false })),
+    cup: keep(new MeshStandardMaterial({ roughness: 0.28, metalness: 0 })),
+    coffee: keep(new MeshStandardMaterial({ roughness: 0.12, metalness: 0 })),
     shadow: keep(new MeshBasicMaterial({ color: 0x000000, transparent: true, depthWrite: false, alphaMap: blob })),
   };
 
@@ -603,6 +621,11 @@ export function createDesk(options: DeskOptions): DeskGL {
   wash.lookAt(0, DESK_Y + 0.34, -0.655);
   world.add(wash);
 
+  const halo = new Mesh(keep(new PlaneGeometry(3.4, 1.15)), M.halo);
+  halo.position.set(0, DESK_Y - 0.02 + 0.575, -0.618);
+  halo.renderOrder = 2;
+  world.add(halo);
+
   /* The desk mat: felt, a little lighter than the desk, with a soft edge. */
   const deskMat = new Mesh(keep(new RoundedBoxGeometry(1.02, 0.004, 0.43, 2, 0.002)), M.mat);
   deskMat.position.set(-0.02, DESK_Y + 0.002, 0.17);
@@ -697,7 +720,7 @@ export function createDesk(options: DeskOptions): DeskGL {
   const main = monitor(0.6, 0.3375, textures.main, true);
   mount(main, new Vector3(0, 1.1, -0.2), 0, 1.06);
   const left = monitor(0.53, 0.298, textures.left, false);
-  mount(left, new Vector3(-0.6, 1.08, -0.06), 0.52, 1.04);
+  mount(left, new Vector3(-0.56, 1.08, -0.07), 0.42, 1.04);
   const side = monitor(0.298, 0.53, textures.side, false);
   mount(side, new Vector3(0.53, 1.17, -0.08), -0.55, 1.06);
   main.base = 1.25;
@@ -940,6 +963,47 @@ export function createDesk(options: DeskOptions): DeskGL {
   world.add(mouse);
   contact(0.27, 0.23, 0.09, 0.14, 0.7, -0.12);
 
+  const kbCable = new Mesh(
+    keep(
+      new TubeGeometry(
+        new CatmullRomCurve3([
+          new Vector3(-0.02, TOP + 0.012, 0.135),
+          new Vector3(-0.06, TOP + 0.004, 0.03),
+          new Vector3(0.035, TOP + 0.004, -0.19),
+          new Vector3(0.02, TOP + 0.004, -0.37),
+        ]),
+        48,
+        0.0024,
+        8,
+        false,
+      ),
+    ),
+    M.rubber,
+  );
+  kbCable.castShadow = true;
+  world.add(kbCable);
+
+  /* ---- a mug, by the microphone's arm: nothing opens from it, a desk has one */
+
+  const mug = new Group();
+  const mugBody = new Mesh(keep(new CylinderGeometry(0.039, 0.035, 0.09, 40)), M.cup);
+  mugBody.position.y = 0.045;
+  mug.add(mugBody);
+  const mugTop = new Mesh(keep(new CylinderGeometry(0.0345, 0.0345, 0.002, 40)), M.coffee);
+  mugTop.position.y = 0.0895;
+  mug.add(mugTop);
+  const mugHandle = new Mesh(keep(new TorusGeometry(0.024, 0.0055, 10, 28, Math.PI)), M.cup);
+  mugHandle.rotation.z = -Math.PI / 2;
+  mugHandle.position.set(0.037, 0.046, 0);
+  mug.add(mugHandle);
+  mug.traverse((o: InstanceType<typeof Object3D>) => {
+    o.castShadow = true;
+  });
+  mug.position.set(0.66, TOP, 0.21);
+  mug.rotation.y = -0.5;
+  world.add(mug);
+  contact(0.66, 0.21, 0.13, 0.13, 0.7);
+
   /* ---- the phone, face up, its screen lit with the cyan dot */
 
   const phone = new Group();
@@ -1021,10 +1085,13 @@ export function createDesk(options: DeskOptions): DeskGL {
     const tint = colors.tint;
     scene.background = night ? mix(deep, "#000000", 0.55) : mix(tint, mid, 0.22);
     M.backing.color = night ? mix(deep, "#000000", 0.6) : mix(tint, mid, 0.42);
-    M.wall.color = night ? mix(deep, mid, 0.16) : mix(tint, mid, 0.26);
+    M.wall.color = night ? mix(deep, mid, 0.16) : mix(tint, mid, 0.34);
     M.floor.color = night ? mix(deep, "#000000", 0.5) : mix(mid, deep, 0.5);
-    M.desk.color = night ? mix(deep, mid, 0.1) : mix(mid, deep, 0.62);
-    M.mat.color = night ? mix(deep, "#000000", 0.3) : mix(deep, mid, 0.14);
+    M.desk.color = night ? mix(deep, mid, 0.1) : mix(deep, mid, 0.34);
+    M.mat.color = night ? mix(deep, "#000000", 0.3) : mix(deep, "#000000", 0.12);
+    M.cup.color = night ? mix(mid, deep, 0.45) : mix(mid, tint, 0.2);
+    M.coffee.color = mix(deep, "#000000", 0.7);
+    M.halo.color = new Color(colors.dot);
     M.metal.color = night ? mix(deep, mid, 0.35) : mix(tint, mid, 0.45);
     M.housing.color = night ? mix(deep, "#000000", 0.35) : mix(deep, mid, 0.12);
     M.keycap.color = night ? mix(deep, "#000000", 0.15) : mix(deep, mid, 0.18);
@@ -1081,9 +1148,9 @@ export function createDesk(options: DeskOptions): DeskGL {
     camera.position.set(
       state.eased.x * 0.06,
       between(1.75, 1.42) - state.eased.y * 0.03 + pull * 0.07,
-      between(1.5, 1.25) + pull * 0.5,
+      between(1.5, 1.3) + pull * 0.5,
     );
-    camera.fov = between(60, 44);
+    camera.fov = between(60, 45);
     camera.aspect = aspect;
     camera.lookAt(0, between(0.93, 0.98), between(-0.05, -0.15));
     camera.updateProjectionMatrix();
@@ -1103,11 +1170,12 @@ export function createDesk(options: DeskOptions): DeskGL {
     }
     phoneScreenMaterial.emissiveIntensity = 0.05 + screens * 0.85 * (1 + state.lift.phone * 0.4);
     screenSpot.intensity = screens * 2.4 * level.screen;
-    wash.intensity = led * 30 * level.led;
+    wash.intensity = led * 46 * level.led;
+    M.halo.opacity = led * (colors.look === "night" ? 0.5 : 0.1);
     M.strip.color = new Color(colors.dot).multiplyScalar(0.2 + led * 1.6);
     keyLight.intensity = key * 9 * level.key;
     keySpot.intensity = key * 5 * level.key;
-    M.diffuser.emissiveIntensity = 0.08 + key * 1.6;
+    M.diffuser.emissiveIntensity = 0.04 + key * 0.62;
     hemi.intensity = colors.look === "night" ? 0.5 : 1.25;
     sun.intensity = level.sun * 2.6;
     /* Under the pointer, a small light in his cyan comes up over the object. */

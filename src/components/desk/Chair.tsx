@@ -50,10 +50,10 @@ const shift = (tag: Tag) => (tag[2] === "start" ? "0%" : tag[2] === "end" ? "-10
 
 /* In reading order: the three screens, the notebook, then the three that lead elsewhere. */
 const SPOTS: Spot[] = [
-  { kind: "screen", icon: ChartLineUpIcon, box: [560, 150, 480, 288], tag: [0.5, 0.8], small: [0.95, 0.16, "end"], model: [0.5, 0.86], modelSmall: [0.5, 0.2] },
-  { kind: "sessions", icon: ClockIcon, box: [296, 170, 250, 292], tag: [0.06, 0.84, "start"], model: [0.1, 0.88, "start"], modelSmall: [0.04, 1.08, "start"] },
-  { kind: "names", icon: FunctionIcon, box: [1098, 112, 206, 388], tag: [0.94, 0.9, "end"], model: [0.9, 0.92, "end"], modelSmall: [0.96, -0.06, "end"] },
-  { kind: "notebook", icon: BookOpenTextIcon, box: [352, 840, 274, 186], tag: [0.5, 1.04], model: [0.5, 0.52], modelSmall: [0.5, 1.1] },
+  { kind: "screen", icon: ChartLineUpIcon, box: [560, 150, 480, 288], tag: [0.5, 0.8], small: [0.95, 0.16, "end"], model: [0.5, 0.86], modelSmall: [0.5, 1.13] },
+  { kind: "sessions", icon: ClockIcon, box: [296, 170, 250, 292], tag: [0.06, 0.84, "start"], model: [0.1, 0.88, "start"], modelSmall: [0.04, -0.1, "start"] },
+  { kind: "names", icon: FunctionIcon, box: [1098, 112, 206, 388], tag: [0.94, 0.9, "end"], model: [0.5, 0.8], modelSmall: [0.96, -0.06, "end"] },
+  { kind: "notebook", icon: BookOpenTextIcon, box: [352, 840, 274, 186], tag: [0.5, 1.04], model: [0.5, 0.98], modelSmall: [0.5, 1.1] },
   { kind: "mic", icon: MicrophoneStageIcon, box: [1036, 344, 72, 166], tag: [0.5, 1.12], model: [1.06, 0.3, "start"], modelSmall: [1, 0.2, "start"] },
   { kind: "camera", icon: CameraIcon, box: [322, 672, 196, 138], tag: [0.5, -0.12], small: [0, -0.12, "start"], model: [0.5, -0.16], modelSmall: [0.2, -0.2, "start"] },
   { kind: "phone", icon: DeviceMobileIcon, box: [1116, 798, 168, 214], tag: [0.5, -0.1], model: [0.5, -0.14], modelSmall: [1, 1.1, "end"] },
