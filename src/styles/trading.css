@@ -631,7 +631,7 @@
    * screens stay dark in both, as monitors do, and light the desk in his cyan.
    */
   .chair {
-    --chair-wall: color-mix(in oklab, var(--tone-deep) 60%, black);
+    --chair-wall: color-mix(in oklab, var(--tone-deep) 74%, black);
     --chair-slat: color-mix(in oklab, var(--tone-deep) 82%, var(--tone-mid));
     --chair-slat-edge: color-mix(in oklab, var(--tone-tint) 7%, transparent);
     --chair-desk-far: color-mix(in oklab, var(--tone-deep) 74%, var(--tone-mid));
@@ -659,7 +659,7 @@
   }
 
   :root[data-theme="morning"] .chair {
-    --chair-wall: color-mix(in oklab, var(--tone-tint) 46%, var(--tone-mid));
+    --chair-wall: color-mix(in oklab, var(--tone-tint) 60%, var(--tone-mid));
     --chair-slat: color-mix(in oklab, var(--tone-tint) 76%, var(--tone-mid));
     --chair-slat-edge: color-mix(in oklab, white 34%, transparent);
     --chair-desk-far: color-mix(in oklab, var(--tone-deep) 58%, var(--tone-mid));
@@ -1325,6 +1325,18 @@
       gap: 0.3rem;
       padding: 0.25rem 0.55rem 0.25rem 0.4rem;
       font-size: 0.6875rem;
+    }
+
+    /* On the modelled desk a phone's view is small: the tags are a little smaller still, so the desk shows between them. */
+    .chair-view[data-desk="on"] .chair-spot .chair-tag {
+      gap: 0.25rem;
+      padding: 0.2rem 0.45rem 0.2rem 0.35rem;
+      font-size: 0.625rem;
+    }
+
+    .chair-view[data-desk="on"] .chair-tag-dot {
+      width: 0.375rem;
+      height: 0.375rem;
     }
   }
 

@@ -57,9 +57,9 @@ export default function ChairScene({ brand, madeUp, sessions, names }: ChairScen
       <defs>
         {/* The slatted wall: his banner's vertical lines, made into wood. */}
         <pattern id="chair-slats" width="50" height="620" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="32" height="620" className="chair-slat" />
+          <rect x="0" y="0" width="39" height="620" className="chair-slat" />
           <rect x="0" y="0" width="2" height="620" className="chair-slat-edge" />
-          <rect x="32" y="0" width="18" height="620" className="chair-slat-gap" />
+          <rect x="39" y="0" width="11" height="620" className="chair-slat-gap" />
         </pattern>
         <linearGradient id="chair-desk-top" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" className="chair-stop-desk-far" />
