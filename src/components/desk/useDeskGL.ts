@@ -24,13 +24,15 @@ interface DeskWords {
 
 type Connection = { saveData?: boolean };
 
-/** Whether this device should be offered the 3D desk at all. */
+/** Whether this device should be offered the 3D desk at all: not one that saves data, and only one that can draw it. */
 function canDraw(): boolean {
   const connection = (navigator as Navigator & { connection?: Connection }).connection;
   if (connection?.saveData) return false;
   try {
-    const probe = document.createElement("canvas");
-    return Boolean(probe.getContext("webgl2"));
+    const probe = document.createElement("canvas").getContext("webgl2");
+    if (!probe) return false;
+    probe.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }
@@ -99,7 +101,9 @@ export function useDeskGL(
   const still = useStill();
   const look = useLook();
   const party = useParty();
-  const [mode, setMode] = useState<DeskMode>("waiting");
+  /* How far the 3D desk has come; "gone" once it has given up, or was never possible here. */
+  const [stage, setStage] = useState<"waiting" | "loading" | "on" | "gone">("waiting");
+  const mode: DeskMode = still || stage === "gone" ? "still" : stage;
   const desk = useRef<DeskGL | null>(null);
   const wordsRef = useRef(words);
   const rectsRef = useRef(onRects);
@@ -109,24 +113,16 @@ export function useDeskGL(
     rectsRef.current = onRects;
   });
 
-  /* Less motion: the drawing, always. Otherwise wait for the desk to come near, then load. */
+  /* Less motion: the drawing, always. Otherwise wait for the desk to come near, then see whether it can be drawn here. */
   useEffect(() => {
-    if (still) {
-      setMode("still");
-      return;
-    }
     const node = view.current;
-    if (!node) return;
-    if (!canDraw()) {
-      setMode("still");
-      return;
-    }
+    if (still || !node) return;
     const near = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          near.disconnect();
-          setMode((current) => (current === "waiting" ? "loading" : current));
-        }
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        const able = canDraw();
+        setStage((current) => (current === "waiting" ? (able ? "loading" : "gone") : current));
       },
       { rootMargin: "900px 0px" },
     );
@@ -153,7 +149,7 @@ export function useDeskGL(
       made = null;
       desk.current = null;
       rectsRef.current(null);
-      setMode("still");
+      setStage("gone");
     };
 
     (async () => {
@@ -167,7 +163,7 @@ export function useDeskGL(
           fonts: readFonts(node),
           onRects: (rects) => rectsRef.current(rects),
           onReady: () => {
-            if (!gone) setMode("on");
+            if (!gone) setStage("on");
           },
           onFail: () => giveUp(),
         });
@@ -225,6 +221,9 @@ export function useDeskGL(
       cleanups.forEach((undo) => undo());
       made?.dispose();
       desk.current = null;
+      rectsRef.current(null);
+      /* Less motion was asked for while the desk was up: if it is allowed again, the desk loads again. */
+      setStage((current) => (current === "gone" ? current : "waiting"));
     };
   }, [live, view, canvas]);
 

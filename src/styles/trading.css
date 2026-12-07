@@ -717,6 +717,54 @@
     }
   }
 
+  /*
+   * The modelled desk (DeskGL.ts) is drawn on this canvas, over the drawing. It
+   * stays clear until its first picture is ready, then comes up over the
+   * drawing like a light being turned on. Over both lies the lens: the edge of
+   * sight, a little darker, as from a seat.
+   */
+  .chair-gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .chair-view[data-desk="on"] .chair-gl {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .chair-lens {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 78% 82% at 50% 44%, transparent 58%, color-mix(in oklab, black 34%, transparent));
+    opacity: 0;
+  }
+
+  .chair-view[data-desk="on"] .chair-lens {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chair-gl,
+    .chair-lens {
+      transition:
+        opacity 1100ms ease,
+        visibility 0s linear 1100ms;
+    }
+
+    .chair-view[data-desk="on"] .chair-gl,
+    .chair-view[data-desk="on"] .chair-lens {
+      transition:
+        opacity 1100ms ease,
+        visibility 0s;
+    }
+  }
+
   /* ---- the drawing's colours */
 
   .chair-wall {
@@ -970,14 +1018,33 @@
     list-style: none;
   }
 
+  /*
+   * With the drawing, a button sits where its object is drawn: --x, --y, --w
+   * and --h are that place as parts of the drawing (1600 by 1300), and these
+   * lines turn them into a place in the view, the same way .chair-canvas is laid
+   * in it. On the modelled desk Chair.tsx writes the place itself.
+   */
   .chair-spot {
     position: absolute;
+    left: calc(var(--x) * 100cqw);
+    top: calc((var(--y) - 0.0615) * 81.25cqw);
+    width: calc(var(--w) * 100cqw);
+    height: calc(var(--h) * 81.25cqw);
     display: block;
     border-radius: 14px;
     cursor: pointer;
     transition:
       box-shadow 180ms ease,
       background-color 180ms ease;
+  }
+
+  @media (max-width: 40rem) {
+    .chair-spot {
+      left: calc(50cqw + (var(--x) - 0.5) * 123.077cqh);
+      top: calc(var(--y) * 100cqh);
+      width: calc(var(--w) * 123.077cqh);
+      height: calc(var(--h) * 100cqh);
+    }
   }
 
   .chair-spot:hover,
@@ -987,6 +1054,12 @@
     box-shadow:
       0 0 0 2px var(--dot),
       0 0 36px -6px color-mix(in oklab, var(--dot) 70%, transparent);
+  }
+
+  /* On the modelled desk a pointer needs no box round the object: a light comes up over it. The keyboard keeps its ring. */
+  .chair-view[data-desk="on"] .chair-spot:hover:not(:focus-visible) {
+    background: transparent;
+    box-shadow: none;
   }
 
   /* The tag on each object: his cyan dot and what the object opens. */

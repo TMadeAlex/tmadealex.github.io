@@ -22,6 +22,7 @@ import {
   Box3,
   BoxGeometry,
   CanvasTexture,
+  CapsuleGeometry,
   CatmullRomCurve3,
   Color,
   CylinderGeometry,
@@ -39,6 +40,7 @@ import {
   PMREMGenerator,
   PerspectiveCamera,
   PlaneGeometry,
+  PointLight,
   Quaternion,
   RectAreaLight,
   RepeatWrapping,
@@ -46,6 +48,7 @@ import {
   Scene,
   SphereGeometry,
   SpotLight,
+  TorusGeometry,
   TubeGeometry,
   Vector3,
   WebGLRenderer,
@@ -105,6 +108,9 @@ export interface DeskGL {
 }
 
 /* ---------------------------------------------------------------- small helpers */
+
+/* The package comes without types (three.d.ts): these stand for its own kinds of thing. */
+type V3 = InstanceType<typeof Vector3>;
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const smooth = (a: number, b: number, v: number) => {
@@ -186,7 +192,7 @@ function blobTexture() {
 }
 
 /** A rod from one point to another, as a cylinder. */
-function rod(from: Vector3, to: Vector3, radius: number, material: unknown, segments = 16) {
+function rod(from: V3, to: V3, radius: number, material: unknown, segments = 16) {
   const length = from.distanceTo(to);
   const mesh = new Mesh(new CylinderGeometry(radius, radius, length, segments), material);
   mesh.position.copy(from).add(to).multiplyScalar(0.5);
@@ -242,6 +248,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     keycap: keep(new MeshStandardMaterial({ roughness: 0.62, metalness: 0 })),
     accent: keep(new MeshStandardMaterial({ roughness: 0.5, metalness: 0 })),
     rubber: keep(new MeshStandardMaterial({ roughness: 0.85, metalness: 0 })),
+    foam: keep(new MeshStandardMaterial({ roughness: 1, metalness: 0, bumpMap: felt, bumpScale: 2.4 })),
     grille: keep(new MeshStandardMaterial({ roughness: 0.42, metalness: 0.9, bumpMap: felt, bumpScale: 1.2 })),
     glass: keep(
       new MeshPhysicalMaterial({ roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, iridescence: 0.8, iridescenceIOR: 1.6 }),
@@ -300,9 +307,17 @@ export function createDesk(options: DeskOptions): DeskGL {
     /* A thin bar along the top, as a platform has. */
     g.fillStyle = "rgba(230,250,250,0.05)";
     g.fillRect(0, 0, W, 56);
+    /* Three blank tabs and his mark: no market is named, since the candles are made up. */
+    g.fillStyle = "rgba(230,250,250,0.09)";
+    [0, 1, 2].forEach((k) => {
+      g.beginPath();
+      g.roundRect(28 + k * 132, 16, 116, 26, 8);
+      g.fill();
+    });
+    g.fillStyle = ink.dot;
+    g.fillRect(28, 40, 116, 3);
     g.fillStyle = ink.faint;
     g.font = `500 22px ${fonts.mono}`;
-    g.fillText("NQ · 1m", 28, 36);
     g.textAlign = "right";
     g.fillText(words.brand, W - 28, 36);
     g.textAlign = "left";
@@ -583,9 +598,9 @@ export function createDesk(options: DeskOptions): DeskGL {
   const strip = new Mesh(keep(new BoxGeometry(1.7, 0.008, 0.008)), M.strip);
   strip.position.set(0, DESK_Y - 0.03, -0.405);
   world.add(strip);
-  const wash = new RectAreaLight(0xffffff, 1, 1.9, 0.12);
-  wash.position.set(0, DESK_Y + 0.02, -0.46);
-  wash.lookAt(0, DESK_Y + 0.9, -0.655);
+  const wash = new RectAreaLight(0xffffff, 1, 1.76, 0.05);
+  wash.position.set(0, DESK_Y - 0.02, -0.43);
+  wash.lookAt(0, DESK_Y + 0.34, -0.655);
   world.add(wash);
 
   /* The desk mat: felt, a little lighter than the desk, with a soft edge. */
@@ -665,7 +680,7 @@ export function createDesk(options: DeskOptions): DeskGL {
   }
 
   /** Places a monitor and gives it an arm from the pole. */
-  function mount(screen: Screen, at: Vector3, yaw: number, armY: number) {
+  function mount(screen: Screen, at: V3, yaw: number, armY: number) {
     screen.group.position.copy(at);
     screen.group.rotation.y = yaw;
     world.add(screen.group);
@@ -692,7 +707,8 @@ export function createDesk(options: DeskOptions): DeskGL {
 
   /* ---- the key light, on its own pole at the back left, turned to the seat */
 
-  const keyPole = rod(new Vector3(-0.86, DESK_Y, -0.36), new Vector3(-0.86, DESK_Y + 0.86, -0.36), 0.011, M.metal);
+  const KEY_Y = DESK_Y + 0.7;
+  const keyPole = rod(new Vector3(-0.86, DESK_Y, -0.36), new Vector3(-0.86, KEY_Y, -0.36), 0.011, M.metal);
   world.add(keyPole);
   const keyClamp = new Mesh(keep(new RoundedBoxGeometry(0.05, 0.04, 0.06, 2, 0.006)), M.metal);
   keyClamp.position.set(-0.86, DESK_Y + 0.02, -0.36);
@@ -705,10 +721,10 @@ export function createDesk(options: DeskOptions): DeskGL {
   const keyFace = new Mesh(keep(new PlaneGeometry(0.335, 0.205)), M.diffuser);
   keyFace.position.z = 0.0165;
   keyPanel.add(keyFace);
-  keyPanel.position.set(-0.8, DESK_Y + 0.86, -0.3);
+  keyPanel.position.set(-0.79, KEY_Y, -0.3);
   keyPanel.lookAt(0.1, 1.2, 1.1);
   world.add(keyPanel);
-  world.add(rod(new Vector3(-0.86, DESK_Y + 0.84, -0.36), keyPanel.position.clone().add(new Vector3(0, 0, -0.03)), 0.008, M.metal));
+  world.add(rod(new Vector3(-0.86, KEY_Y - 0.02, -0.36), keyPanel.position.clone().add(new Vector3(0, 0, -0.03)), 0.008, M.metal));
   const keyLight = new RectAreaLight(0xffffff, 1, 0.335, 0.205);
   keyLight.position.copy(keyPanel.position);
   keyLight.quaternion.copy(keyPanel.quaternion);
@@ -735,66 +751,68 @@ export function createDesk(options: DeskOptions): DeskGL {
   screenSpot.shadow.radius = 8;
   world.add(screenSpot, screenSpot.target);
 
-  /* ---- the microphone on its boom arm, from the back right */
+  /* ---- the microphone, on a low arm that swings in under the screens from the back right */
 
   const micGroup = new Group();
-  const micAt = new Vector3(0.39, 1.02, 0.14);
-  const boomBase = new Vector3(0.86, DESK_Y, -0.33);
-  const boomRise = new Vector3(0.86, DESK_Y + 0.1, -0.33);
-  const boomElbow = new Vector3(0.74, DESK_Y + 0.66, -0.12);
-  const boomEnd = micAt.clone().add(new Vector3(0.03, 0.11, -0.03));
-  world.add(rod(boomBase, boomRise, 0.016, M.metal));
-  world.add(rod(boomRise, boomElbow, 0.009, M.metal));
-  world.add(rod(boomRise.clone().add(new Vector3(0.012, 0.03, 0.02)), boomElbow.clone().add(new Vector3(0.012, -0.03, 0.02)), 0.0035, M.metal));
-  world.add(rod(boomElbow, boomEnd, 0.009, M.metal));
-  world.add(rod(boomElbow.clone().add(new Vector3(0, -0.035, 0.012)), boomEnd.clone().add(new Vector3(0, -0.02, 0.01)), 0.0035, M.metal));
-  const elbowJoint = new Mesh(keep(new CylinderGeometry(0.018, 0.018, 0.026, 18)), M.metal);
-  elbowJoint.position.copy(boomElbow);
-  elbowJoint.rotation.z = Math.PI / 2;
-  world.add(elbowJoint);
-  const boomClamp = new Mesh(keep(new RoundedBoxGeometry(0.06, 0.05, 0.07, 2, 0.008)), M.metal);
-  boomClamp.position.set(0.86, DESK_Y + 0.02, -0.33);
-  world.add(boomClamp);
-  contact(0.86, -0.33, 0.14, 0.12, 0.55);
-  /* The microphone itself: a long body, a rounded grille at the front, on a yoke. */
-  const micBody = new Mesh(keep(new CylinderGeometry(0.03, 0.028, 0.15, 28)), M.housing);
-  micBody.rotation.x = Math.PI / 2;
-  micBody.castShadow = true;
-  micGroup.add(micBody);
-  const micGrille = new Mesh(keep(new SphereGeometry(0.0315, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2)), M.grille);
-  micGrille.rotation.x = Math.PI / 2;
-  micGrille.position.z = 0.075;
-  micGrille.scale.set(1, 1.5, 1);
-  micGroup.add(micGrille);
-  const grilleBand = new Mesh(keep(new CylinderGeometry(0.0318, 0.0318, 0.03, 28)), M.grille);
-  grilleBand.rotation.x = Math.PI / 2;
-  grilleBand.position.z = 0.062;
-  micGroup.add(grilleBand);
-  const micTail = new Mesh(keep(new CylinderGeometry(0.02, 0.028, 0.02, 24)), M.metal);
-  micTail.rotation.x = Math.PI / 2;
-  micTail.position.z = -0.085;
-  micGroup.add(micTail);
-  for (const x of [-0.036, 0.036]) {
-    const yoke = new Mesh(keep(new BoxGeometry(0.006, 0.06, 0.016)), M.metal);
-    yoke.position.set(x, 0.022, -0.01);
-    micGroup.add(yoke);
+  const micAt = new Vector3(0.43, DESK_Y + 0.215, 0.07);
+  const boomBase = new Vector3(0.8, DESK_Y, -0.31);
+  const boomTop = new Vector3(0.8, DESK_Y + 0.085, -0.31);
+  const boomElbow = new Vector3(0.67, DESK_Y + 0.085, 0.0);
+  const boomEnd = new Vector3(0.45, DESK_Y + 0.085, 0.05);
+  world.add(rod(boomBase, boomTop.clone().add(new Vector3(0, 0.012, 0)), 0.015, M.metal));
+  world.add(rod(boomTop, boomElbow, 0.011, M.metal));
+  world.add(rod(boomElbow, boomEnd, 0.011, M.metal));
+  for (const at of [boomTop, boomElbow, boomEnd]) {
+    const joint = new Mesh(keep(new CylinderGeometry(0.017, 0.017, 0.03, 20)), M.housing);
+    joint.position.copy(at);
+    joint.castShadow = true;
+    world.add(joint);
   }
-  const yokeTop = new Mesh(keep(new BoxGeometry(0.078, 0.006, 0.016)), M.metal);
-  yokeTop.position.set(0, 0.052, -0.01);
-  micGroup.add(yokeTop);
+  const boomClamp = new Mesh(keep(new RoundedBoxGeometry(0.06, 0.05, 0.07, 2, 0.008)), M.metal);
+  boomClamp.position.set(0.8, DESK_Y + 0.02, -0.31);
+  world.add(boomClamp);
+  contact(0.8, -0.31, 0.14, 0.12, 0.55);
+  /* The microphone itself: a long dark body, a foam windscreen at the front, held in a ring. Its front is +z. */
+  const micBody = new Mesh(keep(new CylinderGeometry(0.0235, 0.0235, 0.14, 28)), M.housing);
+  micBody.rotation.x = Math.PI / 2;
+  micBody.position.z = -0.03;
+  micGroup.add(micBody);
+  const micBand = new Mesh(keep(new CylinderGeometry(0.0246, 0.0246, 0.01, 28)), M.metal);
+  micBand.rotation.x = Math.PI / 2;
+  micBand.position.z = 0.034;
+  micGroup.add(micBand);
+  const micFoam = new Mesh(keep(new CapsuleGeometry(0.033, 0.04, 10, 28)), M.foam);
+  micFoam.rotation.x = Math.PI / 2;
+  micFoam.position.z = 0.078;
+  micGroup.add(micFoam);
+  const micTail = new Mesh(keep(new CylinderGeometry(0.016, 0.0235, 0.018, 24)), M.metal);
+  micTail.rotation.x = Math.PI / 2;
+  micTail.position.z = -0.109;
+  micGroup.add(micTail);
+  const micRing = new Mesh(keep(new TorusGeometry(0.036, 0.0042, 10, 40)), M.metal);
+  micRing.position.z = -0.04;
+  micGroup.add(micRing);
+  const micStem = new Mesh(keep(new CylinderGeometry(0.006, 0.006, 0.05, 12)), M.metal);
+  micStem.position.set(0, -0.062, -0.04);
+  micGroup.add(micStem);
+  micGroup.traverse((o: InstanceType<typeof Object3D>) => {
+    o.castShadow = true;
+  });
   micGroup.position.copy(micAt);
-  micGroup.lookAt(0, 1.22, 1.2);
+  micGroup.lookAt(0.02, 1.25, 0.95);
   world.add(micGroup);
-  world.add(rod(micAt.clone().add(new Vector3(0, 0.055, -0.01)), boomEnd, 0.006, M.metal));
-  /* The cable, from the tail of the microphone down along the arm. */
+  micGroup.updateMatrixWorld(true);
+  world.add(rod(micGroup.localToWorld(new Vector3(0, -0.085, -0.04)), boomEnd, 0.007, M.metal));
+  /* The cable, from the tail of the microphone down along the arm to the clamp. */
   const cableCurve = new CatmullRomCurve3([
-    micGroup.localToWorld(new Vector3(0, 0, -0.095)),
-    micAt.clone().add(new Vector3(0.04, -0.03, -0.12)),
-    boomElbow.clone().add(new Vector3(0.02, -0.1, 0.0)),
-    boomRise.clone().add(new Vector3(0.02, 0.1, 0.03)),
-    new Vector3(0.88, DESK_Y + 0.01, -0.3),
+    micGroup.localToWorld(new Vector3(0, 0, -0.118)),
+    micGroup.localToWorld(new Vector3(0, -0.05, -0.17)),
+    boomEnd.clone().add(new Vector3(0.05, -0.012, -0.03)),
+    boomElbow.clone().add(new Vector3(0.0, -0.016, -0.02)),
+    boomTop.clone().add(new Vector3(0.02, -0.02, 0.03)),
+    new Vector3(0.83, DESK_Y + 0.004, -0.27),
   ]);
-  const cable = new Mesh(keep(new TubeGeometry(cableCurve, 64, 0.0028, 8, false)), M.rubber);
+  const cable = new Mesh(keep(new TubeGeometry(cableCurve, 80, 0.0028, 8, false)), M.rubber);
   cable.castShadow = true;
   world.add(cable);
 
@@ -941,6 +959,20 @@ export function createDesk(options: DeskOptions): DeskGL {
   world.add(phone);
   contact(0.47, 0.28, 0.12, 0.2, 0.65, -0.32);
 
+  /* ---- the arms of the chair, at the foot of the picture: seen while the chair is pulled up, and in a phone's taller view */
+
+  for (const x of [-0.31, 0.31]) {
+    const pad = new Mesh(keep(new RoundedBoxGeometry(0.088, 0.034, 0.27, 4, 0.015)), M.rubber);
+    pad.position.set(x, DESK_Y - 0.055, 0.75);
+    pad.rotation.y = x < 0 ? -0.07 : 0.07;
+    pad.castShadow = true;
+    pad.receiveShadow = true;
+    world.add(pad);
+    const post = new Mesh(keep(new BoxGeometry(0.034, 0.42, 0.058)), M.housing);
+    post.position.set(x + Math.sign(x) * 0.018, DESK_Y - 0.28, 0.8);
+    world.add(post);
+  }
+
   /* ---- the lights */
 
   const hemi = new HemisphereLight(0xffffff, 0x000000, 1);
@@ -961,7 +993,12 @@ export function createDesk(options: DeskOptions): DeskGL {
   sun.shadow.radius = 5;
   world.add(sun, sun.target);
 
-  /* ---- what can be pointed at: each object's own parts, and the materials that light up under the pointer */
+  /* The light that comes up over an object under the pointer. */
+  const hoverLight = new PointLight(0xffffff, 0, 0.8, 2);
+  world.add(hoverLight);
+  const box = new Box3();
+
+  /* ---- what can be pointed at: each object's own parts */
 
   const pick: Record<DeskKind, InstanceType<typeof Object3D>> = {
     screen: main.glass,
@@ -992,6 +1029,8 @@ export function createDesk(options: DeskOptions): DeskGL {
     M.housing.color = night ? mix(deep, "#000000", 0.35) : mix(deep, mid, 0.12);
     M.keycap.color = night ? mix(deep, "#000000", 0.15) : mix(deep, mid, 0.18);
     M.rubber.color = mix(deep, "#000000", 0.55);
+    M.foam.color = mix(deep, "#000000", 0.72);
+    hoverLight.color = new Color(colors.dot);
     M.grille.color = night ? mix(deep, tint, 0.28) : mix(tint, mid, 0.3);
     M.glass.color = mix(deep, "#000000", 0.6);
     M.glass.iridescenceThicknessRange = [180, 520];
@@ -1035,17 +1074,18 @@ export function createDesk(options: DeskOptions): DeskGL {
 
   function place() {
     const aspect = width / height;
-    const t = smooth(0.8, 1.6, aspect); /* 0 on a phone, 1 on a wide screen */
+    const t = smooth(0.8, 1.5, aspect); /* 0 on a phone, 1 on a wide screen */
     const pull = 1 - state.shown; /* the chair, pulled back before it is pulled up */
-    const eye = new Vector3(
-      state.eased.x * 0.05,
-      1.33 + (1 - t) * 0.16 + state.eased.y * 0.025 + pull * 0.05,
-      1.16 + (1 - t) * 0.62 + pull * 0.4,
+    const between = (phone: number, wide: number) => phone + (wide - phone) * t;
+    /* A wide screen looks across the desk; a phone's tall view looks down on it from a little higher and further back. */
+    camera.position.set(
+      state.eased.x * 0.06,
+      between(1.75, 1.42) - state.eased.y * 0.03 + pull * 0.07,
+      between(1.5, 1.25) + pull * 0.5,
     );
-    camera.fov = 34 + (1 - t) * 16;
+    camera.fov = between(60, 44);
     camera.aspect = aspect;
-    camera.position.copy(eye);
-    camera.lookAt(0, 0.97 - (1 - t) * 0.02, -0.12);
+    camera.lookAt(0, between(0.93, 0.98), between(-0.05, -0.15));
     camera.updateProjectionMatrix();
   }
 
@@ -1070,33 +1110,23 @@ export function createDesk(options: DeskOptions): DeskGL {
     M.diffuser.emissiveIntensity = 0.08 + key * 1.6;
     hemi.intensity = colors.look === "night" ? 0.5 : 1.25;
     sun.intensity = level.sun * 2.6;
-    /* Under the pointer, an object takes a little of his cyan. */
+    /* Under the pointer, a small light in his cyan comes up over the object. */
+    let most: DeskKind | null = null;
     for (const kind of ["notebook", "mic", "camera", "phone"] as DeskKind[]) {
-      const amount = state.lift[kind];
-      lifted[kind].forEach((material) => {
-        material.emissive = new Color(colors.dot);
-        material.emissiveIntensity = amount * 0.12;
-      });
+      if (state.lift[kind] > 0.002 && (!most || state.lift[kind] > state.lift[most])) most = kind;
     }
-  }
-
-  /* Each object that lights up under the pointer gets its own copies of its materials. */
-  const lifted = {} as Record<DeskKind, InstanceType<typeof MeshStandardMaterial>[]>;
-  for (const kind of ["notebook", "mic", "camera", "phone"] as DeskKind[]) {
-    const own = new Map<unknown, InstanceType<typeof MeshStandardMaterial>>();
-    pick[kind].traverse((o: InstanceType<typeof Mesh>) => {
-      if (!o.isMesh || Array.isArray(o.material)) return;
-      if (o.material === phoneScreenMaterial) return;
-      if (!own.has(o.material)) own.set(o.material, keep(o.material.clone()));
-      o.material = own.get(o.material);
-    });
-    lifted[kind] = [...own.values()];
+    if (most) {
+      box.setFromObject(pick[most]);
+      box.getCenter(hoverLight.position);
+      hoverLight.position.y = box.max.y + 0.1;
+      hoverLight.position.z += 0.08;
+      hoverLight.intensity = state.lift[most] * 0.09;
+    } else hoverLight.intensity = 0;
   }
 
   /* ---- where each object is on the screen */
 
   const corner = new Vector3();
-  const box = new Box3();
   let lastRects = "";
   function measure() {
     const rects = {} as Record<DeskKind, DeskRect>;
