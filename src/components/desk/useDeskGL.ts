@@ -18,6 +18,7 @@ export type DeskMode = "still" | "waiting" | "loading" | "on";
 interface DeskWords {
   brand: string;
   madeUp: string;
+  zone: string;
   sessions: { short: string; start: string; end: string }[];
   names: string[];
 }

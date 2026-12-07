@@ -81,10 +81,11 @@ export interface DeskColors {
 export interface DeskOptions {
   canvas: HTMLCanvasElement;
   colors: DeskColors;
-  /** His mark on the main screen's frame, the main screen's "Made up" tag, the sessions and the names. */
+  /** His mark on the main screen's frame, the main screen's "Made up" tag, the name of his time zone, the sessions and the names. */
   words: {
     brand: string;
     madeUp: string;
+    zone: string;
     sessions: { short: string; start: string; end: string }[];
     names: string[];
   };
@@ -464,7 +465,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     });
     g.fillStyle = ink.faint;
     g.font = `500 22px ${fonts.mono}`;
-    g.fillText("New York", x0, 70);
+    g.fillText(words.zone, x0, 70);
     textures.left.needsUpdate = true;
   }
 

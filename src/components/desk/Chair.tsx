@@ -231,6 +231,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
     {
       brand: desk.brand,
       madeUp: words.madeUp,
+      zone: desk.eastern,
       sessions: schedule.sessions.map(({ short, start, end }) => ({ short, start, end })),
       names: names.map((n) => n.name),
     },
