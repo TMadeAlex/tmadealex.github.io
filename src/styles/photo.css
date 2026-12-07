@@ -827,12 +827,12 @@
   .studio-spill {
     position: absolute;
     left: 50%;
-    top: calc(46% + var(--floor));
+    top: calc(46% + var(--floor) + 0.125rem);
     width: calc(var(--print-w) * 1.7);
     height: 4.5rem;
     transform: translateX(-50%);
     pointer-events: none;
-    background: radial-gradient(ellipse 50% 100% at 50% 0%, var(--studio-wash), transparent 80%);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--studio-wash), transparent);
   }
 
   .studio[data-lights="down"] .studio-dark {
