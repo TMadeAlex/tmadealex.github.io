@@ -509,9 +509,9 @@
     --studio-chrome-line: color-mix(in oklab, var(--tone-tint) 16%, transparent);
     --studio-wash: color-mix(in oklab, var(--tone-tint) 10%, transparent);
     --studio-beam: color-mix(in oklab, var(--tone-tint) 9%, transparent);
-    --studio-key: color-mix(in oklab, var(--tone-tint) 17%, transparent);
-    --studio-fill: color-mix(in oklab, var(--tone-tint) 5%, transparent);
-    --studio-falloff: color-mix(in oklab, var(--night) 78%, transparent);
+    --studio-key: color-mix(in oklab, var(--tone-tint) 24%, transparent);
+    --studio-fill: color-mix(in oklab, var(--tone-tint) 6%, transparent);
+    --studio-falloff: color-mix(in oklab, var(--night) 86%, transparent);
     --studio-floor-glow: color-mix(in oklab, var(--tone-tint) 10%, transparent);
     --studio-tape: color-mix(in oklab, var(--tone-tint) 34%, transparent);
     --studio-shade-color: var(--night);
@@ -823,6 +823,18 @@
     opacity: 0;
   }
 
+  /* The lamp's light on the floor, under the print in front. */
+  .studio-spill {
+    position: absolute;
+    left: 50%;
+    top: calc(46% + var(--floor));
+    width: calc(var(--print-w) * 1.7);
+    height: 4.5rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: radial-gradient(ellipse 50% 100% at 50% 0%, var(--studio-wash), transparent 80%);
+  }
+
   .studio[data-lights="down"] .studio-dark {
     opacity: 1;
   }
@@ -1050,6 +1062,11 @@
     opacity: 0;
   }
 
+  /* With the lights down the softbox is a shape in the dark. */
+  .studio[data-lights="down"] .studio-softbox {
+    opacity: 0.4;
+  }
+
 
   /* ---- the caption under the room */
 
@@ -1205,9 +1222,14 @@
       transition: none;
     }
 
+    .studio-softbox {
+      transition: opacity 700ms ease;
+    }
+
     /* The lamp's light comes up as its print turns to face the visitor. */
     .studio-beam,
-    .studio-pool {
+    .studio-pool,
+    .studio-spill {
       animation: studio-light-up 700ms ease both;
     }
 

@@ -497,6 +497,8 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                   {/* The light, in the visitor's own frame: the softbox's pool and its falling away, then the dark of "Lights down". */}
                   <div className="studio-key" />
                   <div className="studio-dark" />
+                  {/* The lamp's light, where it reaches the floor under the print in front. */}
+                  {dragging ? null : <div className="studio-spill" />}
                   {/* The prints, above the light: each with its lamp, its shadow, its sheen and its label. */}
                   {bays.map(({ entry, i, d, near, lit, transform }) => (
                     <div
