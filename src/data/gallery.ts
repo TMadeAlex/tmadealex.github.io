@@ -43,6 +43,11 @@ export interface GalleryItem {
   title: string;
   /** Optional: a sentence shown under the picture when it is opened. */
   caption?: string;
+  /**
+   * On the Spanish pages only (es/gallery.ts): the title, and the place where its words differ, in Spanish.
+   * His own title stays as he wrote it; this is shown under it, marked as a translation.
+   */
+  gloss?: string;
   /** What the picture shows, for someone who cannot see it. */
   alt: string;
   /** Optional: who made it, and the page it came from. Shown when the picture is opened. */

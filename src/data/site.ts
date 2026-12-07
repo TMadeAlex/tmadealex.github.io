@@ -120,7 +120,8 @@ export interface Site {
   /** The fixed bar at the foot of every page. */
   status: { label: string; next: string; until: string; scheduled: string; risk: string; riskHref: string };
   look: { night: string; morning: string; toNight: string; toMorning: string; heading: string };
-  party: { name: string; on: string; off: string; hint: string; heading: string };
+  /** `label` is what the switch is called for a screen reader and in its tooltip; it starts with `name`. */
+  party: { name: string; label: string; on: string; off: string; hint: string; heading: string };
   /** The language switch in the menu (it names the other language), and the welcome on a first visit. */
   languages: { heading: string; other: string; otherShort: string; otherLabel: string; otherLang: string; note: string };
   arrival: Arrival;
@@ -309,6 +310,7 @@ export const site: Site = {
   party: {
     heading: "For fun",
     name: "PARTY_MODE",
+    label: "PARTY_MODE: colour, confetti candles and a livelier cursor",
     on: "PARTY_MODE is on",
     off: "PARTY_MODE is off",
     hint: "Shift + P",

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import { MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
 import type { GalleryItem } from "@/data/gallery";
+import { Gloss } from "@/components/Cite";
 import Lightbox from "@/components/lightbox/Lightbox";
 import type { LightboxWords } from "@/components/lightbox/Lightbox";
 
@@ -126,7 +127,7 @@ export default function GalleryGrid({ items, words }: GalleryGridProps) {
                 onClick={() => setIndex(i)}
                 onPointerMove={(event) => onLoupe(event, item)}
                 onPointerLeave={offLoupe}
-                aria-label={`${words.openPicture}: ${item.title}`}
+                aria-label={`${words.openPicture}: ${item.title}${item.gloss ? ` (${item.gloss})` : ""}`}
                 className="print-open"
               >
                 <span className="print-paper">
@@ -152,6 +153,7 @@ export default function GalleryGrid({ items, words }: GalleryGridProps) {
                   </span>
                   <span className="print-title">{item.title}</span>
                   {item.caption ? <span className="print-place">{item.caption}</span> : null}
+                  <Gloss text={item.gloss} />
                 </span>
               </button>
             </li>

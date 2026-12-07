@@ -48,6 +48,19 @@ export function Translation({ text }: { text?: string }) {
   );
 }
 
+/**
+ * A photograph's title in Spanish, under his own, on the Spanish pages: the same mark as a
+ * translation, smaller, and a span, so it can sit inside a caption or a button.
+ */
+export function Gloss({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <span className="translation gloss" lang="es">
+      <span className="translation-label">{translationLabel}</span> {text}
+    </span>
+  );
+}
+
 interface QuoteProps {
   quote: QuoteData;
   /** "band" is the large one that stands alone. */

@@ -32,7 +32,7 @@ export const site: Site = {
       image: "/social/og-trading-es.png",
       description:
         "Opera futuros con confianza. Sus sesiones en tu propia hora, los nombres que oirás en el stream y sus cifras como él las cuenta.",
-      alt: "Trading, con sus palabras “Trade futures with confidence.” junto a un gráfico dibujado como ilustración.",
+      alt: "Trading, con sus palabras traducidas al español, «Opera futuros con confianza.», junto a un gráfico dibujado como ilustración.",
     },
     photography: {
       ...en.share.photography,
@@ -40,7 +40,7 @@ export const site: Site = {
       image: "/social/og-photography-es.png",
       description:
         "Fotógrafo de moda en Nueva York. Alexander Saladrigas: su historia en sus propias palabras y su obra personal, mostrada desde su propio sitio.",
-      alt: "Fotografía, de Alexander Saladrigas, con sus palabras “I'm a fashion photographer based in New York.” junto al lente de una cámara.",
+      alt: "Fotografía, de Alexander Saladrigas, con sus palabras traducidas al español, «Soy fotógrafo de moda y vivo en Nueva York.», junto al lente de una cámara.",
     },
     contact: {
       ...en.share.contact,
@@ -105,6 +105,7 @@ export const site: Site = {
   party: {
     heading: "Para divertirse",
     name: "PARTY_MODE",
+    label: "PARTY_MODE: color, velas de confeti y un cursor más animado",
     on: "PARTY_MODE activado",
     off: "PARTY_MODE desactivado",
     hint: "Mayús + P",

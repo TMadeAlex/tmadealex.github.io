@@ -24,8 +24,24 @@ const alts: Record<string, string> = {
   "fatherless-boy": "Un retrato cercano de un niño con camiseta gris, mirando a la cámara, con banderines desenfocados detrás.",
 };
 
+/*
+ * Sus títulos en español, marcados como traducción debajo del suyo, que queda como él lo escribe. El
+ * lugar va solo donde sus palabras cambian. "Los 3 Cubanos" ya está en español: no lleva nada.
+ */
+const glosses: Record<string, string> = {
+  "self-portrait": "Autorretrato · Motel, Nueva York 2020",
+  "cuban-sisters": "Hermanas cubanas",
+  "untitled-upstate": "«Sin título» · Norte del estado de Nueva York, 2020",
+  "dads-perris": "Papás",
+  "florida-project": "Proyecto Florida",
+  "cuban-apt": "Apartamento cubano",
+  "dads-miami": "Papás",
+  "fatherless-boy": "Niño sin padre",
+};
+
 export const gallery: GalleryItem[] = en.map((item) => ({
   ...item,
+  gloss: glosses[item.id],
   alt: alts[item.id] ?? item.alt,
   credit: item.credit ? { ...item.credit, text: "Fotografía: Alexander Saladrigas" } : undefined,
 }));

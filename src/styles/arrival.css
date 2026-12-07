@@ -38,6 +38,49 @@
     font-size: 1rem;
   }
 
+  /* A photograph's title in Spanish, under his own: the same mark, on one short line. */
+  .gloss {
+    display: block;
+    margin-top: 0.25rem;
+    padding-left: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .gloss .translation-label {
+    display: inline;
+    margin: 0 0.125rem 0 0;
+  }
+
+  /* On the contact sheet: under the place, lined up with the title. Under the lens: a line of its own. */
+  .print-label .gloss {
+    width: calc(100% - 1.625rem);
+    margin: 0 0 0 1.625rem;
+  }
+
+  .iris-caption .gloss {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* In a centred caption (the studio, the picture viewer), the mark is the label alone. */
+  .studio-caption .gloss,
+  .lightbox-caption .gloss {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* The picture viewer's caption keeps one height for every picture: on the Spanish pages, one line more for the gloss. */
+  :root:lang(es) .lightbox-caption {
+    height: 8.5rem;
+  }
+
+  @media (max-width: 40rem) {
+    :root:lang(es) .lightbox-caption {
+      height: 7.75rem;
+    }
+  }
+
   .translation-note {
     padding-block: 0 0.25rem;
     padding-left: calc(clamp(1rem, 5vw, 4rem) + 1.625rem);

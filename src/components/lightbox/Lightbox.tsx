@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, TouchEvent } from "react";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
 import type { GalleryItem } from "@/data/gallery";
+import { Gloss } from "@/components/Cite";
 
 /** The viewer's small words, from ui in site.ts. */
 export interface LightboxWords {
@@ -70,7 +71,9 @@ export default function Lightbox({ items, index, words, onClose, onGoTo }: Light
 
   const go = (next: number) => {
     const target = items[next];
-    setAnnouncement([`${countOf(next)}: ${target.title}.`, target.caption ?? ""].join(" ").trim());
+    setAnnouncement(
+      [`${countOf(next)}: ${target.title}.`, target.caption ?? "", target.gloss ? `(${target.gloss})` : ""].join(" ").trim(),
+    );
     onGoTo(next);
   };
 
@@ -133,7 +136,7 @@ export default function Lightbox({ items, index, words, onClose, onGoTo }: Light
     <dialog
       ref={dialogRef}
       className="lightbox"
-      aria-label={item ? item.title : undefined}
+      aria-label={item ? `${item.title}${item.gloss ? ` (${item.gloss})` : ""}` : undefined}
       onClose={close}
       onKeyDown={onKeyDown}
     >
@@ -188,6 +191,7 @@ export default function Lightbox({ items, index, words, onClose, onGoTo }: Light
           <div className="lightbox-caption">
             <h2 className="lightbox-title">{item.title}</h2>
             {item.caption ? <p className="lightbox-words">{item.caption}</p> : null}
+            <Gloss text={item.gloss} />
             {item.credit ? (
               <p className="lightbox-credit">
                 <a href={item.credit.href} rel="noopener noreferrer">

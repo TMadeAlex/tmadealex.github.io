@@ -137,8 +137,9 @@ export default function ChairScene({ brand, madeUp, sessions, names }: ChairScen
       <polygon points="1098,134 1304,112 1304,500 1098,478" className="chair-bezel" />
       <polygon points="1108,146 1294,126 1294,488 1108,466" className="chair-screen" />
       <g className="chair-screen-ink">
-        {names.slice(0, 6).map((name, i) => (
-          <g key={name} transform={`translate(1124 ${178 + i * 46}) skewY(-6)`}>
+        {/* Up to seven names: six at the first spacing, seven a little closer, so the last stays on the screen. */}
+        {names.slice(0, 7).map((name, i) => (
+          <g key={name} transform={`translate(1124 ${178 + i * (names.length > 6 ? 40 : 46)}) skewY(-6)`}>
             <circle cx="4" cy="-5" r="3.5" className="chair-now-dot" />
             <text x="16" y="0" className="chair-screen-label chair-screen-name">
               {name}

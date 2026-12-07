@@ -16,11 +16,14 @@ export interface StreamName {
   name: string;
   /** Where it is heard, in a few words. */
   heard: string;
-  /** The line it comes from, his or his channel's. */
-  line: string;
+  /** The line it comes from, his or his channel's. Left out while no public page of his has one: none is made up. */
+  line?: string;
   /** On the Spanish pages: a translation of the line, shown under it. */
   translation?: string;
-  cite: Cited;
+  /** Only for a name with no line yet: one plain sentence saying so, shown where the line would be. */
+  note?: string;
+  /** Where the line was read. Left out with the line. */
+  cite?: Cited;
 }
 
 export interface Figure {
@@ -139,6 +142,20 @@ export const trading = {
         heard: "A name used on his channel's Asia Session",
         line: "So, we're still inside Sushi Box.",
         cite: { source: "streamAsia", at: 1424 },
+      },
+      {
+        /*
+         * A name from his community, added at Christopher's word (3 Dec 2026): "Alex can fill it in later". No
+         * public page read so far names it: not his channel or posts, and not the two TMADE extensions' Chrome
+         * Web Store listings, which name "Lunch Box [TMADE]" and "Boxes [TMADE]" but no breakfast box (both read
+         * 3 December 2026). So it has no line and no citation, and none is made up. When Alex publishes a line
+         * of his own about it, put it in `line` with its `cite` (and its Spanish in es/trading.ts), and take
+         * out `note`.
+         */
+        id: "breakfast-box",
+        name: "Breakfast Box",
+        heard: "A name from his community",
+        note: "No public page of his read so far names it, so there is no quotation here. His own line is kept for him.",
       },
       {
         id: "vwap",
