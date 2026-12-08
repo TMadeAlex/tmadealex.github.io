@@ -281,6 +281,7 @@ export default function TradingView({ locale }: { locale: Locale }) {
           schedule={schedule}
           links={{ mic: youtube, camera: localizeHref(locale, "/photography/"), phone: localizeHref(locale, "/contact/") }}
           close={site.ui.close}
+          locale={locale}
         />
       </section>
     </div>

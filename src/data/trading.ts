@@ -91,18 +91,58 @@ export const trading = {
    */
   chair: {
     title: "Pull up a chair",
-    intro: "His desk as it looks from the seat: drawn for this page, not a picture of his own. Everything on it opens a part of this site.",
+    intro: "His desk as it looks from the seat: drawn for this page, not a picture of his own. Everything on it opens a part of this site, or answers when you play with it.",
     label: "A trading desk drawn for this page, seen from the chair",
     madeUp: "Made up",
     note: "Every candle on these screens is made up by this page. None of it is market data or a trade of his.",
+    /* The seven that open something come first; the five after them are only for play. */
     objects: {
-      screen: { label: "The chart, full screen", line: "The main screen: a made-up chart, New York's time and yours." },
-      sessions: { label: "His sessions", line: "The left screen: his two sessions, in your own time." },
-      names: { label: "Names from his streams", line: "The side screen: the names you will hear on stream." },
+      screen: { label: "The replay, full screen", line: "The four screens in the middle: a made-up candle replay, the same at five to one, the tape, and New York's time and yours." },
+      sessions: { label: "His sessions", line: "The screen on the right: his two sessions, in your own time." },
+      names: { label: "Names from his streams", line: "The screen on the left: the names you will hear on stream." },
       notebook: { label: "His figures", line: "The notebook: his figures in his own words, with the risk note." },
-      mic: { label: "Watch him live", line: "The microphone: his YouTube channel, Monday to Friday." },
-      camera: { label: "His photography", line: "The camera: his photography, on this site." },
+      mic: { label: "Watch him live", line: "The microphone: his YouTube channel, Monday to Friday. Drag it to swing its arm." },
+      camera: { label: "His photography", line: "The camera over the screens: his photography, on this site." },
       phone: { label: "His links", line: "The phone: every link to a page of his own." },
+      chair: { label: "Turn the chair", line: "The chair: drag it, or press it, to turn and look round the desk." },
+      keyboard: { label: "The keyboard", line: "The keyboard: press its keys. The arrow keys step the replay, the space bar plays it, L goes live." },
+      mouse: { label: "The mouse", line: "The mouse: slide it across the mat to scrub the replay." },
+      laptop: { label: "The laptop", line: "The laptop: open or close its lid." },
+      lamp: { label: "The softbox", line: "The softbox on its stand: turn its light off and on." },
+    },
+    /* The panel that comes first, before any object leads away from the desk. */
+    leave: {
+      line: "You are leaving the desk.",
+      page: "This opens another page of this site:",
+      web: "This opens another website:",
+      go: "Go",
+      stay: "Stay",
+    },
+    where: {
+      mic: "his YouTube channel, on YouTube.",
+      camera: "the photography page.",
+      phone: "the contact page, with every link to a page of his own.",
+    },
+    /* The candle replay on the four screens in the middle, and its controls under the desk. All of it made up. */
+    replay: {
+      label: "The replay",
+      back: "Back one candle",
+      forward: "Forward one candle",
+      play: "Play",
+      pause: "Pause",
+      live: "Live",
+      position: "Where the replay stands",
+      at: "Candle {n} of {total}",
+      now: "Live: the newest candle, still forming",
+      note: "Made up by this page. Drag across the screens or slide the mouse to go back through it; Live brings back the newest candle.",
+    },
+    /* The small words on the screens themselves. */
+    screens: { live: "Live", replay: "Replay", slower: "Five to one", tape: "The tape", candle: "Candle {n}" },
+    toggles: {
+      lidOpen: "Open the laptop",
+      lidClose: "Close the laptop",
+      lampOn: "Turn the softbox on",
+      lampOff: "Turn the softbox off",
     },
     back: "Back to the chair",
     /* Said over the desk only if it stays slow to draw even at its fewest pixels. Nothing changes until a button is pressed. */

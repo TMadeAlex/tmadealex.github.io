@@ -1014,18 +1014,140 @@
     stroke-width: 2;
   }
 
-  .chair-up line {
-    stroke: var(--dot);
-  }
-
+  /* The made-up candles, in his teal only: hollow closed up, filled closed down. */
+  .chair-up line,
   .chair-up rect {
-    fill: var(--dot);
+    fill: none;
+    stroke: var(--dot);
+    stroke-width: 1.4;
   }
 
   .chair-down line,
   .chair-down rect {
-    fill: none;
+    fill: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-mid));
     stroke: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-mid));
+    stroke-width: 1.4;
+  }
+
+  .chair-last {
+    stroke: var(--dot);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+  }
+
+  .chair-madeup-small {
+    font-size: 12px;
+  }
+
+  .chair-live {
+    fill: var(--dot);
+  }
+
+  .chair-live-dot {
+    fill: var(--night);
+  }
+
+  .chair-live-text {
+    fill: var(--night);
+  }
+
+  .chair-clock {
+    font-family: var(--font-mono);
+    font-size: 34px;
+    font-weight: 600;
+    fill: color-mix(in oklab, var(--tone-tint) 88%, transparent);
+  }
+
+  .chair-track {
+    stroke: color-mix(in oklab, var(--tone-tint) 18%, transparent);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .chair-track-done {
+    stroke: var(--dot);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .chair-tape-up {
+    fill: none;
+    stroke: var(--dot);
+    stroke-width: 1.6;
+  }
+
+  .chair-tape-down {
+    fill: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-mid));
+  }
+
+  .chair-tape-new {
+    fill: var(--tone-tint);
+  }
+
+  .chair-laptop-keys {
+    fill: var(--chair-object-dark);
+  }
+
+  .chair-laptop-glyph {
+    fill: color-mix(in oklab, var(--tone-tint) 80%, transparent);
+  }
+
+  .chair-cam-arm {
+    fill: none;
+    stroke: var(--chair-metal-light);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .chair-tally {
+    fill: var(--dot);
+  }
+
+  .chair-key-down {
+    fill: color-mix(in oklab, var(--dot) 55%, var(--chair-object-dark));
+  }
+
+  /* The softbox on its stand: its cloth face lit, or dark once it is turned off. */
+  .chair-softbox-side {
+    fill: color-mix(in oklab, var(--chair-object) 92%, black);
+    stroke: var(--chair-object-line);
+    stroke-width: 1.5;
+  }
+
+  .chair-softbox-side-dark {
+    fill: color-mix(in oklab, var(--chair-object) 70%, black);
+  }
+
+  .chair-softbox-yoke {
+    fill: none;
+    stroke: var(--chair-metal-light);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .chair-softbox-face {
+    fill: url(#chair-key-face);
+    stroke: color-mix(in oklab, var(--tone-tint) 40%, transparent);
+    stroke-width: 2;
+  }
+
+  .chair-softbox-glow {
+    fill: var(--tone-tint);
+    opacity: 0.28;
+  }
+
+  .chair-scene[data-lamp="off"] .chair-softbox-face {
+    fill: color-mix(in oklab, var(--chair-object) 80%, black);
+  }
+
+  .chair-scene[data-lamp="off"] .chair-softbox-glow {
+    opacity: 0;
+  }
+
+  /* Turning the chair turns the whole view a little, the other way. */
+  .chair-scene {
+    transform: translateX(calc(var(--turn, 0) * -2.5%));
   }
 
   .chair-madeup {
@@ -1321,7 +1443,292 @@
     border-color: var(--dot);
   }
 
+  /* The five things only for play carry no tag until the pointer or the keyboard comes to them. */
+  .chair-spot-play .chair-tag {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chair-spot-play:hover .chair-tag,
+  .chair-spot-play:focus-visible .chair-tag {
+    opacity: 1;
+  }
+
+  /* Dragging takes the pointer: the page does not scroll under a drag on the screens, the microphone, the chair or the mouse. */
+  .chair-spot-screen,
+  .chair-spot-mic,
+  .chair-spot-chair,
+  .chair-spot-mouse {
+    touch-action: none;
+  }
+
+  .chair-spot-mic,
+  .chair-spot-chair,
+  .chair-spot-mouse {
+    cursor: grab;
+  }
+
+  .chair-spot-mic:active,
+  .chair-spot-chair:active,
+  .chair-spot-mouse:active,
+  .chair-spot-screen:active {
+    cursor: grabbing;
+  }
+
   /* What the object under the pointer (or the keyboard) opens, said once under the view. */
+  /*
+   * The replay's controls, under the desk and in the full-screen workstation: round buttons, a slider for where it
+   * stands, and Live, lit in his colour while the chart follows the newest candle.
+   */
+  .replay {
+    margin-top: 0.875rem;
+  }
+
+  .replay-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ground) 80%, var(--tone-deep));
+  }
+
+  .replay-round,
+  .replay-live {
+    display: inline-flex;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .replay-round svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--dot);
+  }
+
+  .replay-round:hover,
+  .replay-live:hover {
+    border-color: var(--dot);
+  }
+
+  .replay-play {
+    background: color-mix(in oklab, var(--dot) 14%, transparent);
+  }
+
+  .replay-live {
+    padding: 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .replay-live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .replay-live[aria-pressed="true"] {
+    border-color: var(--dot);
+    background: var(--dot);
+    color: var(--night);
+  }
+
+  .replay-live[aria-pressed="true"] .replay-live-dot {
+    background: var(--night);
+  }
+
+  .replay-range {
+    flex: 1 1 auto;
+    min-width: 4rem;
+    height: 2.75rem;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--dot);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .replay-range::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--dot) calc(var(--at, 1) * 100%), var(--line-strong) calc(var(--at, 1) * 100%));
+  }
+
+  .replay-range::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--dot) calc(var(--at, 1) * 100%), var(--line-strong) calc(var(--at, 1) * 100%));
+  }
+
+  .replay-range::-webkit-slider-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -0.4375rem;
+    border: 3px solid var(--ground);
+    border-radius: 50%;
+    background: var(--dot);
+    appearance: none;
+  }
+
+  .replay-range::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid var(--ground);
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .replay-range:focus-visible {
+    outline: 2px solid var(--dot);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  .replay-status {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .replay-note {
+    margin-top: 0.25rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  /* On a phone the slider takes a line of its own, under the buttons. */
+  @media (max-width: 30rem) {
+    .replay-bar {
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 24px;
+    }
+
+    .replay-range {
+      order: 5;
+      flex-basis: 100%;
+    }
+  }
+
+  /* The replay, large, in the workstation: the colours its canvas reads. */
+  .replay-chart {
+    position: relative;
+    height: clamp(14rem, 46vh, 30rem);
+    --replay-grid: color-mix(in oklab, var(--tone-tint) 8%, transparent);
+    --replay-up: var(--dot);
+    --replay-down: color-mix(in oklab, var(--tone-tint) 62%, var(--tone-mid));
+    --replay-line: color-mix(in oklab, var(--tone-mid) 65%, var(--dot));
+  }
+
+  .replay-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .replay-tag {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid color-mix(in oklab, var(--dot) 55%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--dot) 14%, var(--night));
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--tone-tint);
+  }
+
+  .chair-station-chart .replay {
+    margin-top: 0.75rem;
+  }
+
+  /* The panel that comes before any object leads away from the desk: where it leads, then Go and Stay. */
+  .chair-panel-leave .chair-card {
+    max-width: 30rem;
+  }
+
+  .chair-leave {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .chair-leave-line {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .chair-leave-line strong {
+    font-weight: 600;
+  }
+
+  .chair-leave-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--dot);
+  }
+
+  .chair-leave-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .chair-leave-go,
+  .chair-leave-stay {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.375rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .chair-leave-go {
+    border-color: var(--dot);
+    background: var(--dot);
+    color: var(--night);
+  }
+
+  .chair-leave-go svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .chair-leave-go:hover {
+    box-shadow: var(--glow-dot);
+  }
+
+  .chair-leave-stay:hover {
+    border-color: var(--dot);
+  }
+
   /* Said under the desk only if it stays slow to draw: one step less, or keep it. Nothing changes until a press. */
   .chair-offer {
     display: flex;
