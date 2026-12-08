@@ -1443,6 +1443,15 @@
     border-color: var(--dot);
   }
 
+  /* Where a thing to play with overlaps one of the seven, the seven is the one pressed. */
+  .chair-spot {
+    z-index: 2;
+  }
+
+  .chair-spot-play {
+    z-index: 1;
+  }
+
   /* The five things only for play carry no tag until the pointer or the keyboard comes to them. */
   .chair-spot-play .chair-tag {
     opacity: 0;

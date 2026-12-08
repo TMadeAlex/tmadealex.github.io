@@ -224,7 +224,21 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
     const narrow = vw < 560;
     const edge = 6;
     const laid = SPOTS.map(({ kind, model: wide, modelSmall }) => {
-      const rect = rects[kind];
+      /*
+       * Only the part of an object that is in the view can be pressed. An object out of it altogether (the chair's
+       * arms, below a wide view) gets a button at the foot of the view, where the visitor sits.
+       */
+      const full = rects[kind];
+      const x0 = Math.max(full.x, 0);
+      const y0 = Math.max(full.y, 0);
+      const x1 = Math.min(full.x + full.w, vw);
+      const y1 = Math.min(full.y + full.h, vh);
+      const rect =
+        x1 - x0 > 12 && y1 - y0 > 12
+          ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+          : kind === "chair"
+            ? { x: vw / 2 - 80, y: vh - 52, w: 160, h: 48 }
+            : { x: Math.min(Math.max(full.x, 0), vw - 44), y: Math.min(Math.max(full.y, 0), vh - 44), w: 44, h: 44 };
       const w = Math.min(Math.max(rect.w, 44), vw);
       const h = Math.min(Math.max(rect.h, 44), vh);
       const x = Math.min(Math.max(rect.x - (w - rect.w) / 2, 0), Math.max(vw - w, 0));

@@ -287,9 +287,20 @@ function clothTexture() {
   gradient.addColorStop(1, "#a8a8a8");
   g.fillStyle = gradient;
   g.fillRect(0, 0, 256, 256);
-  g.strokeStyle = "rgba(0,0,0,0.12)";
+  /* The grid of black cloth over the face (an egg crate), which keeps a softbox's light pointing forward. */
+  g.strokeStyle = "rgba(0,0,0,0.34)";
   g.lineWidth = 3;
-  g.strokeRect(10, 10, 236, 236);
+  for (let k = 1; k < 6; k += 1) {
+    g.beginPath();
+    g.moveTo((256 * k) / 6, 0);
+    g.lineTo((256 * k) / 6, 256);
+    g.moveTo(0, (256 * k) / 6);
+    g.lineTo(256, (256 * k) / 6);
+    g.stroke();
+  }
+  g.strokeStyle = "rgba(0,0,0,0.6)";
+  g.lineWidth = 10;
+  g.strokeRect(5, 5, 246, 246);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
@@ -881,7 +892,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     backCover.castShadow = true;
     group.add(backCover);
     const material = keep(
-      new MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: texture, emissiveIntensity: 1, roughness: 0.16, metalness: 0 }),
+      new MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: texture, emissiveIntensity: 1, roughness: 0.42, metalness: 0 }),
     );
     const glass = new Mesh(keep(new PlaneGeometry(w, h)), material);
     glass.position.z = 0.0082;
@@ -983,8 +994,8 @@ export function createDesk(options: DeskOptions): DeskGL {
   /* ---- the softbox on its stand, at the back left: the light that lights the seat (it goes off and on) */
 
   const lamp = new Group();
-  const STAND = new Vector3(-1.22, 0, -0.52);
-  const HEAD = new Vector3(-1.08, 1.6, -0.44);
+  const STAND = new Vector3(-1.08, 0, -0.56);
+  const HEAD = new Vector3(-0.96, 1.5, -0.5);
   for (let i = 0; i < 3; i += 1) {
     const a = (i / 3) * Math.PI * 2 + 0.4;
     lamp.add(rod(new Vector3(STAND.x + Math.cos(a) * 0.34, 0, STAND.z + Math.sin(a) * 0.34), new Vector3(STAND.x, 0.5, STAND.z), 0.009, M.metal));
@@ -998,7 +1009,7 @@ export function createDesk(options: DeskOptions): DeskGL {
   body.castShadow = true;
   box.add(body);
   const face = new Mesh(keep(new PlaneGeometry(0.41, 0.41)), M.diffuser);
-  face.position.z = 0.138;
+  face.position.z = 0.128;
   box.add(face);
   const head = new Mesh(keep(new CylinderGeometry(0.05, 0.05, 0.09, 20)), M.housing);
   head.rotation.x = Math.PI / 2;
@@ -1006,13 +1017,13 @@ export function createDesk(options: DeskOptions): DeskGL {
   box.add(head);
   box.position.copy(HEAD);
   /* Turned to the seat, and to one side of it, so the cloth box shows its depth from the chair. */
-  box.lookAt(0.55, 1.05, 1.3);
+  box.lookAt(1.25, 0.85, 0.95);
   lamp.add(box);
   world.add(lamp);
   /* A light shines down its own -z: turned to the seat, then moved out to the cloth. */
   const keyLight = new RectAreaLight(0xffffff, 1, 0.4, 0.4);
   keyLight.position.copy(HEAD);
-  keyLight.lookAt(0.55, 1.05, 1.3);
+  keyLight.lookAt(1.25, 0.85, 0.95);
   keyLight.translateZ(-0.15);
   world.add(keyLight);
   const keySpot = new SpotLight(0xffffff, 1, 4.5, 0.8, 1, 2);
@@ -1371,7 +1382,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     keyboard,
     mouse,
     laptop,
-    lamp: box,
+    lamp: face,
   };
 
   /* ---- colour */
@@ -1532,7 +1543,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     M.strip.color = new Color(colors.dot).multiplyScalar(0.2 + led * 1.6);
     keyLight.intensity = key * 8 * level.key;
     keySpot.intensity = key * 3.2 * level.key;
-    M.diffuser.emissiveIntensity = 0.02 + key * (colors.look === "night" ? 0.62 : 0.4);
+    M.diffuser.emissiveIntensity = 0.02 + key * (colors.look === "night" ? 0.42 : 0.3);
     hemi.intensity = colors.look === "night" ? 0.5 : 0.95;
     sun.intensity = level.sun * 2.3;
     /* Under the pointer, a small light in his cyan comes up over the object. */
