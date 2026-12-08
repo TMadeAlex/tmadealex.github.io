@@ -638,33 +638,55 @@
    * screens stay dark in both, as monitors do, and light the desk in his cyan.
    */
   .chair {
-    --chair-wall: color-mix(in oklab, var(--tone-deep) 86%, var(--tone-mid));
-    --chair-wall-line: color-mix(in oklab, var(--tone-tint) 6%, transparent);
+    --chair-wall: color-mix(in oklab, var(--tone-deep) 74%, black);
+    --chair-slat: color-mix(in oklab, var(--tone-deep) 82%, var(--tone-mid));
+    --chair-slat-edge: color-mix(in oklab, var(--tone-tint) 7%, transparent);
     --chair-desk-far: color-mix(in oklab, var(--tone-deep) 74%, var(--tone-mid));
     --chair-desk-near: color-mix(in oklab, var(--tone-deep) 82%, black);
+    --chair-mat: color-mix(in oklab, var(--tone-deep) 66%, black);
     --chair-edge: color-mix(in oklab, var(--tone-deep) 55%, black);
-    --chair-under: color-mix(in oklab, var(--tone-deep) 82%, black);
-    --chair-arm: color-mix(in oklab, var(--tone-deep) 72%, var(--tone-mid));
+    --chair-under: color-mix(in oklab, var(--tone-deep) 62%, black);
+    --chair-arm: color-mix(in oklab, var(--tone-deep) 78%, var(--tone-mid));
     --chair-object: color-mix(in oklab, var(--tone-deep) 55%, black);
+    --chair-object-light: color-mix(in oklab, var(--tone-deep) 72%, var(--tone-mid));
+    --chair-object-dark: color-mix(in oklab, var(--tone-deep) 34%, black);
     --chair-object-line: color-mix(in oklab, var(--tone-tint) 14%, transparent);
+    --chair-metal-dark: color-mix(in oklab, var(--tone-deep) 78%, var(--tone-mid));
+    --chair-metal-light: color-mix(in oklab, var(--tone-mid) 62%, var(--tone-deep));
     --chair-paper: color-mix(in oklab, var(--tone-tint) 84%, var(--tone-mid));
     --chair-paper-line: color-mix(in oklab, var(--tone-mid) 45%, transparent);
+    --chair-shadow: 0.62;
     --chair-spill: 0.26;
-    --chair-halo: 0.18;
+    --chair-halo: 0.16;
+    --chair-led: 0.5;
+    --chair-reflect: 0.22;
+    --chair-glow: 0.2;
+    --chair-vignette: 0.5;
     padding-bottom: clamp(3rem, 8vw, 5rem);
   }
 
   :root[data-theme="morning"] .chair {
-    --chair-wall: color-mix(in oklab, var(--tone-tint) 74%, var(--tone-mid));
-    --chair-wall-line: color-mix(in oklab, var(--tone-deep) 6%, transparent);
-    --chair-desk-far: color-mix(in oklab, var(--tone-deep) 52%, var(--tone-mid));
-    --chair-desk-near: color-mix(in oklab, var(--tone-deep) 72%, var(--tone-mid));
+    --chair-wall: color-mix(in oklab, var(--tone-tint) 60%, var(--tone-mid));
+    --chair-slat: color-mix(in oklab, var(--tone-tint) 76%, var(--tone-mid));
+    --chair-slat-edge: color-mix(in oklab, white 34%, transparent);
+    --chair-desk-far: color-mix(in oklab, var(--tone-deep) 58%, var(--tone-mid));
+    --chair-desk-near: color-mix(in oklab, var(--tone-deep) 76%, var(--tone-mid));
+    --chair-mat: color-mix(in oklab, var(--tone-deep) 90%, black);
     --chair-edge: color-mix(in oklab, var(--tone-deep) 85%, black);
-    --chair-under: color-mix(in oklab, var(--tone-tint) 55%, var(--tone-mid));
-    --chair-arm: color-mix(in oklab, var(--tone-deep) 80%, var(--tone-mid));
+    --chair-under: color-mix(in oklab, var(--tone-tint) 40%, var(--tone-mid));
+    --chair-arm: color-mix(in oklab, var(--tone-deep) 84%, var(--tone-mid));
     --chair-object: color-mix(in oklab, var(--tone-deep) 80%, black);
-    --chair-spill: 0.28;
-    --chair-halo: 0.22;
+    --chair-object-light: color-mix(in oklab, var(--tone-deep) 70%, var(--tone-mid));
+    --chair-object-dark: color-mix(in oklab, var(--tone-deep) 60%, black);
+    --chair-metal-dark: color-mix(in oklab, var(--tone-mid) 70%, var(--tone-deep));
+    --chair-metal-light: color-mix(in oklab, var(--tone-tint) 70%, var(--tone-mid));
+    --chair-shadow: 0.42;
+    --chair-spill: 0.2;
+    --chair-halo: 0.12;
+    --chair-led: 0.2;
+    --chair-reflect: 0.16;
+    --chair-glow: 0.1;
+    --chair-vignette: 0.24;
   }
 
   .chair-head {
@@ -724,14 +746,70 @@
     }
   }
 
-  /* ---- the drawing's colours */
+  /*
+   * The modelled desk (DeskGL.ts) is drawn on this canvas, over the drawing. It
+   * stays clear until its first picture is ready, then comes up over the
+   * drawing like a light being turned on. Over both lies the lens: the edge of
+   * sight, a little darker, as from a seat.
+   */
+  .chair-gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .chair-view[data-desk="on"] .chair-gl {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .chair-lens {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 78% 82% at 50% 44%, transparent 58%, color-mix(in oklab, black 34%, transparent));
+    opacity: 0;
+  }
+
+  .chair-view[data-desk="on"] .chair-lens {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chair-gl,
+    .chair-lens {
+      transition:
+        opacity 1100ms ease,
+        visibility 0s linear 1100ms;
+    }
+
+    .chair-view[data-desk="on"] .chair-gl,
+    .chair-view[data-desk="on"] .chair-lens {
+      transition:
+        opacity 1100ms ease,
+        visibility 0s;
+    }
+  }
+
+  /* ---- the drawing's colours, its light and its shadows */
 
   .chair-wall {
     fill: var(--chair-wall);
   }
 
-  .chair-wall-line {
-    fill: var(--chair-wall-line);
+  .chair-slat {
+    fill: var(--chair-slat);
+  }
+
+  .chair-slat-edge {
+    fill: var(--chair-slat-edge);
+  }
+
+  .chair-slat-gap {
+    fill: var(--chair-wall);
   }
 
   .chair-stop-desk-far {
@@ -742,9 +820,18 @@
     stop-color: var(--chair-desk-near);
   }
 
+  /* Light, in his cyan: the screens' spill on the desk, their glow on the wall, the strip behind the desk, and each screen in the desk's top. */
   .chair-stop-spill,
-  .chair-stop-halo {
+  .chair-stop-halo,
+  .chair-stop-led,
+  .chair-stop-led-mid,
+  .chair-stop-reflect,
+  .chair-stop-clear {
     stop-color: var(--dot);
+    stop-opacity: 0;
+  }
+
+  .chair-stop-spill {
     stop-opacity: var(--chair-spill);
   }
 
@@ -752,10 +839,21 @@
     stop-opacity: var(--chair-halo);
   }
 
-  .chair-stop-spill-end,
-  .chair-stop-halo-end {
-    stop-color: var(--dot);
-    stop-opacity: 0;
+  .chair-stop-led {
+    stop-opacity: var(--chair-led);
+  }
+
+  .chair-stop-led-mid {
+    stop-opacity: calc(var(--chair-led) * 0.3);
+  }
+
+  .chair-stop-reflect {
+    stop-opacity: var(--chair-reflect);
+  }
+
+  .chair-screen-glow {
+    fill: var(--dot);
+    opacity: var(--chair-glow);
   }
 
   .chair-stop-vignette-clear {
@@ -765,12 +863,96 @@
 
   .chair-stop-vignette {
     stop-color: black;
-    stop-opacity: 0.32;
+    stop-opacity: var(--chair-vignette);
+  }
+
+  /* Metal, turned: dark at its edges, light where it faces the room. */
+  .chair-stop-metal-dark {
+    stop-color: var(--chair-metal-dark);
+  }
+
+  .chair-stop-metal-light {
+    stop-color: var(--chair-metal-light);
+  }
+
+  /* An object's body: lit from above by the screens, dark at its foot. */
+  .chair-stop-body-light {
+    stop-color: var(--chair-object-light);
+  }
+
+  .chair-stop-body {
+    stop-color: var(--chair-object);
+  }
+
+  .chair-stop-body-dark {
+    stop-color: var(--chair-object-dark);
+  }
+
+  /* The sheen across a screen's glass. */
+  .chair-stop-sheen {
+    stop-color: white;
+    stop-opacity: 0.09;
+  }
+
+  .chair-stop-sheen-end {
+    stop-color: white;
+    stop-opacity: 0;
+  }
+
+  .chair-stop-lens-light {
+    stop-color: color-mix(in oklab, var(--tone-primary) 62%, var(--tone-tint));
+  }
+
+  .chair-stop-lens {
+    stop-color: color-mix(in oklab, var(--tone-primary) 30%, var(--night));
+  }
+
+  .chair-stop-lens-dark {
+    stop-color: color-mix(in oklab, var(--night) 80%, black);
+  }
+
+  .chair-stop-page {
+    stop-color: var(--chair-paper);
+  }
+
+  .chair-stop-page-gutter {
+    stop-color: color-mix(in oklab, var(--chair-paper) 78%, var(--tone-mid));
+  }
+
+  .chair-stop-key-hot {
+    stop-color: color-mix(in oklab, var(--tone-tint) 92%, white);
+  }
+
+  .chair-stop-key-edge {
+    stop-color: color-mix(in oklab, var(--tone-tint) 70%, var(--tone-mid));
+  }
+
+  .chair-key-glow {
+    fill: var(--tone-tint);
+    opacity: 0.2;
+  }
+
+  /* The soft shadow where an object meets the desk. */
+  .chair-shadow {
+    fill: black;
+    opacity: var(--chair-shadow);
   }
 
   .chair-desk-back {
     stroke: color-mix(in oklab, var(--tone-tint) 16%, transparent);
     stroke-width: 2;
+  }
+
+  .chair-mat {
+    fill: var(--chair-mat);
+    stroke: var(--chair-mat);
+    stroke-width: 12;
+    stroke-linejoin: round;
+  }
+
+  .chair-mat-edge {
+    stroke: color-mix(in oklab, var(--tone-tint) 10%, transparent);
+    stroke-width: 1.5;
   }
 
   .chair-edge {
@@ -783,13 +965,20 @@
 
   .chair-arm {
     fill: var(--chair-arm);
-    stroke: color-mix(in oklab, var(--tone-tint) 22%, transparent);
-    stroke-width: 3;
+    stroke: color-mix(in oklab, var(--tone-tint) 12%, transparent);
+    stroke-width: 2;
   }
 
-  .chair-stand,
-  .chair-stand-foot {
-    fill: color-mix(in oklab, var(--night) 70%, var(--tone-mid));
+  .chair-arm-light {
+    fill: none;
+    stroke: color-mix(in oklab, var(--dot) 30%, transparent);
+    stroke-width: 10;
+    stroke-linecap: round;
+    opacity: 0.5;
+  }
+
+  .chair-arm-bar {
+    fill: var(--chair-metal-dark);
   }
 
   .chair-bezel {
@@ -885,17 +1074,31 @@
     fill: var(--dot);
   }
 
+  .chair-phone-glow {
+    fill: var(--dot);
+    opacity: 0.35;
+  }
+
   .chair-boom {
     fill: none;
-    stroke: color-mix(in oklab, var(--night) 55%, var(--tone-mid));
+    stroke: var(--chair-metal-dark);
     stroke-width: 11;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
+  .chair-boom-light {
+    fill: none;
+    stroke: var(--chair-metal-light);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+
   .chair-joint,
   .chair-mic-neck {
-    fill: color-mix(in oklab, var(--night) 40%, var(--tone-mid));
+    fill: var(--chair-metal-light);
   }
 
   .chair-mic {
@@ -909,14 +1112,34 @@
     stroke-width: 2;
   }
 
+  .chair-ring {
+    fill: none;
+    stroke: var(--chair-metal-light);
+    stroke-width: 4;
+  }
+
   .chair-object {
     fill: var(--chair-object);
     stroke: var(--chair-object-line);
     stroke-width: 1.5;
   }
 
+  .chair-object-line {
+    stroke: var(--chair-object-line);
+    stroke-width: 1.5;
+  }
+
+  .chair-object-front {
+    fill: var(--chair-object-dark);
+  }
+
   .chair-object-hi {
     fill: color-mix(in oklab, var(--tone-tint) 30%, var(--tone-deep));
+  }
+
+  /* The camera's grip: a darker band across its body. */
+  .chair-grip {
+    fill: color-mix(in oklab, black 34%, transparent);
   }
 
   .chair-lens-ring {
@@ -929,16 +1152,8 @@
     fill: color-mix(in oklab, var(--night) 70%, var(--tone-mid));
   }
 
-  .chair-lens-glass {
-    fill: color-mix(in oklab, var(--tone-primary) 28%, var(--night));
-  }
-
   .chair-lens-glint {
-    fill: color-mix(in oklab, white 55%, transparent);
-  }
-
-  .chair-paper {
-    fill: var(--chair-paper);
+    fill: color-mix(in oklab, white 60%, transparent);
   }
 
   .chair-paper-line {
@@ -957,10 +1172,49 @@
     stroke-linecap: round;
   }
 
-  .chair-keys {
-    stroke: color-mix(in oklab, var(--tone-tint) 16%, transparent);
-    stroke-width: 11;
-    stroke-dasharray: 18 6;
+  .chair-pen-light {
+    stroke: color-mix(in oklab, white 55%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .chair-pen-shadow {
+    stroke: color-mix(in oklab, black 30%, transparent);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .chair-key {
+    fill: color-mix(in oklab, var(--chair-object-dark) 80%, black);
+    stroke: color-mix(in oklab, var(--tone-tint) 12%, transparent);
+    stroke-width: 1;
+  }
+
+  .chair-key-first {
+    fill: var(--dot);
+  }
+
+  .chair-wheel {
+    stroke: color-mix(in oklab, var(--tone-tint) 24%, transparent);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .chair-mug {
+    fill: color-mix(in oklab, var(--tone-mid) 60%, var(--tone-deep));
+  }
+
+  .chair-mug-handle {
+    fill: none;
+    stroke: color-mix(in oklab, var(--tone-mid) 60%, var(--tone-deep));
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+
+  .chair-mug-top {
+    fill: color-mix(in oklab, var(--night) 70%, black);
+    stroke: color-mix(in oklab, var(--tone-tint) 30%, var(--tone-mid));
+    stroke-width: 3;
   }
 
   .chair-phone-line {
@@ -977,14 +1231,33 @@
     list-style: none;
   }
 
+  /*
+   * With the drawing, a button sits where its object is drawn: --x, --y, --w
+   * and --h are that place as parts of the drawing (1600 by 1300), and these
+   * lines turn them into a place in the view, the same way .chair-canvas is laid
+   * in it. On the modelled desk Chair.tsx writes the place itself.
+   */
   .chair-spot {
     position: absolute;
+    left: calc(var(--x) * 100cqw);
+    top: calc((var(--y) - 0.0615) * 81.25cqw);
+    width: calc(var(--w) * 100cqw);
+    height: calc(var(--h) * 81.25cqw);
     display: block;
     border-radius: 14px;
     cursor: pointer;
     transition:
       box-shadow 180ms ease,
       background-color 180ms ease;
+  }
+
+  @media (max-width: 40rem) {
+    .chair-spot {
+      left: calc(50cqw + (var(--x) - 0.5) * 123.077cqh);
+      top: calc(var(--y) * 100cqh);
+      width: calc(var(--w) * 123.077cqh);
+      height: calc(var(--h) * 100cqh);
+    }
   }
 
   .chair-spot:hover,
@@ -994,6 +1267,12 @@
     box-shadow:
       0 0 0 2px var(--dot),
       0 0 36px -6px color-mix(in oklab, var(--dot) 70%, transparent);
+  }
+
+  /* On the modelled desk a pointer needs no box round the object: a light comes up over it. The keyboard keeps its ring. */
+  .chair-view[data-desk="on"] .chair-spot:hover:not(:focus-visible) {
+    background: transparent;
+    box-shadow: none;
   }
 
   /* The tag on each object: his cyan dot and what the object opens. */
@@ -1053,6 +1332,18 @@
       gap: 0.3rem;
       padding: 0.25rem 0.55rem 0.25rem 0.4rem;
       font-size: 0.6875rem;
+    }
+
+    /* On the modelled desk a phone's view is small: the tags are a little smaller still, so the desk shows between them. */
+    .chair-view[data-desk="on"] .chair-spot .chair-tag {
+      gap: 0.25rem;
+      padding: 0.2rem 0.45rem 0.2rem 0.35rem;
+      font-size: 0.625rem;
+    }
+
+    .chair-view[data-desk="on"] .chair-tag-dot {
+      width: 0.375rem;
+      height: 0.375rem;
     }
   }
 

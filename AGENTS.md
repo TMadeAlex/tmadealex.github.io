@@ -45,7 +45,9 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   site, YouTube's thumbnails). A visitor's browser asks this site for everything else. Adding a third host is a change to
   the privacy wording too (README, the footer and the colophon in `src/data`), not only to `check-links.py`.
   Fonts are built in when the site is built. Icons come from the `@phosphor-icons/react` package (duotone), and motion
-  from the `motion` package; both are part of the site's own code.
+  from the `motion` package; both are part of the site's own code. So is the `three` package: it draws the modelled
+  desk at the end of the trading page, and nothing else. It is one file of the site's own, fetched only when that desk
+  comes near, and never for a device that asks for less motion, saves data or cannot draw it: those see the drawing.
 - Nothing moves for a visitor whose device asks for less motion: no cursor candles, no parallax, no breathing, no iris.
   PARTY_MODE then changes colour only. Nothing flashes, in PARTY_MODE or anywhere.
 - The candles drawn on the pages (the front page, the trading desk, the cursor) are made up and say so where it
