@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { readParty, subscribeLook } from "@/lib/look";
-import { useFinePointer, useStill } from "@/lib/use-media";
+import { useFinePointer, useGraphics, useStill } from "@/lib/use-media";
 
 interface Trail {
   x: number;
@@ -26,13 +26,16 @@ const MOST = 72;
  * second. In PARTY_MODE they come in every colour.
  *
  * Only for a mouse, never for touch, and not at all for anyone whose device asks
- * for less motion. The ordinary cursor stays as it is.
+ * for less motion or who chose to have the site drawn lighter or still. The
+ * ordinary cursor stays as it is.
  */
 export default function CursorCandles() {
   /* Whether to run at all: a fine pointer that can hover, and motion allowed. */
   const fine = useFinePointer();
   const still = useStill();
-  const on = fine && !still;
+  const graphics = useGraphics();
+  /* Drawn lighter or still, the cursor is left alone. */
+  const on = fine && !still && graphics === "full";
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

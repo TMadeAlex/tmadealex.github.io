@@ -27,7 +27,8 @@ import type { Session } from "@/data/schedule";
 import type { Figure, StreamName } from "@/data/trading";
 import type { Cited, Quote as QuoteData } from "@/data/sources";
 import { at } from "@/lib/base";
-import { useStill } from "@/lib/use-media";
+import { setGraphics } from "@/lib/look";
+import { useGraphics, useStill } from "@/lib/use-media";
 
 type Kind = DeskKind;
 
@@ -68,6 +69,8 @@ export interface ChairWords {
   note: string;
   objects: Record<Kind, { label: string; line: string }>;
   back: string;
+  /** Said under the desk if it stays slow to draw even at its fewest pixels: a way to draw it lighter, or to show the drawing. */
+  slow: { line: string; lighter: string; still: string; keep: string };
 }
 
 interface ChairProps {
@@ -227,7 +230,9 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
     }
   }, []);
 
-  const { mode, desk: model } = useDeskGL(
+  const graphics = useGraphics();
+  const level = graphics === "lighter" ? "lighter" : "full";
+  const { mode, desk: model, slow } = useDeskGL(
     viewRef,
     glRef,
     {
@@ -238,7 +243,11 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
       names: names.map((n) => n.name),
     },
     place,
+    level,
   );
+  /* The offer, if the desk stays slow: one step less (lighter, then the drawing). "Keep it" puts it away for this visit. */
+  const [kept, setKept] = useState<string | null>(null);
+  const offer = slow && mode === "on" && kept !== level ? (level === "full" ? "lighter" : "still") : null;
   const point = (kind: Kind | null) => {
     setPointed(kind);
     model.current?.setHover(kind);
@@ -382,6 +391,24 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
           })}
         </ul>
       </div>
+      {offer ? (
+        <div className="chair-offer" role="group" aria-labelledby="chair-offer-line">
+          <p id="chair-offer-line" className="chair-offer-line">
+            {words.slow.line}
+          </p>
+          <div className="chair-offer-buttons">
+            <button type="button" className="chair-offer-take" onClick={() => setGraphics(offer)}>
+              {offer === "lighter" ? words.slow.lighter : words.slow.still}
+            </button>
+            <button type="button" className="chair-offer-keep" onClick={() => setKept(level)}>
+              {words.slow.keep}
+            </button>
+          </div>
+        </div>
+      ) : null}
+      <p className="sr-only" role="status">
+        {offer ? words.slow.line : ""}
+      </p>
       <p className="chair-line" aria-hidden="true">
         {shown}
       </p>

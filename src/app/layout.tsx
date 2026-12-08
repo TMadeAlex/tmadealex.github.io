@@ -155,7 +155,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           </main>
           <SiteFooter />
           {site.ready ? <CursorCandles /> : null}
-          {site.ready ? <ArrivalKit words={{ en: site.arrival, es: es.arrival }} /> : null}
+          {site.ready ? <ArrivalKit words={{ en: site.arrival, es: es.arrival }} graphics={{ en: site.graphics, es: es.graphics }} /> : null}
           {site.ready ? <RiskWindow words={{ en: riskWords("en"), es: riskWords("es") }} /> : null}
         </Providers>
       </body>

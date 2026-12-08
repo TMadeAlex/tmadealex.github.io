@@ -256,6 +256,7 @@ export function useDeskGL(
       surface.remove();
       rectsRef.current(null);
       setOn(false);
+      setSlow(false);
     };
   }, [want, level, attempt, view, host]);
 

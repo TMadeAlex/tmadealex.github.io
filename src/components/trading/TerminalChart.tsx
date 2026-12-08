@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Candle } from "@/lib/candles";
 import { candleSeries, nextCandle, seeded } from "@/lib/candles";
-import { readParty, readPill, subscribeLook } from "@/lib/look";
+import { readParty, readPill, subscribeLook, wantsStill } from "@/lib/look";
 
 interface ChartSession {
   id: string;
@@ -59,7 +59,7 @@ export default function TerminalChart({ sessions, words, panelId = "term-chart-p
     const context = canvas?.getContext("2d");
     if (!canvas || !box || !context) return;
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = wantsStill();
     /* On a phone or a touch screen the chart draws about thirty times a second instead of sixty. */
     const gentle = window.matchMedia("(max-width: 48rem), (pointer: coarse)").matches ? 33 : 0;
     let drawnAt = 0;

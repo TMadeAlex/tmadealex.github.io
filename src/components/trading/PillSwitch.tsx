@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { setPill } from "@/lib/look";
+import { setPill, wantsStill } from "@/lib/look";
 import type { Pill } from "@/lib/look";
 import { usePill } from "@/lib/use-media";
 
@@ -23,7 +23,7 @@ export default function PillSwitch({ words }: PillSwitchProps) {
     if (next === pill) return;
     setPill(next);
     const screen = event.currentTarget.closest(".terminal");
-    if (screen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (screen && !wantsStill()) {
       screen.classList.remove("glitching");
       void (screen as HTMLElement).offsetWidth;
       screen.classList.add("glitching");

@@ -67,8 +67,8 @@ Only put up a picture that is fine to stay public: see *Undo a change* below.
 
 **In Spanish, the words are kept separately.** Every page has a Spanish twin under `/es/` (for example
 [`/es/trading/`](https://tmadealex.github.io/es/trading/)), and a switch in the menu goes between them. A visitor's
-first visit opens a short welcome that asks for the language first (English is the default), then the look, then
-where to go; anyone can open it again with *Welcome* in the bar at the foot of every page (also in the phone menu
+first visit opens a short welcome that asks for the language first (English is the default), then the look and how
+much the site draws (full where the device can, lighter, or still), then where to go; anyone can open it again with *Welcome* in the bar at the foot of every page (also in the phone menu
 and the links at the end of each page), or with `?arrival=again` on any address.
 
 - The Spanish words live in [`src/data/es/`](./src/data/es), one file beside each English one. **Changing a sentence in
@@ -142,7 +142,7 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 - No forms, no sign-in, no cookies, no analytics and no trackers. No email address anywhere: the contact page is a list of links to his own pages.
 - A visitor's browser asks three places for anything, and only these: this site for its pages, fonts and icons (the fonts, Poppins and JetBrains Mono, the faces of his TRADERMADE banner, are downloaded when the site is built and served from the site itself); his own photography site for his photographs (above); and YouTube for its own thumbnails of the four videos the front page's cards open. Those two picture servers see a visit, as any server a picture comes from does: the visitor's address and the page it was on. The site itself sends nothing about anyone anywhere.
-- The look a visitor picks (night, morning, PARTY_MODE) is remembered by their own browser and never sent anywhere.
+- The look a visitor picks (night, morning, PARTY_MODE) and how much the site draws (full, lighter or still) are remembered by their own browser and never sent anywhere.
 - It sells nothing. Joining TRADERMADE, its plans and payment all happen on Whop; the site links there.
 - It never says a stream is live. It shows when each session is scheduled, in the visitor's own time, and the next scheduled start.
 - The support panel, if Alex ever fills it in, shows an address and copies it. It does not connect to a wallet, hold anything, take a payment or mint anything.

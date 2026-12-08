@@ -39,7 +39,8 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 ## Never add these
 
 - No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies. The one thing kept in a visitor's
-  browser (localStorage) is their own choice of look: night or morning, and PARTY_MODE. It is never sent anywhere.
+  browser (localStorage) is their own choice of look: night or morning, PARTY_MODE, and how much the site draws (full,
+  lighter or still). It is never sent anywhere.
 - No forms. The contact page is a list of links.
 - No third-party scripts, fonts or frames, and no pictures from elsewhere but the two hosts named above (his photography
   site, YouTube's thumbnails). A visitor's browser asks this site for everything else. Adding a third host is a change to
@@ -48,8 +49,9 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   from the `motion` package; both are part of the site's own code. So is the `three` package: it draws the modelled
   desk at the end of the trading page, and nothing else. It is one file of the site's own, fetched only when that desk
   comes near, and never for a device that asks for less motion, saves data or cannot draw it: those see the drawing.
-- Nothing moves for a visitor whose device asks for less motion: no cursor candles, no parallax, no breathing, no iris.
-  PARTY_MODE then changes colour only. Nothing flashes, in PARTY_MODE or anywhere.
+- Nothing moves for a visitor whose device asks for less motion, or who chose "still" in the welcome or the menu: no
+  cursor candles, no parallax, no breathing, no iris. PARTY_MODE then changes colour only. "Lighter" draws the desk
+  more simply and leaves out the cursor candles and the rain of numbers. Nothing flashes, in PARTY_MODE or anywhere.
 - The candles drawn on the pages (the front page, the trading desk, the cursor) are made up and say so where it
   matters. They are never presented as market data or as anyone's trades.
 - No wallet connection, no custody, no checkout and no minting. The support panel shows the owner's own address and

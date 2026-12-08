@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { readParty, setParty } from "@/lib/look";
+import { useGraphics } from "@/lib/use-media";
 import PartyBurst from "@/components/fx/PartyBurst";
 import { useLocale } from "@/i18n/client";
 import type { Locale } from "@/i18n/config";
@@ -34,13 +35,16 @@ export function toggleParty(from?: { x: number; y: number }) {
 
 /**
  * Wraps every page. Motion follows the visitor's own setting: anyone whose
- * device asks for less motion gets the site without the moving parts. Shift + P
+ * device asks for less motion, or who chose "still" for how much the site
+ * draws, gets the site without the moving parts. Shift + P
  * switches PARTY_MODE from anywhere, and a short note says it changed.
  */
 export default function Providers({ partyWords: allWords, children }: ProvidersProps) {
   const [note, setNote] = useState("");
   const partyWords = allWords[useLocale()];
   const timer = useRef<number | undefined>(undefined);
+  /* "Still", chosen in the welcome or the menu, stills the moving parts as a device's own setting does. */
+  const still = useGraphics() === "still";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -67,7 +71,7 @@ export default function Providers({ partyWords: allWords, children }: ProvidersP
   }, [partyWords]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={still ? "always" : "user"}>
       {children}
       <PartyBurst />
       <p className={note ? "party-note party-note-shown" : "party-note"} role="status" aria-live="polite">

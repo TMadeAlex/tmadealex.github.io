@@ -7,6 +7,7 @@ import type { GalleryItem } from "@/data/gallery";
 import { Gloss } from "@/components/Cite";
 import Lightbox from "@/components/lightbox/Lightbox";
 import type { LightboxWords } from "@/components/lightbox/Lightbox";
+import { wantsStill } from "@/lib/look";
 
 /** The gallery's small words, from ui in site.ts. */
 export interface GalleryWords extends LightboxWords {
@@ -64,7 +65,7 @@ export default function GalleryGrid({ items, words }: GalleryGridProps) {
     const list = sheet.current;
     if (!list) return;
     const prints = Array.from(list.querySelectorAll<HTMLElement>(".print"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    if (wantsStill() || !("IntersectionObserver" in window)) return;
     /* Only now, with the page's script running, do the prints start dark; without it they simply show. */
     list.dataset.develop = "true";
     const observer = new IntersectionObserver(
