@@ -83,6 +83,37 @@ function measure(width: number, height: number, count: number): Room {
   };
 }
 
+/**
+ * The softbox: the studio's main light, hanging at the upper left on its arm, turned a little towards the visitor
+ * so its lit face shows. Drawn here, in the stylesheet's colours; "Lights down" turns its face dark.
+ */
+function Softbox() {
+  return (
+    <svg className="studio-softbox" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="studio-softbox-face" cx="0.56" cy="0.5" r="0.62">
+          <stop offset="0" className="studio-softbox-stop-hot" />
+          <stop offset="1" className="studio-softbox-stop-edge" />
+        </radialGradient>
+        <filter id="studio-softbox-blur" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="22" />
+        </filter>
+      </defs>
+      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-glow" filter="url(#studio-softbox-blur)" />
+      {/* The arm it hangs from, and the lamp head at its back. */}
+      <path d="M 26 96 L -30 -20" className="studio-softbox-arm" />
+      <rect x="2" y="80" width="40" height="42" rx="9" className="studio-softbox-head" />
+      {/* The cloth sides, running back from the face to the head. */}
+      <polygon points="88,28 96,170 40,120 36,84" className="studio-softbox-side" />
+      <polygon points="88,28 234,60 60,66 36,84" className="studio-softbox-top" />
+      {/* The face: dark when off, and the lit cloth over it when on. */}
+      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-off" />
+      <polygon points="88,28 234,60 224,214 96,170" fill="url(#studio-softbox-face)" className="studio-softbox-lit" />
+      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-rim" />
+    </svg>
+  );
+}
+
 /** The shortest way round the ring from `from` to `to`, in bays: negative to the left. */
 function offset(to: number, from: number, count: number) {
   let d = (to - from) % count;
@@ -107,9 +138,18 @@ const wrap = (n: number, count: number) => ((n % count) + count) % count;
  * - Turn with the left and right arrow keys (Home and End for the first and
  *   last), a drag or a swipe, a sideways swipe on a trackpad, or the two
  *   buttons. A click on a print at the side turns to it.
- * - The print in front is lit by a small lamp, the cyan dot of his wordmark.
- *   "Lights down" (a switch: pressed is down) darkens the room and the other
- *   prints, leaving that one lit.
+ * - The room is lit the way a photographer lights one. With the lights up, a
+ *   softbox hangs at the upper left, beside the visitor: its light pools on
+ *   the wall in front and falls away to the sides, every print's shadow falls
+ *   down and to the right, and a soft sheen crosses a print as it turns past.
+ *   The print in front also has its own small lamp on the rail above it, the
+ *   cyan dot of his wordmark. "Lights down" (a switch: pressed is down) turns
+ *   the softbox off: the room goes dark and that lamp alone lights the print
+ *   in front, its light pooling on the wall round it and on the floor below.
+ * - All of the light is drawn by the stylesheet (photo.css): the wall and the
+ *   rail are one layer, the light and the dark lie over them in the visitor's
+ *   own frame, and the prints hang in a layer above, so no light is ever laid
+ *   over one of his photographs but a faint sheen.
  * - Enter, "Look closer" or a click on the print in front opens the picture
  *   viewer (Lightbox.tsx); stepping there turns the room to match.
  * - Each turn is read out to a screen reader: the count, the title, the place.
@@ -326,6 +366,24 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
   const step = 360 / count;
   const turning = entering ? facing - 0.75 : facing;
 
+  /* Each bay of the wall: how far round it is from where the visitor faces, whether it is drawn, and where it stands. */
+  const bays = room
+    ? items.map((entry, i) => {
+        const d = offset(i, facing, count);
+        /* A bay is drawn only while all of it is in front of the eye. */
+        const angle = (Math.abs(d) * step * Math.PI) / 180;
+        const reachZ = room.radius * (1 - Math.cos(angle)) + (room.bay / 2) * Math.sin(Math.min(angle, Math.PI / 2));
+        return {
+          entry,
+          i,
+          d,
+          near: Math.abs(d) <= NEAR + 0.6 && reachZ < room.perspective * 0.9,
+          lit: i === current && !dragging,
+          transform: `translateZ(${room.radius}px) rotateY(${(turning - i) * step}deg) translateZ(${-room.radius}px)`,
+        };
+      })
+    : [];
+
   const stageStyle = room
     ? ({
         "--perspective": `${room.perspective}px`,
@@ -424,61 +482,70 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
               onPointerCancel={onPointerCancel}
               onWheel={onWheel}
             >
-              <div className="studio-floor" aria-hidden="true" />
+              <div className="studio-floor" aria-hidden="true">
+                <span className="studio-mark" />
+              </div>
               {room ? (
                 <div className="studio-room" aria-hidden="true">
-                  {items.map((entry, i) => {
-                      const d = offset(i, facing, count);
-                      /* A bay is drawn only while all of it is in front of the eye. */
-                      const angle = (Math.abs(d) * step * Math.PI) / 180;
-                      const reachZ = room.radius * (1 - Math.cos(angle)) + (room.bay / 2) * Math.sin(Math.min(angle, Math.PI / 2));
-                      const near = Math.abs(d) <= NEAR + 0.6 && reachZ < room.perspective * 0.9;
-                      const ratio = entry.width && entry.height ? entry.width / entry.height : FALLBACK;
-                      const lit = i === current && !dragging;
-                      return (
-                        <div
-                          key={entry.id}
-                          className="studio-bay"
-                          data-lit={lit ? "true" : undefined}
-                          data-near={near ? "true" : undefined}
-                          style={
-                            {
-                              transform: `translateZ(${room.radius}px) rotateY(${(turning - i) * step}deg) translateZ(${-room.radius}px)`,
-                              "--ratio": ratio,
-                            } as CSSProperties
-                          }
-                        >
-                          <span className="studio-wall" />
-                          <span className="studio-lamp" />
-                          {lit ? (
-                            <>
-                              <span className="studio-beam" />
-                              <span className="studio-pool" />
-                            </>
-                          ) : null}
-                          <span className="studio-print" data-print={i}>
-                            {loaded(i) ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={entry.thumb ?? entry.src}
-                                alt=""
-                                width={entry.width}
-                                height={entry.height}
-                                decoding="async"
-                                draggable={false}
-                              />
-                            ) : null}
-                            <span className="studio-shade" />
-                            <span className="studio-label">
-                              <span className="studio-label-n">{String(i + 1).padStart(2, "0")}</span>
-                              <span className="studio-label-title">{entry.title}</span>
-                            </span>
-                          </span>
-                        </div>
-                      );
-                  })}
+                  {/* The wall and the rail, bay by bay. */}
+                  {bays.map(({ entry, near, transform }) => (
+                    <div key={`wall-${entry.id}`} className="studio-bay" data-near={near ? "true" : undefined} style={{ transform }}>
+                      <span className="studio-wall" />
+                      <span className="studio-rail" />
+                    </div>
+                  ))}
+                  {/* The light, in the visitor's own frame: the softbox's pool and its falling away, then the dark of "Lights down". */}
+                  <div className="studio-key" />
+                  <div className="studio-dark" />
+                  {/* The lamp's light, where it reaches the floor under the print in front. */}
+                  {dragging ? null : <div className="studio-spill" />}
+                  {/* The prints, above the light: each with its lamp, its shadow, its sheen and its label. */}
+                  {bays.map(({ entry, i, d, near, lit, transform }) => (
+                    <div
+                      key={`print-${entry.id}`}
+                      className="studio-bay"
+                      data-lit={lit ? "true" : undefined}
+                      data-near={near ? "true" : undefined}
+                      style={
+                        {
+                          transform,
+                          "--ratio": entry.width && entry.height ? entry.width / entry.height : FALLBACK,
+                          "--turn": Math.max(-2, Math.min(2, d)).toFixed(3),
+                          "--away": Math.min(Math.abs(d), 2).toFixed(3),
+                        } as CSSProperties
+                      }
+                    >
+                      {lit ? (
+                        <>
+                          <span className="studio-beam" />
+                          <span className="studio-pool" />
+                        </>
+                      ) : null}
+                      <span className="studio-lamp" />
+                      <span className="studio-print" data-print={i}>
+                        {loaded(i) ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={entry.thumb ?? entry.src}
+                            alt=""
+                            width={entry.width}
+                            height={entry.height}
+                            decoding="async"
+                            draggable={false}
+                          />
+                        ) : null}
+                        <span className="studio-sheen" />
+                        <span className="studio-shade" />
+                        <span className="studio-label">
+                          <span className="studio-label-n">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="studio-label-title">{entry.title}</span>
+                        </span>
+                      </span>
+                    </div>
+                  ))}
                 </div>
               ) : null}
+              <Softbox />
             </div>
 
             <footer className="studio-foot">

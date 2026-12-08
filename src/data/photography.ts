@@ -83,8 +83,9 @@ export const photography = {
   /*
    * The studio: a second way to see the same photographs. They hang round the
    * curved wall of a photo studio drawn by this page, and the visitor stands in
-   * the middle and turns. The print in front of them is lit by a small lamp (the
-   * cyan dot of his wordmark), and "Lights down" leaves only that one lit. It
+   * the middle and turns. A softbox lights the wall in front; the print there also
+   * has a small lamp (the cyan dot of his wordmark), and "Lights down" turns the
+   * softbox off and leaves only that one lit. It
    * opens from the switch above the contact sheet and closes back to it. The
    * photographs are shown from his own site, as everywhere on this page.
    */
