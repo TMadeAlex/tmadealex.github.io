@@ -34,6 +34,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "7 de diciembre de 2026",
     line: "El escritorio al final de la página de trading es una pequeña maqueta, iluminada, y el estudio tiene la luz de un fotógrafo.",
   },
+  "the-desk-stays-up": {
+    name: "El escritorio se queda, y una elección de gráficos",
+    day: "8 de diciembre de 2026",
+    line: "La maqueta del escritorio ya no vuelve sola al dibujo, y la bienvenida pregunta cuánto debe dibujar el sitio.",
+  },
 };
 
 export const earlier: Earlier = {
