@@ -1,0 +1,152 @@
+/*
+ * Earlier versions of this site (/earlier/). Each version is drawn the way his schedule draws a session and
+ * the never-lost page draws a door: a box standing on a line, with a small monospace name over it. Here the
+ * name over each box is the day the version went live. Kept: lit. Not shown: dashed and unlit. Today: the
+ * brightest, with "You are here". The preview: dashed, in the accent.
+ */
+@layer components {
+  .earlier-list {
+    padding-bottom: clamp(2.75rem, 7vw, 5.5rem);
+  }
+
+  /* The line the boxes stand on, oldest at the left, with the chart's faint levels behind them. */
+  .earlier-list > ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 2.75rem 1rem;
+    padding-top: 2rem;
+    border-bottom: 1px solid var(--line-strong);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(3.5rem - 1px),
+      color-mix(in oklab, var(--tone-tint) 5%, transparent) calc(3.5rem - 1px) 3.5rem
+    );
+  }
+
+  .earlier-version {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    padding: 1rem 1rem 1.125rem;
+    border: 1px solid var(--dot);
+    border-radius: 3px;
+    background: var(--box-fill);
+    box-shadow: 0 0 24px -6px color-mix(in oklab, var(--tone-primary) 45%, transparent);
+  }
+
+  .earlier-version .lost-door-name {
+    margin-top: 0;
+  }
+
+  /* Today: the box that is lit the most. */
+  .earlier-version[data-now] {
+    background: color-mix(in oklab, var(--tone-primary) 26%, transparent);
+    box-shadow: 0 0 38px -4px color-mix(in oklab, var(--tone-primary) 65%, transparent);
+  }
+
+  /* Not shown: the same box, dashed and unlit, as an address with no session is drawn. */
+  .earlier-version[data-away] {
+    border-style: dashed;
+    background: none;
+    box-shadow: none;
+  }
+
+  .earlier-version[data-away] .lost-door-name {
+    color: var(--ink-soft);
+  }
+
+  /* The preview is not live yet: dashed, and lit only a little. */
+  .earlier-version[data-coming] {
+    border-style: dashed;
+    box-shadow: none;
+  }
+
+  .earlier-here {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .earlier-here::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 10px var(--dot);
+  }
+
+  .earlier-note {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+
+  .earlier-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+  }
+
+  .earlier-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--dot) 55%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .earlier-links a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--dot);
+  }
+
+  .earlier-links .earlier-open {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .earlier-links svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--dot);
+  }
+
+  .earlier-quiet {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+
+  /* The door on the never-lost page, when the list is linked. */
+  .lost-earlier {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .lost-earlier a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--dot) 55%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 40rem) {
+    .earlier-list > ol {
+      grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    }
+  }
+}

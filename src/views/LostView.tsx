@@ -75,7 +75,7 @@ interface LostViewProps {
  * then every address that does have one.
  */
 export default function LostView({ locale, wrongAddress = false }: LostViewProps) {
-  const { site, support } = content(locale);
+  const { site, support, earlier } = content(locale);
   if (!site.ready) return <Holding />;
 
   const t = site.lost;
@@ -136,6 +136,12 @@ export default function LostView({ locale, wrongAddress = false }: LostViewProps
 
       <Section id="behind" title={t.behind.title} intro={<p>{t.behind.intro}</p>}>
         <Places links={[site.source.home, { label: site.source.label, href: site.source.href, icon: "code" }, site.source.log]} />
+        {/* The door to the earlier versions of this site. Shown only when `linked` in src/data/earlier.ts is true. */}
+        {earlier.linked ? (
+          <p className="lost-earlier">
+            <Link href={localizeHref(locale, earlier.href)}>{earlier.door}</Link>
+          </p>
+        ) : null}
       </Section>
 
       <Section id="every-page" title={t.always.title} intro={<p>{t.always.intro}</p>}>

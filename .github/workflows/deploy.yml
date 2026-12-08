@@ -1,13 +1,20 @@
 # Build the site and publish it to GitHub Pages.
 #
-# Runs on every change to main, and by hand from the Actions tab. If the build,
+# Runs on every change to main or to preview, and by hand from the Actions tab. If the build,
 # the lint or the link check fails, nothing is published and the site that is
 # already live stays exactly as it was.
+#
+# What is published is always main. Two more things are served beside it:
+#   /earlier/<name>/   each earlier version that is open in src/data/earlier.ts,
+#                      copied from its own branch (stop/<name>). Never built again.
+#   /preview/          the branch named preview, when it holds something main does
+#                      not. Merging preview into main is the publish.
+# The method, for a helper: AGENTS.md, "Earlier versions, and the preview".
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +31,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Always the live site, whichever branch was pushed, and with every branch fetched: the earlier
+      # versions and the preview are read from their own branches.
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -39,8 +51,20 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Build the preview, if there is one
+        run: sh scripts/build-preview.sh
+        env:
+          STRIP_GROUND: "#0c1719"
+          STRIP_INK: "#e6fafa"
+          STRIP_TWIN: es
+          PREVIEW_SAYS_TWIN: "Una vista previa: aún no está al aire."
+          STRIP_BACK_TWIN: "Volver a hoy"
+
       - name: Build
         run: npm run build
+
+      - name: Bring in the earlier versions and the preview
+        run: sh scripts/bring-earlier.sh
 
       - name: Check every link in the built site
         run: python3 -I scripts/check-links.py
