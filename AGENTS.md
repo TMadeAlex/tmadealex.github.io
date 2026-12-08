@@ -56,6 +56,39 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   a button that copies it. That is all it will ever do.
 - No new package without saying which one, why, and what it loads.
 
+## Earlier versions, and the preview
+
+Nothing made for this site is thrown away. An earlier version of it can still be opened, as it was on its day, and
+the next version can be looked at before it goes live. Both are served from a folder at the site's own address.
+
+- **An earlier version** is called a stop. It is built once, from one commit, for the folder `/earlier/<name>/`, and
+  its built pages are kept on a branch of their own, `stop/<name>`. The deploy copies that branch into the site. It
+  never builds a stop again. Each page of a stop carries one thin strip: "An earlier version, kept as it was on
+  <day>. Back to today" (in Spanish on the Spanish pages).
+- **The list** is `src/data/earlier.ts` (Spanish: `src/data/es/earlier.ts`), oldest first. It is shown on one page,
+  `/earlier/` and `/es/earlier/`.
+- **That page is quiet.** No other page links to it, and search engines are asked not to list it. One switch,
+  `linked` in `src/data/earlier.ts`, puts a door to it on the never-lost page. It changes only when the owner says so.
+- **Choose the moment with care.** A stop shows that day's words again, and other people's names with them. Never
+  keep a version that says something the site later took back or corrected: keep the version after the correction, or
+  leave that moment out. The two versions of 24 November 2026 are on the list for that reason with no stop.
+- **To keep a new one:** when a change a visitor would notice is about to go live, keep the version it replaces.
+  `sh scripts/build-stop.sh <name> <commit> "<day>"` (the commit is `main` as it stands; the settings for the strip's
+  colours and its Spanish words are at the top of that script). Then, in `src/data/earlier.ts` and its Spanish twin,
+  take `now: true` off that version and add the new one with `now: true`. The owner pushes the branch
+  (`git push origin stop/<name>`) before the change is merged.
+- **To put one away:** change its `open` to `false` in `src/data/earlier.ts`. That is the whole change. Its box stays
+  on the list with no link, its pages are no longer served, and its branch stays where it is. Nothing is deleted.
+- **A stop is never built over.** A change to an earlier version is a new stop with a new name.
+- **The preview.** If a branch named `preview` holds something `main` does not, the deploy also builds it and serves
+  it at `/preview/`, with the strip "A preview: not live yet. Back to today", and the list shows it last, as
+  "Coming". Merging `preview` into `main` is the publish. A preview that does not build never holds the live site
+  back. Only the owner creates or pushes that branch.
+- A build that is served from a folder (a stop, the preview) always tells search engines not to list it, and
+  `src/app/robots.ts` asks them to leave `/earlier/` and `/preview/` alone.
+- To see the whole site on your own computer, earlier versions included: `npm run build`, then
+  `sh scripts/bring-earlier.sh`, then the link check.
+
 ## Never ask for a secret
 
 - Never ask anyone for a password, a sign-in code, a recovery code, a private key or a seed phrase. Not to help, not
@@ -70,10 +103,11 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 npm ci
 npm run lint
 npm run build
+sh scripts/bring-earlier.sh
 python3 -I scripts/check-links.py
 ```
 
-All four must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
+All five must pass. Say what you ran and what it printed. If something fails, say so: do not hide it and do not
 switch a check off to make it pass. Stop a preview server when you are done with it.
 
 ## Every change gets an AstroLog entry

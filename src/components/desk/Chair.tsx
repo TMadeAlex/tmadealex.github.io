@@ -26,6 +26,7 @@ import TerminalChart from "@/components/trading/TerminalChart";
 import type { Session } from "@/data/schedule";
 import type { Figure, StreamName } from "@/data/trading";
 import type { Cited, Quote as QuoteData } from "@/data/sources";
+import { at } from "@/lib/base";
 import { useStill } from "@/lib/use-media";
 
 type Kind = DeskKind;
@@ -353,7 +354,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
               <li key={kind}>
                 {href ? (
                   <a
-                    href={href}
+                    href={href.startsWith("/") ? at(href) : href}
                     rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                     ref={(node) => {
                       spots.current[kind] = node;

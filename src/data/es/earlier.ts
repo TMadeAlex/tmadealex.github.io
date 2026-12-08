@@ -1,0 +1,61 @@
+/*
+ * Versiones anteriores de este sitio, en español. Los nombres de archivo, las direcciones y los
+ * interruptores (`linked`, `open`, `now`) vienen del inglés (src/data/earlier.ts): aquí solo se traducen
+ * las palabras.
+ *
+ * Traducción hecha con un asistente de IA (Claude Code), aún sin revisar por TMade Alex.
+ */
+
+import { earlier as en } from "../earlier";
+import type { Earlier } from "../earlier";
+
+const corrected = "No se guardó como versión: una línea se corrigió el 3 de diciembre, así que no se vuelve a mostrar. Su historia está en el AstroLog.";
+
+const words: Record<string, { name: string; day: string; line: string; note?: string }> = {
+  "the-desk-and-the-lens": {
+    name: "El escritorio y el lente",
+    day: "24 de noviembre de 2026",
+    line: "Su sitio web sale al aire. Cada página se ve a través de uno de dos cristales: su pantalla de trading o su cámara.",
+    note: corrected,
+  },
+  "spanish-and-the-red-pill": {
+    name: "El español, y la píldora roja",
+    day: "24 de noviembre de 2026",
+    line: "Cada página recibe su gemela en español y una bienvenida en la primera visita, y el escritorio de trading recibe la píldora roja y la píldora azul.",
+    note: corrected,
+  },
+  "the-studio-and-the-chair": {
+    name: "El estudio y la silla",
+    day: "3 de diciembre de 2026",
+    line: "Sus fotografías cuelgan en una pared curva, la página de trading termina en un escritorio visto desde el asiento, y la pestaña muestra una marca con su propio nombre.",
+  },
+  "a-desk-you-could-touch": {
+    name: "Un escritorio que se podría tocar",
+    day: "7 de diciembre de 2026",
+    line: "El escritorio al final de la página de trading es una pequeña maqueta, iluminada, y el estudio tiene la luz de un fotógrafo.",
+  },
+};
+
+export const earlier: Earlier = {
+  ...en,
+  door: "Versiones anteriores de este sitio",
+  kicker: "Versiones anteriores",
+  title: "Este sitio, como era",
+  line: "Todas las versiones de este sitio, de la más antigua a la más nueva. Una versión guardada se abre tal como era en su día.",
+  quiet: "Ninguna otra página de este sitio enlaza a esta, y se pide a los buscadores que no la listen.",
+  listLabel: "Las versiones de este sitio, de la más antigua a la más nueva",
+  here: "Estás aquí",
+  open: "Abrirla como era",
+  openLabel: "Abrir este sitio como era:",
+  changed: "Su historia en el AstroLog",
+  changedLabel: "La historia en el AstroLog:",
+  away: "Guardada aparte. Esta versión no se muestra ahora.",
+  versions: en.versions.map((v) => ({ ...v, ...(words[v.id] ?? {}) })),
+  preview: {
+    ...en.preview,
+    label: "Próximamente",
+    name: "La vista previa",
+    line: "Lo que se está preparando para este sitio. Aún no está al aire, y puede cambiar.",
+    open: "Abrir la vista previa",
+  },
+};

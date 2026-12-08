@@ -17,6 +17,7 @@ import { delocalizeHref, localeFromPath, localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import { readLook, readParty, setLook } from "@/lib/look";
 import { toggleParty } from "@/components/chrome/Providers";
+import { within } from "@/lib/base";
 
 const KEY = "tmadealex-arrival";
 const STEPS = 3;
@@ -64,7 +65,7 @@ export default function ArrivalKit({ words }: { words: Record<Locale, Arrival> }
 
   useEffect(() => {
     const start = () => {
-      setLang(localeFromPath(window.location.pathname));
+      setLang(localeFromPath(within(window.location.pathname)));
       setLookChoice(readLook());
       setPartyChoice(readParty());
       setStep(0);

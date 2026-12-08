@@ -12,6 +12,8 @@
  * The choice is kept in this browser only (localStorage). Nothing is sent anywhere.
  */
 
+import { base } from "./base";
+
 export type Look = "night" | "morning";
 
 const LOOK_KEY = "tmadealex-look";
@@ -22,7 +24,7 @@ const PILL_KEY = "tmadealex-pill";
 export type Pill = "blue" | "red";
 
 /** Runs in <head>, before the page is drawn. Kept small and dependency-free on purpose. */
-export const lookScript = `(function(){var d=document.documentElement;var p=location.pathname;if(p==="/es"||p.indexOf("/es/")===0)d.lang="es";try{var s=localStorage.getItem("${LOOK_KEY}");d.dataset.theme=s==="morning"||s==="night"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"morning":"night");if(localStorage.getItem("${PARTY_KEY}")==="on")d.dataset.party="on";if(localStorage.getItem("${PILL_KEY}")==="red")d.dataset.pill="red";}catch(e){d.dataset.theme="night";}})();`;
+export const lookScript = `(function(){var d=document.documentElement;var p=location.pathname.slice(${base.length});if(p==="/es"||p.indexOf("/es/")===0)d.lang="es";try{var s=localStorage.getItem("${LOOK_KEY}");d.dataset.theme=s==="morning"||s==="night"?s:(window.matchMedia("(prefers-color-scheme: light)").matches?"morning":"night");if(localStorage.getItem("${PARTY_KEY}")==="on")d.dataset.party="on";if(localStorage.getItem("${PILL_KEY}")==="red")d.dataset.pill="red";}catch(e){d.dataset.theme="night";}})();`;
 
 function remember(key: string, value: string | null) {
   try {

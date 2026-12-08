@@ -17,6 +17,7 @@ import { lookScript } from "@/lib/look";
 import { shareMetadata } from "@/lib/share";
 import { site } from "@/data/site";
 import "./globals.css";
+import { at, base } from "@/lib/base";
 
 /*
  * The two typefaces of his TRADERMADE art: a round geometric sans for words, and
@@ -43,8 +44,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.ready ? { default: site.name, template: `%s | ${site.name}` } : site.organisation,
   description: site.ready ? site.description : site.holding.title,
-  /* Search engines: the switch is `indexable` in src/data/site.ts. A shared link still shows its preview. */
-  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
+  /*
+   * Search engines: the switch is `indexable` in src/data/site.ts. A shared link still shows its preview.
+   * A build served from a folder (the preview, an earlier version) is never for listing, whatever the switch says.
+   */
+  robots: site.indexable && !base ? { index: true, follow: true } : { index: false, follow: false },
   /*
    * His mark, served from this site (public/; PROVENANCE.md says how it was drawn). In a browser tab, 16 to 32 px,
    * only the short "TA." can be read, so the tab gets that; from 180 px up, phones and apps get "TMade" over "Alex.".
@@ -52,11 +56,11 @@ export const metadata: Metadata = {
    */
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: at("/icon.svg"), type: "image/svg+xml" },
+      { url: at("/icon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: at("/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: at("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
   },
   referrer: "no-referrer",
   ...(site.ready ? shareMetadata("home", site.name) : {}),
