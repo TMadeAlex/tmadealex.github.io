@@ -110,8 +110,9 @@ interface ChairProps {
  *   the strip of light behind the desk, then the key light. The pointer moves
  *   the visitor's head a little;
  * - drawn (ChairScene.tsx), for a device that asks for less motion, saves
- *   data, cannot draw the model or draws it too slowly. It is also what shows
- *   until the model is ready, so the desk is never an empty box.
+ *   data or cannot draw the model. It is also what shows until the model is
+ *   ready, and for the moment it takes to build the model again if the browser
+ *   takes its drawing away, so the desk is never an empty box.
  *
  * Every object on it is a real button or link, laid over the picture and listed
  * in reading order for a screen reader:
@@ -137,7 +138,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
   const spots = useRef<Partial<Record<Kind, HTMLElement | null>>>({});
   const last = useRef<Kind | null>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const glRef = useRef<HTMLCanvasElement>(null);
+  const glRef = useRef<HTMLDivElement>(null);
   const tagSizes = useRef<{ vw: number; sizes: Record<Kind, [number, number]> } | null>(null);
 
   /*
@@ -313,7 +314,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
         <div className="chair-canvas">
           <ChairScene brand={desk.brand} madeUp={words.madeUp} sessions={schedule.sessions.map((s) => s.short)} names={names.map((n) => n.name)} />
         </div>
-        <canvas ref={glRef} className="chair-gl" aria-hidden="true" />
+        <div ref={glRef} className="chair-gl" aria-hidden="true" />
         <div className="chair-lens" aria-hidden="true" />
         <ul className="chair-spots">
           {SPOTS.map(({ kind, icon: SpotIcon, box, tag, small }) => {

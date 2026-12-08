@@ -766,6 +766,13 @@
     visibility: visible;
   }
 
+  /* Each build of the modelled desk draws on a canvas of its own, made inside .chair-gl (useDeskGL.ts). */
+  .chair-gl-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .chair-lens {
     position: absolute;
     inset: 0;
