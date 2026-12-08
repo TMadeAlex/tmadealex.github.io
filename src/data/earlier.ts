@@ -41,9 +41,10 @@ export const earlier = {
   /*
    * THE SWITCH. false: no page of this site links to the list; it is reached only by its own address
    * (/earlier/). true: the never-lost page shows a door to it, under "Behind this site".
-   * It changes only when TMade Alex says so.
+   * It changes only when TMade Alex says so. Switched on by Christopher on 7 December 2026, so that
+   * TMade Alex can find it easily and switch it off himself if he would rather.
    */
-  linked: false,
+  linked: true,
 
   href: "/earlier/",
   /* The door on the never-lost page, shown only when `linked` is true. */
