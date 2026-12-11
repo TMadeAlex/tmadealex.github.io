@@ -103,6 +103,16 @@ if [ -n "$TWIN" ]; then
   standin "/$TWIN/"
   if [ -n "${STOP_MORE_TWIN:-}" ]; then standin "${STOP_MORE_TWIN#*|}"; fi
 fi
+# A version kept after another one has a list that opens the earlier ones. They live beside it, at the site's own
+# /earlier/<name>/, so they are stood in for too: only those, and only the ones its own list opens.
+if [ -f "$BUILD/out/earlier/stops.txt" ]; then
+  while IFS= read -r other || [ -n "$other" ]; do
+    case "$other" in "" | *[!a-z0-9-]*) continue ;; esac
+    [ "$other" = "$NAME" ] && continue
+    standin "/earlier/$other/"
+    if [ -n "$TWIN" ]; then standin "/earlier/$other/$TWIN/"; fi
+  done < "$BUILD/out/earlier/stops.txt"
+fi
 python3 -I "$HERE/check-links.py" "$STAGE" || stop "A link in this version does not hold. Nothing was kept."
 
 echo "6. The branch stop/$NAME"

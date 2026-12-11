@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import type { DeskColors, DeskGL, DeskKind, DeskRect } from "@/components/desk/DeskGL";
+import type { DeskColors, DeskGL, DeskKind, DeskLevel, DeskRect } from "@/components/desk/DeskGL";
 import { useLook, useParty, useStill } from "@/lib/use-media";
 
 /**
  * Which picture of the desk the visitor sees:
  *   "still"   the drawing (ChairScene.tsx), and nothing more is loaded. For less
- *             motion, a data saver, no WebGL, or when the 3D desk gave up;
+ *             motion, a data saver, no WebGL, or when the 3D desk could not be
+ *             built at all;
  *   "waiting" the drawing, while the 3D desk could still be loaded;
- *   "loading" the drawing, while the 3D desk loads and draws its first picture;
+ *   "loading" the drawing, while the 3D desk loads and draws its first picture
+ *             (or is built again after the browser took its context away);
  *   "on"      the 3D desk (DeskGL.ts), with the drawing faded out under it.
  */
 export type DeskMode = "still" | "waiting" | "loading" | "on";
@@ -86,25 +88,40 @@ function readFonts(host: HTMLElement) {
   return { sans, mono };
 }
 
+/** How long to wait before building the desk again, after the browser took its context away or a build failed. */
+const AGAIN = [400, 1500, 4000];
+
 /**
  * The 3D desk: loaded only when the desk comes near, only where the device can
  * draw it, and never for a device that asks for less motion or saves data. Its
  * picture follows the look and PARTY_MODE, rests while the desk is out of view,
- * and hands back where each object is (onRects), so the buttons sit on them. If
- * frames are slow or the context is lost, it gives up and the drawing stays.
+ * and hands back where each object is (onRects), so the buttons sit on them.
+ *
+ * It stays up. Slow frames make it draw fewer pixels (DeskGL.ts), never give up;
+ * if even the fewest are slow, `slow` turns true, once, and the desk goes on.
+ * If the browser takes its drawing context away (it may, under memory pressure,
+ * after sleep, or for a tab left in the background), the drawing shows for a
+ * moment and the desk is built again on a fresh canvas, up to three times a
+ * visit. Each build gets a canvas of its own, made here inside `host`.
  */
 export function useDeskGL(
   view: RefObject<HTMLDivElement | null>,
-  canvas: RefObject<HTMLCanvasElement | null>,
+  host: RefObject<HTMLDivElement | null>,
   words: DeskWords,
   onRects: (rects: Record<DeskKind, DeskRect> | null) => void,
+  level: DeskLevel = "full",
 ) {
   const still = useStill();
   const look = useLook();
   const party = useParty();
-  /* How far the 3D desk has come; "gone" once it has given up, or was never possible here. */
-  const [stage, setStage] = useState<"waiting" | "loading" | "on" | "gone">("waiting");
-  const mode: DeskMode = still || stage === "gone" ? "still" : stage;
+  /* Whether the desk has come near (once true, it stays), and whether this device can draw it (asked then). */
+  const [near, setNear] = useState(false);
+  const [able, setAble] = useState<boolean | null>(null);
+  /* Which build this is: a lost context or a failed build moves it on. After the last, the drawing stays. */
+  const [attempt, setAttempt] = useState(0);
+  const [gone, setGone] = useState(false);
+  const [on, setOn] = useState(false);
+  const [slow, setSlow] = useState(false);
   const desk = useRef<DeskGL | null>(null);
   const wordsRef = useRef(words);
   const rectsRef = useRef(onRects);
@@ -114,63 +131,76 @@ export function useDeskGL(
     rectsRef.current = onRects;
   });
 
-  /* Less motion: the drawing, always. Otherwise wait for the desk to come near, then see whether it can be drawn here. */
+  /* Wait for the desk to come near, then see whether it can be drawn here. Less motion never asks. */
   useEffect(() => {
     const node = view.current;
-    if (still || !node) return;
-    const near = new IntersectionObserver(
+    if (still || near || !node) return;
+    const watcher = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        near.disconnect();
-        const able = canDraw();
-        setStage((current) => (current === "waiting" ? (able ? "loading" : "gone") : current));
+        watcher.disconnect();
+        setAble(canDraw());
+        setNear(true);
       },
       { rootMargin: "900px 0px" },
     );
-    near.observe(node);
-    return () => near.disconnect();
-  }, [still, view]);
+    watcher.observe(node);
+    return () => watcher.disconnect();
+  }, [still, near, view]);
 
-  const live = mode === "loading" || mode === "on";
+  const want = !still && !gone && near && able === true;
+  const mode: DeskMode = still || gone || able === false ? "still" : on ? "on" : near ? "loading" : "waiting";
 
-  /* Load the module, wait for the page's faces, and draw. */
+  /* Build the desk: load the module, wait for the page's faces, make a canvas, and draw. */
   useEffect(() => {
-    if (!live) return;
+    if (!want) return;
     const node = view.current;
-    const surface = canvas.current;
-    if (!node || !surface) return;
-    let gone = false;
+    const place = host.current;
+    if (!node || !place) return;
+    let done = false;
     let made: DeskGL | null = null;
+    let again = 0;
     const cleanups: (() => void)[] = [];
+    const surface = document.createElement("canvas");
+    surface.className = "chair-gl-canvas";
+    place.appendChild(surface);
 
-    const giveUp = () => {
-      if (gone) return;
-      gone = true;
+    /* Something went wrong with this build: show the drawing, and try again a little later, or stop trying. */
+    const retry = () => {
+      if (done) return;
+      done = true;
       made?.dispose();
       made = null;
       desk.current = null;
       rectsRef.current(null);
-      setStage("gone");
+      setOn(false);
+      if (attempt >= AGAIN.length) {
+        setGone(true);
+        return;
+      }
+      again = window.setTimeout(() => setAttempt((n) => n + 1), AGAIN[attempt]);
     };
 
     (async () => {
       try {
         const [{ createDesk }] = await Promise.all([import("@/components/desk/DeskGL"), document.fonts?.ready]);
-        if (gone) return;
+        if (done) return;
         made = createDesk({
           canvas: surface,
+          level,
           colors: readColors(node),
           words: wordsRef.current,
           fonts: readFonts(node),
           onRects: (rects) => rectsRef.current(rects),
           onReady: () => {
-            if (!gone) setStage("on");
+            if (!done) setOn(true);
           },
-          onFail: () => giveUp(),
+          onSlow: () => setSlow(true),
+          onLost: () => retry(),
         });
         desk.current = made;
       } catch {
-        giveUp();
+        retry();
         return;
       }
       const current = made;
@@ -218,15 +248,17 @@ export function useDeskGL(
     })();
 
     return () => {
-      gone = true;
+      done = true;
+      window.clearTimeout(again);
       cleanups.forEach((undo) => undo());
       made?.dispose();
       desk.current = null;
+      surface.remove();
       rectsRef.current(null);
-      /* Less motion was asked for while the desk was up: if it is allowed again, the desk loads again. */
-      setStage((current) => (current === "gone" ? current : "waiting"));
+      setOn(false);
+      setSlow(false);
     };
-  }, [live, view, canvas]);
+  }, [want, level, attempt, view, host]);
 
   /* The look and PARTY_MODE: read the colours again. In PARTY_MODE the dot keeps changing, so read it a few times a second. */
   useEffect(() => {
@@ -240,5 +272,5 @@ export function useDeskGL(
     return () => window.clearInterval(timer);
   }, [look, party, mode, view]);
 
-  return { mode, desk };
+  return { mode, desk, slow };
 }

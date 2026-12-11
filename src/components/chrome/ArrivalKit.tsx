@@ -12,10 +12,12 @@ import {
   SunHorizonIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
-import type { Arrival } from "@/data/site";
+import type { Arrival, Graphics as GraphicsWords } from "@/data/site";
 import { delocalizeHref, localeFromPath, localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
-import { readLook, readParty, setLook } from "@/lib/look";
+import { graphicsChosen, readGraphics, readLook, readParty, setLook, suggestedGraphics } from "@/lib/look";
+import type { Graphics } from "@/lib/look";
+import GraphicsChoice from "@/components/chrome/GraphicsChoice";
 import { toggleParty } from "@/components/chrome/Providers";
 import { within } from "@/lib/base";
 
@@ -43,14 +45,16 @@ function remember() {
  * The arrival: on a first visit, a short welcome, one question at a time.
  * Language first (English is the default, Spanish one tap away), so everything
  * after it reads in the visitor's own language; then the look (night or
- * morning, PARTY_MODE); then where to go first. Every choice stays in this
+ * morning, how much the site draws, PARTY_MODE); then where to go first. How
+ * much it draws starts on "full" where the device can draw the models, and on
+ * "still" where it cannot or asks for less motion. Every choice stays in this
  * browser. It opens again from the menu ("Welcome again"), or with
  * ?arrival=again on any address. Escape, or Skip, closes it at any step.
  *
  * Built on the browser's own modal dialog, so Tab stays inside it. Nothing is
  * drawn for a visitor who has been before, or for a browser that keeps nothing.
  */
-export default function ArrivalKit({ words }: { words: Record<Locale, Arrival> }) {
+export default function ArrivalKit({ words, graphics: graphicsWords }: { words: Record<Locale, Arrival>; graphics: Record<Locale, GraphicsWords> }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pathname = usePathname() ?? "/";
@@ -60,6 +64,7 @@ export default function ArrivalKit({ words }: { words: Record<Locale, Arrival> }
   const [lang, setLang] = useState<Locale>("en");
   const [look, setLookChoice] = useState<"night" | "morning">("night");
   const [party, setPartyChoice] = useState(false);
+  const [graphics, setGraphicsChoice] = useState<Graphics>("full");
 
   const t = words[lang];
 
@@ -68,6 +73,7 @@ export default function ArrivalKit({ words }: { words: Record<Locale, Arrival> }
       setLang(localeFromPath(within(window.location.pathname)));
       setLookChoice(readLook());
       setPartyChoice(readParty());
+      setGraphicsChoice(graphicsChosen() ? readGraphics() : suggestedGraphics());
       setStep(0);
       setOpen(true);
     };
@@ -197,6 +203,7 @@ export default function ArrivalKit({ words }: { words: Record<Locale, Arrival> }
                   <span className="arrival-name">{t.morning}</span>
                 </label>
               </fieldset>
+              <GraphicsChoice words={graphicsWords[lang]} value={graphics} onChange={setGraphicsChoice} variant="cards" />
               <label className="arrival-switch">
                 <input type="checkbox" className="sr-only" checked={party} onChange={(event) => chooseParty(event.target.checked)} />
                 <ConfettiIcon weight="duotone" aria-hidden="true" className="arrival-icon" />

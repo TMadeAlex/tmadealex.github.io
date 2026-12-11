@@ -83,6 +83,12 @@ export const trading: typeof en = {
       phone: { label: "Sus enlaces", line: "El teléfono: cada enlace a una página suya." },
     },
     back: "Volver a la silla",
+    slow: {
+      line: "Este dispositivo está dibujando el escritorio despacio.",
+      lighter: "Dibujarlo más ligero",
+      still: "Mostrar el dibujo",
+      keep: "Dejarlo así",
+    },
   },
 
   intro: {

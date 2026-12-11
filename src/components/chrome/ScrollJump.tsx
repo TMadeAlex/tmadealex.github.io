@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon } from "@phosphor-icons/react";
+import { wantsStill } from "@/lib/look";
 
 interface ScrollJumpProps {
   /** "Jump to the bottom" and "Back to the top", in the page's language. */
@@ -49,7 +50,7 @@ export default function ScrollJump({ labels }: ScrollJumpProps) {
     let box: HTMLElement | null = dock?.parentElement ?? null;
     while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
     if (!box) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = wantsStill();
     box.scrollTo({ top: state === "down" ? box.scrollHeight : 0, behavior: still ? "auto" : "smooth" });
   };
 

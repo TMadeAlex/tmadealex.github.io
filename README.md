@@ -67,8 +67,8 @@ Only put up a picture that is fine to stay public: see *Undo a change* below.
 
 **In Spanish, the words are kept separately.** Every page has a Spanish twin under `/es/` (for example
 [`/es/trading/`](https://tmadealex.github.io/es/trading/)), and a switch in the menu goes between them. A visitor's
-first visit opens a short welcome that asks for the language first (English is the default), then the look, then
-where to go; anyone can open it again with *Welcome* in the bar at the foot of every page (also in the phone menu
+first visit opens a short welcome that asks for the language first (English is the default), then the look and how
+much the site draws (full where the device can, lighter, or still), then where to go; anyone can open it again with *Welcome* in the bar at the foot of every page (also in the phone menu
 and the links at the end of each page), or with `?arrival=again` on any address.
 
 - The Spanish words live in [`src/data/es/`](./src/data/es), one file beside each English one. **Changing a sentence in
@@ -142,7 +142,7 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 - No forms, no sign-in, no cookies, no analytics and no trackers. No email address anywhere: the contact page is a list of links to his own pages.
 - A visitor's browser asks three places for anything, and only these: this site for its pages, fonts and icons (the fonts, Poppins and JetBrains Mono, the faces of his TRADERMADE banner, are downloaded when the site is built and served from the site itself); his own photography site for his photographs (above); and YouTube for its own thumbnails of the four videos the front page's cards open. Those two picture servers see a visit, as any server a picture comes from does: the visitor's address and the page it was on. The site itself sends nothing about anyone anywhere.
-- The look a visitor picks (night, morning, PARTY_MODE) is remembered by their own browser and never sent anywhere.
+- The look a visitor picks (night, morning, PARTY_MODE) and how much the site draws (full, lighter or still) are remembered by their own browser and never sent anywhere.
 - It sells nothing. Joining TRADERMADE, its plans and payment all happen on Whop; the site links there.
 - It never says a stream is live. It shows when each session is scheduled, in the visitor's own time, and the next scheduled start.
 - The support panel, if Alex ever fills it in, shows an address and copies it. It does not connect to a wallet, hold anything, take a payment or mint anything.
@@ -172,7 +172,7 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) | Builds and publishes on every change to `main` |
 | [`AGENTS.md`](./AGENTS.md) | How any AI helper behaves here |
 
-The chair at the end of the trading page is a desk made for the page, not a picture of his own. Where the device can draw it, it is modelled and lit with the `three` package (one more file of the site's own, about 240 KB as it travels, fetched only when the chair comes near): the screens light the desk, a strip of light washes the wall behind it, the chair is pulled up as the desk comes up the screen, and the pointer moves the visitor's head a little. A device that asks for less motion, saves data, cannot draw it or draws it too slowly sees the same desk as a drawing, with every object in its place. Either way each object is a real button or link, the candles on its screens are made up and say so, and nothing is fetched from anywhere else.
+The chair at the end of the trading page is a desk made for the page, not a picture of his own. Where the device can draw it, it is modelled and lit with the `three` package (one more file of the site's own, about 240 KB as it travels, fetched only when the chair comes near): the screens light the desk, a strip of light washes the wall behind it, the chair is pulled up as the desk comes up the screen, and the pointer moves the visitor's head a little. A device that asks for less motion, saves data or cannot draw it sees the same desk as a drawing, with every object in its place. The model keeps itself up: it never draws more pixels than it needs, it draws fewer while frames come slowly (and more again when they are quick), and if the browser takes its drawing away, as browsers may under memory pressure or for a tab left in the background, the drawing shows for a moment while the model is built again. Either way each object is a real button or link, the candles on its screens are made up and say so, and nothing is fetched from anywhere else.
 
 The picture viewer works from the keyboard: Escape closes it, the left and right arrows step through, Home and End go to the first and last, and closing it puts the keyboard back on the picture last shown. On a touch screen, swipe left or right. Motion, from the `motion` package: layers that move at their own speeds as the page scrolls (parallax), panes that lean toward the mouse, a cursor that leaves a wave of little candles, an iris that opens on the photography page, prints that develop, a desk that straightens as it comes up, and glows that breathe. PARTY_MODE (the button at the top, or Shift + P) turns his cyan slowly through every colour and throws a burst of candles. A device set to reduce motion sees all of it standing still, and PARTY_MODE then changes colour only.
 

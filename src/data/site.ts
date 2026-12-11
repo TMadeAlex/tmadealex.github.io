@@ -59,6 +59,14 @@ export interface Arrival {
   againShort: string;
 }
 
+/** How much the site draws: full, lighter or still. `heading` names the choice in the welcome and the menu. */
+export interface Graphics {
+  heading: string;
+  full: { name: string; line: string };
+  lighter: { name: string; line: string };
+  still: { name: string; line: string };
+}
+
 /** One page's preview when its link is shared (drawn by scripts/make-share-cards.py). */
 export interface ShareCard {
   path: string;
@@ -122,6 +130,8 @@ export interface Site {
   look: { night: string; morning: string; toNight: string; toMorning: string; heading: string };
   /** `label` is what the switch is called for a screen reader and in its tooltip; it starts with `name`. */
   party: { name: string; label: string; on: string; off: string; hint: string; heading: string };
+  /** How much the site draws: chosen in the welcome and in the menu, kept in the visitor's own browser. */
+  graphics: Graphics;
   /** The language switch in the menu (it names the other language), and the welcome on a first visit. */
   languages: { heading: string; other: string; otherShort: string; otherLabel: string; otherLang: string; note: string };
   arrival: Arrival;
@@ -317,6 +327,18 @@ export const site: Site = {
   },
 
   /*
+   * How much the site draws. Full is what a device that can draw it gets until the visitor chooses. Lighter draws
+   * the desk at the end of the trading page more simply and leaves out the cursor's candles and the rain of numbers.
+   * Still shows drawings in place of the models, and nothing moves by itself.
+   */
+  graphics: {
+    heading: "How much it draws",
+    full: { name: "Full", line: "Every light and shadow. The desk is a lit model." },
+    lighter: { name: "Lighter", line: "The model drawn simply, and fewer moving extras." },
+    still: { name: "Still", line: "Drawings in place of models. Nothing moves by itself." },
+  },
+
+  /*
    * The language switch in the menu names the other language: on an English page it offers
    * Spanish. `note` is shown at the top of pages in Spanish only (empty here).
    */
@@ -340,7 +362,7 @@ export const site: Site = {
     label: "Welcome",
     step: "Step {n} of {total}",
     welcome: { title: "Pull up", sub: "TMade Alex's corner of the internet: the trading, the streams, the photography. First, your language." },
-    look: { title: "Pick your screen", sub: "Night or morning, and PARTY_MODE if you feel like it. Both change any time from the menu." },
+    look: { title: "Pick your screen", sub: "Night or morning, how much it draws, and PARTY_MODE if you feel like it. All of it changes any time from the menu." },
     go: { title: "Where to first?", sub: "Choose a door. Everything else is one tap away in the menu." },
     english: { name: "English", line: "Continue in English" },
     spanish: { name: "Español", line: "Continuar en español" },
@@ -422,7 +444,7 @@ export const site: Site = {
     lines: [
       "Every figure and quotation here is TMade Alex's own, from his public pages, read on 23 November 2026, and links to where it was read. Quotations from videos are as YouTube's automatic captions print them.",
       "Nothing on this site is financial advice. Trading futures involves substantial risk of loss.",
-      "No cookies, no forms, no tracking. Pictures come from this site, from his own photography site and, for the four video cards, from YouTube; those two see a visit, as any picture server does. The look you choose is remembered by your own browser only. Search engines are asked not to list it.",
+      "No cookies, no forms, no tracking. Pictures come from this site, from his own photography site and, for the four video cards, from YouTube; those two see a visit, as any picture server does. The look you choose, and how much the site draws, are remembered by your own browser only. Search engines are asked not to list it.",
     ],
   },
 

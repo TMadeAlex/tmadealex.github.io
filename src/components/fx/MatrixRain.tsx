@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { readLook, readParty, readPill } from "@/lib/look";
+import { readLook, readParty, readPill, wantsStill } from "@/lib/look";
+import { useGraphics } from "@/lib/use-media";
 
 /*
  * What falls: fragments of Pine Script, the language of TradingView's charts,
@@ -43,17 +44,19 @@ interface Column {
  * default): his cyan. Red pill: the classic green of a terminal, with green and
  * red candles (deeper in the morning look, so they show on its light ground). Decoration only. It runs slowly (fewer columns and frames on a
  * phone), stops while it is off screen, and is not drawn at all for anyone
- * whose device asks for less motion.
+ * whose device asks for less motion, or who chose to have the site drawn
+ * lighter or still.
  */
 export default function MatrixRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const graphics = useGraphics();
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const box = canvas?.parentElement;
     const context = canvas?.getContext("2d");
     if (!canvas || !box || !context) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (graphics !== "full" || wantsStill()) return;
 
     const small = window.matchMedia("(max-width: 48rem), (pointer: coarse)").matches;
     const step = small ? 90 : 62;
@@ -165,8 +168,9 @@ export default function MatrixRain() {
       cancelAnimationFrame(frame);
       sized.disconnect();
       seen.disconnect();
+      context.clearRect(0, 0, canvas.width, canvas.height);
     };
-  }, []);
+  }, [graphics]);
 
   return <canvas ref={canvasRef} className="matrix-rain" aria-hidden="true" />;
 }

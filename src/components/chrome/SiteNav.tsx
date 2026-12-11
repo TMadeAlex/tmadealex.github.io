@@ -31,7 +31,8 @@ import {
   XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
-import type { ExternalLink, NavLink } from "@/data/site";
+import type { ExternalLink, Graphics as GraphicsWords, NavLink } from "@/data/site";
+import GraphicsChoice from "@/components/chrome/GraphicsChoice";
 import LookToggle from "@/components/chrome/LookToggle";
 import ScrollJump from "@/components/chrome/ScrollJump";
 import { openRisk } from "@/components/chrome/RiskWindow";
@@ -39,6 +40,8 @@ import { useLocale } from "@/i18n/client";
 import { localizeHref, twinHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import PartyToggle from "@/components/chrome/PartyToggle";
+import { useGraphics } from "@/lib/use-media";
+import { wantsStill } from "@/lib/look";
 
 const pageIcons = { trading: ChartLineUpIcon, photography: ApertureIcon, contact: ChatsCircleIcon };
 const placeIcons = {
@@ -71,6 +74,7 @@ export interface NavBundle {
   };
   look: { heading: string; night: string; morning: string; toNight: string; toMorning: string };
   party: { heading: string; name: string; label: string; hint: string };
+  graphics: GraphicsWords;
   languages: { heading: string; other: string; otherShort: string; otherLabel: string; otherLang: string };
   welcomeAgain: string;
   thisPage: { heading: string; top: string; bottom: string; risk: string };
@@ -186,7 +190,8 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
   const pathname = usePathname();
   const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const locale = useLocale();
-  const { name, homeLabel, explore, source, look, party, languages, welcomeAgain, thisPage, words } = bundles[locale];
+  const { name, homeLabel, explore, source, look, party, graphics, languages, welcomeAgain, thisPage, words } = bundles[locale];
+  const drawn = useGraphics();
   const links = bundles[locale].links.map((link) => ({ ...link, href: localizeHref(locale, link.href) }));
   const homeHref = localizeHref(locale, "/");
   const lost = { ...bundles[locale].lost, href: localizeHref(locale, bundles[locale].lost.href) };
@@ -244,7 +249,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
   const onHome = (event: MouseEvent) => {
     if (here === homeHref) {
       event.preventDefault();
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const still = wantsStill();
       window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     }
   };
@@ -255,7 +260,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
   /* From the phone menu: close it, then go to the top or the end of the page. */
   const jumpPage = (where: "top" | "bottom") => {
     closeDrawer();
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = wantsStill();
     window.scrollTo({ top: where === "top" ? 0 : document.documentElement.scrollHeight, behavior: still ? "auto" : "smooth" });
   };
 
@@ -431,6 +436,7 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
             <span>{party.heading}</span>
             <PartyToggle name={party.name} label={party.label} hint={party.hint} />
           </div>
+          <GraphicsChoice words={graphics} value={drawn} variant="row" />
 
           <p className="drawer-heading drawer-sub">{thisPage.heading}</p>
           <ul className="drawer-list">

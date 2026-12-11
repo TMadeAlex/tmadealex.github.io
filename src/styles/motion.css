@@ -462,3 +462,27 @@
     --party-hue: 320;
   }
 }
+
+/*
+ * "Still", chosen for how much the site draws (in the welcome or the menu): nothing moves by itself, as for a
+ * device that asks for less motion. Every animation is held at its end and every change happens at once.
+ * PARTY_MODE then changes colour only, to the same fixed hue.
+ */
+:root[data-graphics="still"] *,
+:root[data-graphics="still"] *::before,
+:root[data-graphics="still"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+:root[data-graphics="still"] {
+  scroll-behavior: auto !important;
+}
+
+:root[data-graphics="still"][data-party="on"] {
+  --party-hue: 320;
+  animation: none !important;
+}

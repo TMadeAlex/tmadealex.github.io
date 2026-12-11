@@ -111,6 +111,13 @@ export const site: Site = {
     hint: "Mayús + P",
   },
 
+  graphics: {
+    heading: "Cuánto dibuja",
+    full: { name: "Completo", line: "Cada luz y cada sombra. El escritorio es una maqueta iluminada." },
+    lighter: { name: "Más ligero", line: "La maqueta dibujada con sencillez, y menos adornos en movimiento." },
+    still: { name: "Quieto", line: "Dibujos en lugar de maquetas. Nada se mueve solo." },
+  },
+
   languages: {
     heading: "Idioma",
     other: "English",
@@ -124,7 +131,7 @@ export const site: Site = {
     label: "Bienvenida",
     step: "Paso {n} de {total}",
     welcome: { title: "Adelante", sub: "El rincón de TMade Alex en internet: el trading, los streams, la fotografía. Primero, tu idioma." },
-    look: { title: "Elige tu pantalla", sub: "Noche o mañana, y PARTY_MODE si te provoca. Las dos cosas se cambian cuando quieras desde el menú." },
+    look: { title: "Elige tu pantalla", sub: "Noche o mañana, cuánto dibuja, y PARTY_MODE si te provoca. Todo se cambia cuando quieras desde el menú." },
     go: { title: "¿Por dónde empiezas?", sub: "Elige una puerta. Todo lo demás está a un toque en el menú." },
     english: en.arrival.english,
     spanish: en.arrival.spanish,
@@ -187,7 +194,7 @@ export const site: Site = {
     lines: [
       "Cada cifra y cita aquí es de TMade Alex, de sus páginas públicas, leídas el 23 de noviembre de 2026, y enlaza a donde se leyó. Sus citas quedan en inglés, como él las dijo, con una traducción debajo; las de videos son como las imprimen los subtítulos automáticos de YouTube.",
       "Nada en este sitio es asesoría financiera. Operar futuros implica un riesgo sustancial de pérdida.",
-      "Sin cookies, sin formularios, sin rastreo. Las imágenes vienen de este sitio, de su propio sitio de fotografía y, para las cuatro tarjetas de video, de YouTube; esos dos ven una visita, como cualquier servidor de imágenes. El aspecto que elijas lo recuerda solo tu propio navegador. Se pide a los buscadores que no lo listen.",
+      "Sin cookies, sin formularios, sin rastreo. Las imágenes vienen de este sitio, de su propio sitio de fotografía y, para las cuatro tarjetas de video, de YouTube; esos dos ven una visita, como cualquier servidor de imágenes. El aspecto que elijas, y cuánto dibuja el sitio, los recuerda solo tu propio navegador. Se pide a los buscadores que no lo listen.",
     ],
   },
 

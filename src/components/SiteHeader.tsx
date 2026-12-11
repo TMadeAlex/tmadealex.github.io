@@ -18,6 +18,7 @@ function bundle(locale: Locale): NavBundle {
     source: site.source,
     look: site.look,
     party: site.party,
+    graphics: site.graphics,
     languages: site.languages,
     welcomeAgain: site.arrival.again,
     thisPage: { heading: site.ui.thisPage, top: site.ui.jumpTop, bottom: site.ui.jumpBottom, risk: site.status.risk },

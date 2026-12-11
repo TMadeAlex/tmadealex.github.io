@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { readLook, readParty, readPill, subscribeLook } from "@/lib/look";
+import { readGraphics, readLook, readParty, readPill, subscribeLook } from "@/lib/look";
 
 /** Whether a media query matches, kept up to date. False before the page reaches the browser. */
 export function useMedia(query: string): boolean {
@@ -16,9 +16,15 @@ export function useMedia(query: string): boolean {
   );
 }
 
-/** True when the visitor's device asks for less motion. */
+/** How much the site draws (see look.ts), kept up to date. "full" before the page reaches the browser. */
+export function useGraphics() {
+  return useSyncExternalStore(subscribeLook, readGraphics, () => "full" as const);
+}
+
+/** True when nothing should move by itself: the visitor's device asks for less motion, or the visitor chose "still". */
 export function useStill(): boolean {
-  return useMedia("(prefers-reduced-motion: reduce)");
+  const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  return useGraphics() === "still" || reduce;
 }
 
 /** True for a mouse or trackpad that can hover; false for touch. */

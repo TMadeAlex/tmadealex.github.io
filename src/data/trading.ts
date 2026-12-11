@@ -105,6 +105,13 @@ export const trading = {
       phone: { label: "His links", line: "The phone: every link to a page of his own." },
     },
     back: "Back to the chair",
+    /* Said over the desk only if it stays slow to draw even at its fewest pixels. Nothing changes until a button is pressed. */
+    slow: {
+      line: "This device is drawing the desk slowly.",
+      lighter: "Draw it lighter",
+      still: "Show the drawing",
+      keep: "Keep it as it is",
+    },
   },
 
   intro: {

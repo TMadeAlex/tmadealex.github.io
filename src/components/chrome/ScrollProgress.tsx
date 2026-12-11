@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpIcon, CaretDoubleDownIcon } from "@phosphor-icons/react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { wantsStill } from "@/lib/look";
 
 interface ScrollProgressProps {
   /** The round button's words ("Back to the top"). */
@@ -53,12 +54,12 @@ export default function ScrollProgress({ label, cue }: ScrollProgressProps) {
   const cued = atTop && tall;
 
   const down = () => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = wantsStill();
     window.scrollBy({ top: window.innerHeight * 0.8, behavior: still ? "auto" : "smooth" });
   };
 
   const toTop = () => {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = wantsStill();
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     document.getElementById("main")?.focus({ preventScroll: true });
   };

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { PartyDetail } from "@/components/chrome/Providers";
+import { wantsStill } from "@/lib/look";
 
 interface Piece {
   x: number;
@@ -72,7 +73,7 @@ export default function PartyBurst() {
 
     const onParty = (event: Event) => {
       const { on, x, y } = (event as CustomEvent<PartyDetail>).detail;
-      if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!on || wantsStill()) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ratio = window.devicePixelRatio || 1;

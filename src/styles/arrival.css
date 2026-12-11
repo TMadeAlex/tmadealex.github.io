@@ -394,6 +394,84 @@
     background: var(--tone-deep);
   }
 
+  /* How much the site draws, in the welcome: three cards in a row, a list of three on a narrow phone. */
+  .graphics-cards {
+    margin-top: 1rem;
+  }
+
+  .graphics-cards .graphics-legend {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .graphics-cards .graphics-options {
+    gap: 0.5rem;
+  }
+
+  .graphics-cards .graphics-option {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem;
+    border: 1px solid var(--glass-line);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--ink) 4%, transparent);
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .graphics-cards .graphics-option:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--dot) 45%, transparent);
+  }
+
+  .graphics-cards .graphics-option:has(input:checked) {
+    border-color: var(--dot);
+    background: color-mix(in oklab, var(--dot) 12%, transparent);
+    box-shadow: var(--glow-dot);
+  }
+
+  .graphics-cards .graphics-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .graphics-cards .graphics-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .graphics-cards .graphics-line {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 29.99rem) {
+    .graphics-cards .graphics-options {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .graphics-cards .graphics-option {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .graphics-cards .graphics-icon {
+      grid-row: span 2;
+      margin: 0;
+    }
+  }
+
   .arrival-doors {
     display: grid;
     gap: 0.75rem;

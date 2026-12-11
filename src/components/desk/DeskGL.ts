@@ -14,8 +14,14 @@
  * Chair.tsx loads this file only when the desk comes near, and only where the
  * device can draw it: never for less motion, a data saver or no WebGL. It reports
  * where each object is on the screen (rects), so the real buttons and links laid
- * over the picture sit on the objects; and it reports slow frames or a lost
- * context, so Chair.tsx can go back to the drawn still.
+ * over the picture sit on the objects.
+ *
+ * It keeps itself up. It draws no more pixels than its budget, whatever the
+ * screen. If frames come slowly it draws fewer pixels, a step at a time, and
+ * more again once they are quick; only when the smallest step is still slow does
+ * it say so (onSlow), and it goes on drawing. If the browser takes its drawing
+ * context away (onLost), useDeskGL.ts shows the drawing for a moment and builds
+ * the desk again on a fresh canvas.
  */
 import {
   ACESFilmicToneMapping,
@@ -78,8 +84,15 @@ export interface DeskColors {
   primary: string;
 }
 
+/**
+ * How much the desk draws. "full": every light, soft shadows, smooth edges, up to about 3.6 million pixels.
+ * "lighter": no shadow maps, no light from the screens' faces, no smoothing, up to about 1.4 million pixels.
+ */
+export type DeskLevel = "full" | "lighter";
+
 export interface DeskOptions {
   canvas: HTMLCanvasElement;
+  level: DeskLevel;
   colors: DeskColors;
   /** His mark on the main screen's frame, the main screen's "Made up" tag, the name of his time zone, the sessions and the names. */
   words: {
@@ -93,8 +106,10 @@ export interface DeskOptions {
   onRects: (rects: Record<DeskKind, DeskRect>) => void;
   /** The first picture is on the screen. */
   onReady: () => void;
-  /** Frames are too slow, or the context was lost: go back to the still. */
-  onFail: (why: string) => void;
+  /** Frames stay slow even at the fewest pixels. Said once; the desk goes on drawing. */
+  onSlow: () => void;
+  /** The browser took the drawing context away. The desk has stopped; it can be built again on a fresh canvas. */
+  onLost: () => void;
 }
 
 export interface DeskGL {
@@ -219,14 +234,15 @@ function rod(from: V3, to: V3, radius: number, material: unknown, segments = 16)
 /* ---------------------------------------------------------------- the desk */
 
 export function createDesk(options: DeskOptions): DeskGL {
-  const { canvas, words, fonts } = options;
+  const { canvas, words, fonts, level: quality } = options;
+  const full = quality === "full";
   let colors = options.colors;
 
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  const renderer = new WebGLRenderer({ canvas, antialias: full, alpha: false, powerPreference: "high-performance" });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = full;
   renderer.shadowMap.type = PCFShadowMap;
   RectAreaLightUniformsLib.init();
 
@@ -699,7 +715,8 @@ export function createDesk(options: DeskOptions): DeskGL {
     const light = new RectAreaLight(0xffffff, 1, w, h);
     light.position.z = 0.012;
     light.lookAt(0, 0, 1);
-    group.add(light);
+    /* Drawn lighter, a screen's face lights nothing: the soft spot from the middle screen does that work alone. */
+    if (full) group.add(light);
     return { group, glass, material, light, base: 1 };
   }
 
@@ -1223,6 +1240,66 @@ export function createDesk(options: DeskOptions): DeskGL {
     }
   }
 
+  /* ---- how many pixels it draws: never more than its budget, and fewer, a step at a time, while frames are slow */
+
+  const BUDGET = full ? 3_600_000 : 1_400_000;
+  const STEPS = full ? [1, 0.82, 0.68, 0.56] : [1, 0.8, 0.64];
+  let dpr = 1;
+
+  function applySize() {
+    const most = Math.min(dpr, full ? 2 : 1.25);
+    const fit = Math.sqrt(BUDGET / (width * height));
+    renderer.setPixelRatio(Math.max(0.5, Math.min(most, fit) * STEPS[watch.step]));
+    renderer.setSize(width, height, false);
+    dirty = true;
+  }
+
+  /*
+   * The frame watch. It reads the time between frames while the desk is moving, and leaves out what is not the
+   * desk's doing: the first frames after it starts, changes size or comes back into view (the browser is still
+   * preparing), and any gap of more than a quarter of a second (a pause, a hitch, a switch of tab). Every 45 frames
+   * it looks at the middle value. Slow (under 25 frames a second): one step fewer pixels. Quick three times running:
+   * one step more. Still slow at the last step, twice: it says so, once, and goes on drawing.
+   */
+  const watch = { samples: [] as number[], skip: 30, step: 0, strikes: 0, quick: 0, said: false };
+
+  function noteGap(gap: number) {
+    if (watch.skip > 0) {
+      watch.skip -= 1;
+      return;
+    }
+    if (gap > 250) return;
+    watch.samples.push(gap);
+    if (watch.samples.length < 45) return;
+    const middle = [...watch.samples].sort((a, b) => a - b)[22];
+    watch.samples.length = 0;
+    if (middle > 40) {
+      watch.quick = 0;
+      if (watch.step < STEPS.length - 1) {
+        watch.step += 1;
+        watch.skip = 20;
+        applySize();
+        return;
+      }
+      watch.strikes += 1;
+      if (watch.strikes >= 2 && !watch.said) {
+        watch.said = true;
+        options.onSlow();
+      }
+      return;
+    }
+    watch.strikes = 0;
+    if (middle < 22 && watch.step > 0) {
+      watch.quick += 1;
+      if (watch.quick >= 3) {
+        watch.quick = 0;
+        watch.step -= 1;
+        watch.skip = 20;
+        applySize();
+      }
+    } else watch.quick = 0;
+  }
+
   /* ---- the loop: it runs only while something is still settling, and only while the desk is in view */
 
   let raf = 0;
@@ -1231,7 +1308,6 @@ export function createDesk(options: DeskOptions): DeskGL {
   let dirty = true;
   let ready = false;
   let failed = false;
-  const gaps: number[] = [];
 
   function settle(dt: number) {
     const k = 1 - Math.exp(-dt * 5);
@@ -1254,20 +1330,7 @@ export function createDesk(options: DeskOptions): DeskGL {
     raf = 0;
     if (failed) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
-    if (last && ready) {
-      gaps.push(now - last);
-      /* Slow frames: after the first few, if most of a run of frames took longer than a slow phone's, give up. */
-      if (gaps.length >= 40) {
-        const sorted = [...gaps].sort((a, b) => a - b);
-        const median = sorted[Math.floor(sorted.length / 2)];
-        gaps.length = 0;
-        if (median > 50) {
-          failed = true;
-          options.onFail("slow");
-          return;
-        }
-      }
-    }
+    if (last && ready) noteGap(now - last);
     last = now;
     const moving = settle(dt);
     if (moving || dirty) {
@@ -1298,22 +1361,26 @@ export function createDesk(options: DeskOptions): DeskGL {
     kick();
   }, 3200);
 
+  /* The browser took the context away: stop here, and let useDeskGL.ts build the desk again on a fresh canvas. */
   const onLost = (event: Event) => {
     event.preventDefault();
+    if (failed) return;
     failed = true;
-    options.onFail("context");
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    options.onLost();
   };
   canvas.addEventListener("webglcontextlost", onLost);
 
   paint();
 
   return {
-    resize(w, h, dpr) {
+    resize(w, h, ratio) {
       width = Math.max(1, w);
       height = Math.max(1, h);
-      renderer.setPixelRatio(Math.min(dpr, 2));
-      renderer.setSize(width, height, false);
-      dirty = true;
+      dpr = ratio;
+      watch.skip = 20;
+      applySize();
       kick();
     },
     setProgress(p) {
@@ -1335,6 +1402,7 @@ export function createDesk(options: DeskOptions): DeskGL {
       kick();
     },
     setVisible(next) {
+      if (next && !visible) watch.skip = 20;
       visible = next;
       if (next) {
         dirty = true;
@@ -1353,6 +1421,8 @@ export function createDesk(options: DeskOptions): DeskGL {
       scene.environment?.dispose();
       pmrem.dispose();
       renderer.dispose();
+      /* Give the context back at once, rather than when the page is tidied up: a page may only hold a few. */
+      renderer.forceContextLoss();
     },
   };
 }

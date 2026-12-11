@@ -766,6 +766,13 @@
     visibility: visible;
   }
 
+  /* Each build of the modelled desk draws on a canvas of its own, made inside .chair-gl (useDeskGL.ts). */
+  .chair-gl-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .chair-lens {
     position: absolute;
     inset: 0;
@@ -1315,6 +1322,53 @@
   }
 
   /* What the object under the pointer (or the keyboard) opens, said once under the view. */
+  /* Said under the desk only if it stays slow to draw: one step less, or keep it. Nothing changes until a press. */
+  .chair-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.875rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+    border: 1px solid color-mix(in oklab, var(--dot) 40%, var(--line-strong));
+    border-radius: 22px;
+    background: color-mix(in oklab, var(--dot) 7%, var(--ground));
+  }
+
+  .chair-offer-line {
+    font-size: 0.875rem;
+    color: var(--ink);
+  }
+
+  .chair-offer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chair-offer-take,
+  .chair-offer-keep {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .chair-offer-take {
+    border-color: var(--dot);
+    background: color-mix(in oklab, var(--dot) 16%, transparent);
+  }
+
+  .chair-offer-take:hover,
+  .chair-offer-keep:hover {
+    border-color: var(--dot);
+  }
+
   .chair-line {
     min-height: 1.6em;
     margin-top: 0.875rem;

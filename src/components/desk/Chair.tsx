@@ -27,7 +27,8 @@ import type { Session } from "@/data/schedule";
 import type { Figure, StreamName } from "@/data/trading";
 import type { Cited, Quote as QuoteData } from "@/data/sources";
 import { at } from "@/lib/base";
-import { useStill } from "@/lib/use-media";
+import { setGraphics } from "@/lib/look";
+import { useGraphics, useStill } from "@/lib/use-media";
 
 type Kind = DeskKind;
 
@@ -68,6 +69,8 @@ export interface ChairWords {
   note: string;
   objects: Record<Kind, { label: string; line: string }>;
   back: string;
+  /** Said under the desk if it stays slow to draw even at its fewest pixels: a way to draw it lighter, or to show the drawing. */
+  slow: { line: string; lighter: string; still: string; keep: string };
 }
 
 interface ChairProps {
@@ -110,8 +113,9 @@ interface ChairProps {
  *   the strip of light behind the desk, then the key light. The pointer moves
  *   the visitor's head a little;
  * - drawn (ChairScene.tsx), for a device that asks for less motion, saves
- *   data, cannot draw the model or draws it too slowly. It is also what shows
- *   until the model is ready, so the desk is never an empty box.
+ *   data or cannot draw the model. It is also what shows until the model is
+ *   ready, and for the moment it takes to build the model again if the browser
+ *   takes its drawing away, so the desk is never an empty box.
  *
  * Every object on it is a real button or link, laid over the picture and listed
  * in reading order for a screen reader:
@@ -137,7 +141,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
   const spots = useRef<Partial<Record<Kind, HTMLElement | null>>>({});
   const last = useRef<Kind | null>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const glRef = useRef<HTMLCanvasElement>(null);
+  const glRef = useRef<HTMLDivElement>(null);
   const tagSizes = useRef<{ vw: number; sizes: Record<Kind, [number, number]> } | null>(null);
 
   /*
@@ -226,7 +230,9 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
     }
   }, []);
 
-  const { mode, desk: model } = useDeskGL(
+  const graphics = useGraphics();
+  const level = graphics === "lighter" ? "lighter" : "full";
+  const { mode, desk: model, slow } = useDeskGL(
     viewRef,
     glRef,
     {
@@ -237,7 +243,11 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
       names: names.map((n) => n.name),
     },
     place,
+    level,
   );
+  /* The offer, if the desk stays slow: one step less (lighter, then the drawing). "Keep it" puts it away for this visit. */
+  const [kept, setKept] = useState<string | null>(null);
+  const offer = slow && mode === "on" && kept !== level ? (level === "full" ? "lighter" : "still") : null;
   const point = (kind: Kind | null) => {
     setPointed(kind);
     model.current?.setHover(kind);
@@ -313,7 +323,7 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
         <div className="chair-canvas">
           <ChairScene brand={desk.brand} madeUp={words.madeUp} sessions={schedule.sessions.map((s) => s.short)} names={names.map((n) => n.name)} />
         </div>
-        <canvas ref={glRef} className="chair-gl" aria-hidden="true" />
+        <div ref={glRef} className="chair-gl" aria-hidden="true" />
         <div className="chair-lens" aria-hidden="true" />
         <ul className="chair-spots">
           {SPOTS.map(({ kind, icon: SpotIcon, box, tag, small }) => {
@@ -381,6 +391,24 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
           })}
         </ul>
       </div>
+      {offer ? (
+        <div className="chair-offer" role="group" aria-labelledby="chair-offer-line">
+          <p id="chair-offer-line" className="chair-offer-line">
+            {words.slow.line}
+          </p>
+          <div className="chair-offer-buttons">
+            <button type="button" className="chair-offer-take" onClick={() => setGraphics(offer)}>
+              {offer === "lighter" ? words.slow.lighter : words.slow.still}
+            </button>
+            <button type="button" className="chair-offer-keep" onClick={() => setKept(level)}>
+              {words.slow.keep}
+            </button>
+          </div>
+        </div>
+      ) : null}
+      <p className="sr-only" role="status">
+        {offer ? words.slow.line : ""}
+      </p>
       <p className="chair-line" aria-hidden="true">
         {shown}
       </p>
