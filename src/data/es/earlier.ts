@@ -44,6 +44,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "8 de diciembre de 2026",
     line: "Seis pantallas y una laptop, una repetición de velas para recorrer, y cosas en el escritorio que responden cuando se tocan.",
   },
+  "the-studio-a-museum-light": {
+    name: "El estudio, iluminado como un museo",
+    day: "8 de diciembre de 2026",
+    line: "Una luz fría sube por la pared del estudio bajo cada foto, y nada cuelga delante del arte.",
+  },
 };
 
 export const earlier: Earlier = {

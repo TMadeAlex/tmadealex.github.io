@@ -489,12 +489,13 @@
    * at night, a misty one in the morning) until the lights go down, when the
    * room goes to night in both and only the print in front stays lit.
    *
-   * It is lit the way a photographer lights a room. Lights up: a softbox at the
-   * upper left (--studio-key, its pool on the wall; --studio-fill, the little
-   * that comes back from the right; --studio-falloff, the dark the light falls
-   * away into), so every shadow falls down and to the right (--studio-cast).
-   * Lights down: the softbox is off and the lamp over the print in front is the
-   * only light, so its shadow falls straight down.
+   * It is lit the way a museum lights a wall. Lights up: a cool light rises from
+   * the foot of the wall under each print (--studio-uplight, and the bright slot
+   * it comes from, --studio-uplight-slot), so every print's shadow falls a little
+   * above it (--studio-cast), and the room falls away into the dark at its edges
+   * (--studio-falloff). Nothing hangs in front of the art. Lights down: the
+   * wall's light is off and the lamp over the print in front is the only light,
+   * so its shadow falls straight down.
    */
   .studio {
     --studio-ground: color-mix(in oklab, var(--tone-deep) 86%, black);
@@ -509,8 +510,8 @@
     --studio-chrome-line: color-mix(in oklab, var(--tone-tint) 16%, transparent);
     --studio-wash: color-mix(in oklab, var(--tone-tint) 10%, transparent);
     --studio-beam: color-mix(in oklab, var(--tone-tint) 9%, transparent);
-    --studio-key: color-mix(in oklab, var(--tone-tint) 24%, transparent);
-    --studio-fill: color-mix(in oklab, var(--tone-tint) 6%, transparent);
+    --studio-uplight: color-mix(in oklab, oklch(0.84 0.08 222) 40%, transparent);
+    --studio-uplight-slot: color-mix(in oklab, oklch(0.92 0.06 215) 80%, transparent);
     --studio-falloff: color-mix(in oklab, var(--night) 86%, transparent);
     --studio-floor-glow: color-mix(in oklab, var(--tone-tint) 10%, transparent);
     --studio-tape: color-mix(in oklab, var(--tone-tint) 34%, transparent);
@@ -518,12 +519,8 @@
     --studio-shade-depth: 0.42;
     --studio-sheen: 9%;
     --studio-cast:
-      3px 4px 5px color-mix(in oklab, black 40%, transparent), 14px 20px 30px -8px color-mix(in oklab, black 55%, transparent),
-      30px 44px 80px -24px color-mix(in oklab, black 50%, transparent);
-    --studio-box: color-mix(in oklab, var(--tone-tint) 92%, white);
-    --studio-box-edge: color-mix(in oklab, var(--tone-tint) 60%, var(--tone-mid));
-    --studio-box-dark: color-mix(in oklab, var(--night) 84%, black);
-    --studio-box-side: color-mix(in oklab, var(--night) 68%, var(--tone-mid));
+      0 -3px 5px color-mix(in oklab, black 36%, transparent), 0 -18px 30px -8px color-mix(in oklab, black 50%, transparent),
+      0 -40px 80px -24px color-mix(in oklab, black 44%, transparent);
     width: 100vw;
     max-width: 100vw;
     height: 100dvh;
@@ -554,8 +551,8 @@
     --studio-chrome-line: color-mix(in oklab, var(--tone-deep) 18%, transparent);
     --studio-wash: color-mix(in oklab, white 26%, transparent);
     --studio-beam: color-mix(in oklab, white 18%, transparent);
-    --studio-key: color-mix(in oklab, white 46%, transparent);
-    --studio-fill: color-mix(in oklab, white 14%, transparent);
+    --studio-uplight: color-mix(in oklab, oklch(0.95 0.05 220) 58%, transparent);
+    --studio-uplight-slot: color-mix(in oklab, white 90%, transparent);
     --studio-falloff: color-mix(in oklab, var(--tone-mid) 50%, transparent);
     --studio-floor-glow: color-mix(in oklab, white 30%, transparent);
     --studio-tape: color-mix(in oklab, var(--tone-deep) 26%, transparent);
@@ -563,11 +560,9 @@
     --studio-shade-depth: 0.32;
     --studio-sheen: 13%;
     --studio-cast:
-      3px 4px 5px color-mix(in oklab, var(--tone-deep) 26%, transparent),
-      14px 20px 30px -8px color-mix(in oklab, var(--tone-deep) 38%, transparent),
-      30px 44px 80px -24px color-mix(in oklab, var(--tone-deep) 36%, transparent);
-    --studio-box-dark: color-mix(in oklab, var(--tone-deep) 92%, black);
-    --studio-box-side: color-mix(in oklab, var(--tone-deep) 78%, var(--tone-mid));
+      0 -3px 5px color-mix(in oklab, var(--tone-deep) 24%, transparent),
+      0 -18px 30px -8px color-mix(in oklab, var(--tone-deep) 34%, transparent),
+      0 -40px 80px -24px color-mix(in oklab, var(--tone-deep) 32%, transparent);
   }
 
   :root .studio[data-lights="down"] {
@@ -774,6 +769,30 @@
       var(--studio-wall);
   }
 
+  /*
+   * A museum's light on the wall: from a slot at the wall's foot under each print, a cool light that rises and
+   * spreads up the wall behind it, brightest low down. It is part of the wall, so it turns with the room, and it
+   * goes out with "Lights down".
+   */
+  .studio-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Three lights in the floor along each bay: one under the print, one at each seam (with the next bay's, a whole scallop between two prints). */
+    background:
+      radial-gradient(ellipse 10% 0.6% at 50% calc(100% - var(--floor) * 0.3), var(--studio-uplight-slot), transparent),
+      radial-gradient(ellipse 5% 0.6% at 0% calc(100% - var(--floor) * 0.3), var(--studio-uplight-slot), transparent),
+      radial-gradient(ellipse 5% 0.6% at 100% calc(100% - var(--floor) * 0.3), var(--studio-uplight-slot), transparent),
+      radial-gradient(ellipse 22% 58% at 0% calc(100% - var(--floor) * 0.3), var(--studio-uplight), transparent 76%),
+      radial-gradient(ellipse 22% 58% at 100% calc(100% - var(--floor) * 0.3), var(--studio-uplight), transparent 76%),
+      radial-gradient(ellipse 40% 48% at 50% calc(100% - var(--floor) * 0.3), var(--studio-uplight), transparent 74%);
+    pointer-events: none;
+  }
+
+  .studio[data-lights="down"] .studio-wall::after {
+    opacity: 0;
+  }
+
   /* The rail the lamps hang from, along the whole wall: a track with a lit top edge and its shadow under it. */
   .studio-rail {
     position: absolute;
@@ -790,10 +809,10 @@
   }
 
   /*
-   * The light, laid over the wall in the visitor's own frame (it does not turn
-   * with the room: the softbox stands beside the visitor). The key's pool, up
-   * and to the left; a little fill from the right; and the dark it falls away
-   * into at the edges of the room.
+   * Laid over the wall in the visitor's own frame (it does not turn with the
+   * room): a little of the wall's cool light carried along the floor line, and
+   * the dark the room falls away into at its edges. Nothing at the corners: the
+   * art at the edges of the view stays clear.
    */
   .studio-key,
   .studio-dark {
@@ -804,9 +823,8 @@
 
   .studio-key {
     background:
-      radial-gradient(ellipse 44% 60% at 37% 30%, var(--studio-key), transparent 74%),
-      radial-gradient(ellipse 26% 40% at 80% 56%, var(--studio-fill), transparent 72%),
-      radial-gradient(ellipse 72% 84% at 44% 40%, transparent 40%, var(--studio-falloff) 100%);
+      radial-gradient(ellipse 70% 22% at 50% calc(46% + var(--floor, 30%)), color-mix(in oklab, var(--studio-uplight) 60%, transparent), transparent 80%),
+      radial-gradient(ellipse 80% 88% at 50% 46%, transparent 46%, var(--studio-falloff) 100%);
   }
 
   /* "Lights down": the dark of the room with the softbox off, deepest away from the print in front. */
@@ -897,7 +915,7 @@
   }
 
   /*
-   * The sheen on a print's face: a soft band of the softbox's light that slides
+   * The sheen on a print's face: a soft band of the room's light that slides
    * across it as the room turns, faint on the print in front and plainer on the
    * ones turned towards the light. Round it, the print's lit edge (up and left)
    * and its dark one. Nothing else is ever laid over one of his photographs.
@@ -1000,73 +1018,6 @@
       linear-gradient(var(--studio-tape), var(--studio-tape)) 50% 0 / 100% 0.5rem no-repeat,
       linear-gradient(var(--studio-tape), var(--studio-tape)) 50% 0 / 0.5rem 100% no-repeat;
   }
-
-  /*
-   * The softbox (drawn in Studio.tsx), hanging at the upper left: its cloth
-   * sides, its dark face, and over that its lit face and glow, which go out
-   * with "Lights down".
-   */
-  .studio-softbox {
-    position: absolute;
-    left: -0.75rem;
-    top: -0.5rem;
-    width: clamp(6.5rem, 15vw, 14rem);
-    height: auto;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .studio-softbox-arm {
-    fill: none;
-    stroke: var(--studio-box-side);
-    stroke-width: 9;
-    stroke-linecap: round;
-  }
-
-  .studio-softbox-head,
-  .studio-softbox-off {
-    fill: var(--studio-box-dark);
-  }
-
-  .studio-softbox-side {
-    fill: var(--studio-box-dark);
-    stroke: color-mix(in oklab, var(--tone-tint) 10%, transparent);
-  }
-
-  .studio-softbox-top {
-    fill: var(--studio-box-side);
-  }
-
-  .studio-softbox-stop-hot {
-    stop-color: var(--studio-box);
-  }
-
-  .studio-softbox-stop-edge {
-    stop-color: var(--studio-box-edge);
-  }
-
-  .studio-softbox-glow {
-    fill: var(--studio-box);
-    opacity: 0.4;
-  }
-
-  .studio-softbox-rim {
-    fill: none;
-    stroke: var(--studio-box-dark);
-    stroke-width: 7;
-    stroke-linejoin: round;
-  }
-
-  .studio[data-lights="down"] .studio-softbox-lit,
-  .studio[data-lights="down"] .studio-softbox-glow {
-    opacity: 0;
-  }
-
-  /* With the lights down the softbox is a shape in the dark. */
-  .studio[data-lights="down"] .studio-softbox {
-    opacity: 0.4;
-  }
-
 
   /* ---- the caption under the room */
 
@@ -1203,8 +1154,7 @@
     /* The lights go down, and come up, as lights do: not at once. */
     .studio-key,
     .studio-dark,
-    .studio-softbox-lit,
-    .studio-softbox-glow,
+    .studio-wall::after,
     .studio-label {
       transition: opacity 700ms ease;
     }
@@ -1222,8 +1172,71 @@
       transition: none;
     }
 
-    .studio-softbox {
-      transition: opacity 700ms ease;
+    /* "Look closer", the room's main call: a ring of his colour that swells and fades, now and then. */
+    .studio-closer {
+      animation: studio-call 3.2s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes studio-call {
+      0%,
+      55%,
+      100% {
+        box-shadow: 0 0 0 0 color-mix(in oklab, var(--dot) 0%, transparent);
+      }
+
+      20% {
+        box-shadow:
+          0 0 0 4px color-mix(in oklab, var(--dot) 30%, transparent),
+          0 0 22px 2px color-mix(in oklab, var(--dot) 34%, transparent);
+      }
+    }
+
+    /* The two turning buttons nudge outwards, now and then, as if the room were about to go round. */
+    .studio-turn-left {
+      animation: studio-bob-left 3.2s ease-in-out infinite;
+    }
+
+    .studio-turn-right {
+      animation: studio-bob-right 3.2s ease-in-out infinite;
+    }
+
+    .studio-turn:hover,
+    .studio-turn:focus-visible,
+    .studio-closer:hover,
+    .studio-closer:focus-visible {
+      animation: none;
+    }
+
+    @keyframes studio-bob-left {
+      0%,
+      30%,
+      100% {
+        transform: translateX(0);
+      }
+
+      12% {
+        transform: translateX(-4px);
+      }
+
+      20% {
+        transform: translateX(1px);
+      }
+    }
+
+    @keyframes studio-bob-right {
+      0%,
+      30%,
+      100% {
+        transform: translateX(0);
+      }
+
+      12% {
+        transform: translateX(4px);
+      }
+
+      20% {
+        transform: translateX(-1px);
+      }
     }
 
     /* The lamp's light comes up as its print turns to face the visitor. */

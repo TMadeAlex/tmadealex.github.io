@@ -84,37 +84,6 @@ function measure(width: number, height: number, count: number): Room {
   };
 }
 
-/**
- * The softbox: the studio's main light, hanging at the upper left on its arm, turned a little towards the visitor
- * so its lit face shows. Drawn here, in the stylesheet's colours; "Lights down" turns its face dark.
- */
-function Softbox() {
-  return (
-    <svg className="studio-softbox" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="studio-softbox-face" cx="0.56" cy="0.5" r="0.62">
-          <stop offset="0" className="studio-softbox-stop-hot" />
-          <stop offset="1" className="studio-softbox-stop-edge" />
-        </radialGradient>
-        <filter id="studio-softbox-blur" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="22" />
-        </filter>
-      </defs>
-      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-glow" filter="url(#studio-softbox-blur)" />
-      {/* The arm it hangs from, and the lamp head at its back. */}
-      <path d="M 26 96 L -30 -20" className="studio-softbox-arm" />
-      <rect x="2" y="80" width="40" height="42" rx="9" className="studio-softbox-head" />
-      {/* The cloth sides, running back from the face to the head. */}
-      <polygon points="88,28 96,170 40,120 36,84" className="studio-softbox-side" />
-      <polygon points="88,28 234,60 60,66 36,84" className="studio-softbox-top" />
-      {/* The face: dark when off, and the lit cloth over it when on. */}
-      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-off" />
-      <polygon points="88,28 234,60 224,214 96,170" fill="url(#studio-softbox-face)" className="studio-softbox-lit" />
-      <polygon points="88,28 234,60 224,214 96,170" className="studio-softbox-rim" />
-    </svg>
-  );
-}
-
 /** The shortest way round the ring from `from` to `to`, in bays: negative to the left. */
 function offset(to: number, from: number, count: number) {
   let d = (to - from) % count;
@@ -139,18 +108,22 @@ const wrap = (n: number, count: number) => ((n % count) + count) % count;
  * - Turn with the left and right arrow keys (Home and End for the first and
  *   last), a drag or a swipe, a sideways swipe on a trackpad, or the two
  *   buttons. A click on a print at the side turns to it.
- * - The room is lit the way a photographer lights one. With the lights up, a
- *   softbox hangs at the upper left, beside the visitor: its light pools on
- *   the wall in front and falls away to the sides, every print's shadow falls
- *   down and to the right, and a soft sheen crosses a print as it turns past.
- *   The print in front also has its own small lamp on the rail above it, the
- *   cyan dot of his wordmark. "Lights down" (a switch: pressed is down) turns
- *   the softbox off: the room goes dark and that lamp alone lights the print
- *   in front, its light pooling on the wall round it and on the floor below.
- * - All of the light is drawn by the stylesheet (photo.css): the wall and the
- *   rail are one layer, the light and the dark lie over them in the visitor's
- *   own frame, and the prints hang in a layer above, so no light is ever laid
- *   over one of his photographs but a faint sheen.
+ * - The room is lit the way a museum lights a wall. With the lights up, a cool
+ *   light rises from the foot of the wall under every print and washes up
+ *   behind it, so each print's shadow falls a little above it, and a soft
+ *   sheen crosses a print as it turns past. Nothing hangs in front of the art:
+ *   the edges of the room are clear. The print in front also has its own small
+ *   lamp on the rail above it, the cyan dot of his wordmark. "Lights down" (a
+ *   switch: pressed is down) turns the wall's light off: the room goes dark and
+ *   that lamp alone lights the print in front, its light pooling on the wall
+ *   round it and on the floor below.
+ * - All of the light is drawn by the stylesheet (photo.css): the wall, its
+ *   light and the rail turn with the room, the dark lies over them in the
+ *   visitor's own frame, and the prints hang in a layer above, so no light is
+ *   ever laid over one of his photographs but a faint sheen.
+ * - "Look closer", the room's main call, glows gently in his colour now and
+ *   then, and the two turning buttons nudge outwards, so a visitor sees there
+ *   is more round the room. Neither moves for a device that asks for less.
  * - Enter, "Look closer" or a click on the print in front opens the picture
  *   viewer (Lightbox.tsx); stepping there turns the room to match.
  * - Each turn is read out to a screen reader: the count, the title, the place.
@@ -497,7 +470,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                       <span className="studio-rail" />
                     </div>
                   ))}
-                  {/* The light, in the visitor's own frame: the softbox's pool and its falling away, then the dark of "Lights down". */}
+                  {/* The light, in the visitor's own frame: the room's falling away into the dark, then the dark of "Lights down". */}
                   <div className="studio-key" />
                   <div className="studio-dark" />
                   {/* The lamp's light, where it reaches the floor under the print in front. */}
@@ -548,11 +521,10 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                   ))}
                 </div>
               ) : null}
-              <Softbox />
             </div>
 
             <footer className="studio-foot">
-              <button type="button" className="studio-round studio-turn" aria-label={words.turnLeft} onClick={() => turn(-1)}>
+              <button type="button" className="studio-round studio-turn studio-turn-left" aria-label={words.turnLeft} onClick={() => turn(-1)}>
                 <CaretLeftIcon weight="bold" aria-hidden="true" />
               </button>
               <div className="studio-caption">
@@ -572,7 +544,7 @@ export default function Studio({ items, words, lightbox }: StudioProps) {
                 <MagnifyingGlassPlusIcon weight="duotone" aria-hidden="true" />
                 <span>{words.closer}</span>
               </button>
-              <button type="button" className="studio-round studio-turn" aria-label={words.turnRight} onClick={() => turn(1)}>
+              <button type="button" className="studio-round studio-turn studio-turn-right" aria-label={words.turnRight} onClick={() => turn(1)}>
                 <CaretRightIcon weight="bold" aria-hidden="true" />
               </button>
               <p id="studio-hint" className="studio-hint">
