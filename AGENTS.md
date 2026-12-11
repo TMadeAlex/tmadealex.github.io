@@ -52,7 +52,7 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 - Nothing moves for a visitor whose device asks for less motion, or who chose "still" in the welcome or the menu: no
   cursor candles, no parallax, no breathing, no iris. PARTY_MODE then changes colour only. "Lighter" draws the desk
   more simply and leaves out the cursor candles and the rain of numbers. Nothing flashes, in PARTY_MODE or anywhere.
-- The candles drawn on the pages (the front page, the trading desk, the cursor) are made up and say so where it
+- The candles drawn on the pages (the front page, the trading desk, the cursor, the replay at the chair) are made up and say so where it
   matters. They are never presented as market data or as anyone's trades.
 - No wallet connection, no custody, no checkout and no minting. The support panel shows the owner's own address and
   a button that copies it. That is all it will ever do.

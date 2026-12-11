@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import type { DeskColors, DeskGL, DeskKind, DeskLevel, DeskRect } from "@/components/desk/DeskGL";
+import type { DeskColors, DeskGL, DeskKind, DeskLevel, DeskRect, DeskWords } from "@/components/desk/DeskGL";
 import { useLook, useParty, useStill } from "@/lib/use-media";
 
 /**
@@ -16,14 +16,6 @@ import { useLook, useParty, useStill } from "@/lib/use-media";
  *   "on"      the 3D desk (DeskGL.ts), with the drawing faded out under it.
  */
 export type DeskMode = "still" | "waiting" | "loading" | "on";
-
-interface DeskWords {
-  brand: string;
-  madeUp: string;
-  zone: string;
-  sessions: { short: string; start: string; end: string }[];
-  names: string[];
-}
 
 type Connection = { saveData?: boolean };
 
