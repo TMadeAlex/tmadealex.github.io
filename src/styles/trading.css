@@ -1785,6 +1785,28 @@
     border-color: var(--dot);
   }
 
+  /* How much the site draws: the choice that stays under the desk (GraphicsChoice, as in the menu). */
+  .chair-graphics {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.875rem;
+  }
+
+  .chair-graphics .graphics-choice {
+    width: min(100%, 27rem);
+    padding: 0;
+  }
+
+  .chair-graphics .graphics-legend {
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
   .chair-line {
     min-height: 1.6em;
     margin-top: 0.875rem;

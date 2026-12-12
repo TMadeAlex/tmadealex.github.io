@@ -8,6 +8,7 @@ import {
   ChatsCircleIcon,
   CodeIcon,
   GithubLogoIcon,
+  HandHeartIcon,
   HouseIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
@@ -25,7 +26,7 @@ import type { ExternalLink } from "@/data/site";
 import { localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
-const pageIcons = { home: HouseIcon, trading: ChartLineUpIcon, photography: ApertureIcon, contact: ChatsCircleIcon };
+const pageIcons = { home: HouseIcon, trading: ChartLineUpIcon, photography: ApertureIcon, contact: ChatsCircleIcon, friends: HandHeartIcon };
 const placeIcons = {
   youtube: YoutubeLogoIcon,
   whop: StorefrontIcon,
@@ -65,8 +66,8 @@ interface LostViewProps {
 }
 
 /**
- * The never-lost page: every door of this site on one page. The four pages are
- * drawn the way his schedule draws a session, as a lit box with its name over
+ * The never-lost page: every door of this site on one page. The four pages and
+ * the friends page are drawn the way his schedule draws a session, as a lit box with its name over
  * it; here the name is the page's own address. Under them, his own pages
  * elsewhere, his home on GitHub, and the three windows that open from any page.
  *
@@ -75,13 +76,14 @@ interface LostViewProps {
  * then every address that does have one.
  */
 export default function LostView({ locale, wrongAddress = false }: LostViewProps) {
-  const { site, support, earlier } = content(locale);
+  const { site, support, earlier, friends } = content(locale);
   if (!site.ready) return <Holding />;
 
   const t = site.lost;
   const pages = [
     { id: "home" as const, href: "/", name: site.ui.homeWord, line: t.pages.home },
     ...site.nav.map((link) => ({ id: link.icon, href: link.href, name: link.label, line: t.pages[link.icon] })),
+    { id: "friends" as const, href: friends.href, name: friends.door, line: friends.doorLine },
   ].map((page) => ({ ...page, href: localizeHref(locale, page.href) }));
 
   return (

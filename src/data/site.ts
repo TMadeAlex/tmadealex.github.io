@@ -10,6 +10,9 @@
  *   photography.ts  the photography page
  *   gallery.ts      the pictures on the photography page (empty on main)
  *   contact.ts      the contact page: links only
+ *   marks.ts        his name, three ways: the three drawings of it, and where each sits
+ *   friends.ts      the friends page: the people he stands beside, each on a page of their own
+ *   remembers.ts    what the site keeps on a visitor's device: the list the cookie's card shows
  *   sources.ts      where every figure and quotation was read
  */
 
@@ -327,7 +330,8 @@ export const site: Site = {
   },
 
   /*
-   * How much the site draws. Full is what a device that can draw it gets until the visitor chooses. Lighter draws
+   * How much the site draws. The choice is in the welcome, in the phone menu, and always under the desk at the end
+   * of the trading page. Full is what a device that can draw it gets until the visitor chooses. Lighter draws
    * the desk at the end of the trading page more simply and leaves out the cursor's candles and the rain of numbers.
    * Still shows drawings in place of the models, and nothing moves by itself.
    */
@@ -404,8 +408,8 @@ export const site: Site = {
   },
 
   /*
-   * The never-lost page. It lists every door of this site: the four pages, his own pages
-   * elsewhere, his home on GitHub, and the three windows that open from any page. It lives at
+   * The never-lost page. It lists every door of this site: the four pages and the friends page
+   * (its words are in friends.ts), his own pages elsewhere, his home on GitHub, and the three windows that open from any page. It lives at
    * /lost/ ("Lost?" in the menu, the phone menu, the status bar and the end note), and a wrong
    * address shows it too, under the words of notFound above. The lines about his pages say only
    * what those pages hold; nothing here is his words.
@@ -442,9 +446,9 @@ export const site: Site = {
   /* The foot of every page. */
   footer: {
     lines: [
-      "Every figure and quotation here is TMade Alex's own, from his public pages, read on 23 November 2026, and links to where it was read. Quotations from videos are as YouTube's automatic captions print them.",
+      "Every figure and quotation here is TMade Alex's own, from his public pages, read on 23 November 2026, and links to where it was read. Quotations from videos are as YouTube's automatic captions print them. On the friends page, each line in quotation marks is that person's own, from their own page, with the day it was read.",
       "Nothing on this site is financial advice. Trading futures involves substantial risk of loss.",
-      "No cookies, no forms, no tracking. Pictures come from this site, from his own photography site and, for the four video cards, from YouTube; those two see a visit, as any picture server does. The look you choose, and how much the site draws, are remembered by your own browser only. Search engines are asked not to list it.",
+      "No cookies, no forms, no tracking. Pictures come from this site, from his own photography site and, for the four video cards, from YouTube; those two see a visit, as any picture server does. The look you choose, and how much the site draws, are remembered by your own browser only: the cookie in the corner is a drawing that shows everything it keeps, and one press there asks the site to keep nothing. Search engines are asked not to list it.",
     ],
   },
 

@@ -15,31 +15,14 @@ import {
 import type { Arrival, Graphics as GraphicsWords } from "@/data/site";
 import { delocalizeHref, localeFromPath, localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
-import { graphicsChosen, readGraphics, readLook, readParty, setLook, suggestedGraphics } from "@/lib/look";
+import { arrivedBefore, graphicsChosen, readGraphics, readLook, readParty, rememberArrival, setLook, suggestedGraphics } from "@/lib/look";
 import type { Graphics } from "@/lib/look";
 import GraphicsChoice from "@/components/chrome/GraphicsChoice";
 import { toggleParty } from "@/components/chrome/Providers";
 import { within } from "@/lib/base";
 
-const KEY = "tmadealex-arrival";
 const STEPS = 3;
 const doorIcons = { trading: ChartLineUpIcon, photography: ApertureIcon, watch: YoutubeLogoIcon, stay: HouseIcon };
-
-function arrivedBefore(): boolean | null {
-  try {
-    return localStorage.getItem(KEY) === "1";
-  } catch {
-    return null;
-  }
-}
-
-function remember() {
-  try {
-    localStorage.setItem(KEY, "1");
-  } catch {
-    /* A private window may refuse; the welcome then shows again next time. */
-  }
-}
 
 /**
  * The arrival: on a first visit, a short welcome, one question at a time.
@@ -52,7 +35,10 @@ function remember() {
  * ?arrival=again on any address. Escape, or Skip, closes it at any step.
  *
  * Built on the browser's own modal dialog, so Tab stays inside it. Nothing is
- * drawn for a visitor who has been before, or for a browser that keeps nothing.
+ * drawn for a visitor who has been before, or where the site keeps nothing (a browser that refuses, a visitor
+ * who asked it not to remember, or a browser that sends the Global Privacy Control signal): there the welcome
+ * is one press away in the bar. That it has been shown is kept in src/lib/look.ts (rememberArrival), under a
+ * name of this site's own, so the AstroLog's welcome at the same address neither hides it nor is hidden by it.
  */
 export default function ArrivalKit({ words, graphics: graphicsWords }: { words: Record<Locale, Arrival>; graphics: Record<Locale, GraphicsWords> }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -107,7 +93,7 @@ export default function ArrivalKit({ words, graphics: graphicsWords }: { words: 
   const inLang = (href: string) => (lang === "es" ? localizeHref("es", href) : delocalizeHref(href));
 
   const finish = (door?: Arrival["doors"][number]) => {
-    remember();
+    rememberArrival();
     setOpen(false);
     if (door && door.href.startsWith("http")) {
       window.location.assign(door.href);

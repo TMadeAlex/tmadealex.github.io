@@ -8,12 +8,13 @@ import type { Locale } from "@/i18n/config";
 
 /** The menu's words in one language, from site.ts or es/site.ts. */
 function bundle(locale: Locale): NavBundle {
-  const { site } = content(locale);
+  const { site, friends } = content(locale);
   return {
     name: site.name,
     homeLabel: site.ui.homeWord,
     links: site.nav,
     lost: { href: site.lost.href, door: site.lost.door, label: site.lost.doorLabel },
+    friends: { href: friends.href, door: friends.door },
     explore: site.explore,
     source: site.source,
     look: site.look,

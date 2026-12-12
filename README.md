@@ -18,7 +18,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact. A fifth address, [`/lost/`](https://tmadealex.github.io/lost/), lists every door of the site on one page (*Lost?* in the menu and in the bar at the foot of every page); a wrong address opens onto the same page, so nobody is left lost.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact. [`/friends/`](https://tmadealex.github.io/friends/) is a page of thanks to the people he stands beside in public, each linked to a page that person publishes. One more address, [`/lost/`](https://tmadealex.github.io/lost/), lists every door of the site on one page (*Lost?* in the menu and in the bar at the foot of every page); a wrong address opens onto the same page, so nobody is left lost.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** TMade Alex. A member of his community set it up as a gift. Every page says so near its top, and says that Alex decides what stays.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. Everything below is how the site works and who holds the keys. None of it needs doing.
 
@@ -37,6 +37,9 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | The photography page | [`src/data/photography.ts`](./src/data/photography.ts) |
 | The pictures in the photography gallery (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |
 | The contact page: links only | [`src/data/contact.ts`](./src/data/contact.ts) |
+| His name, three ways: the three drawings of it, and where each one sits (the files are in [`public/marks/`](./public/marks)) | [`src/data/marks.ts`](./src/data/marks.ts) |
+| The friends page: one entry for each person, with the page each line was read on and the day | [`src/data/friends.ts`](./src/data/friends.ts) |
+| What the site remembers: the list the cookie's card shows, and every word on that card | [`src/data/remembers.ts`](./src/data/remembers.ts) |
 | Where every figure and quotation was read | [`src/data/sources.ts`](./src/data/sources.ts) |
 | Everything above, in Spanish (see *In Spanish* below) | [`src/data/es/`](./src/data/es) |
 
@@ -142,7 +145,7 @@ Three ways, from the lightest to the most final. Each needs only an owner.
 
 - No forms, no sign-in, no cookies, no analytics and no trackers. No email address anywhere: the contact page is a list of links to his own pages.
 - A visitor's browser asks three places for anything, and only these: this site for its pages, fonts and icons (the fonts, Poppins and JetBrains Mono, the faces of his TRADERMADE banner, are downloaded when the site is built and served from the site itself); his own photography site for his photographs (above); and YouTube for its own thumbnails of the four videos the front page's cards open. Those two picture servers see a visit, as any server a picture comes from does: the visitor's address and the page it was on. The site itself sends nothing about anyone anywhere.
-- The look a visitor picks (night, morning, PARTY_MODE) and how much the site draws (full, lighter or still) are remembered by their own browser and never sent anywhere.
+- The look a visitor picks (night, morning, PARTY_MODE) and how much the site draws (full, lighter or still) are remembered by their own browser and never sent anywhere. **The cookie** at the bottom left of every page is a drawing (the site sets no cookies): it opens a card that lists everything the site keeps on that device, each item by its real name in the browser's storage, and its one button asks the site not to remember. Then everything is cleared and only that answer is kept. A browser's Global Privacy Control signal counts as the same answer, and then not even the answer is kept. The list is [`src/data/remembers.ts`](./src/data/remembers.ts); `python3 -I scripts/check-remembers.py` checks that nothing is kept that is not on it.
 - It sells nothing. Joining TRADERMADE, its plans and payment all happen on Whop; the site links there.
 - It never says a stream is live. It shows when each session is scheduled, in the visitor's own time, and the next scheduled start.
 - The support panel, if Alex ever fills it in, shows an address and copies it. It does not connect to a wallet, hold anything, take a payment or mint anything.
@@ -161,14 +164,15 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | Path | What it holds |
 | --- | --- |
 | [`src/data/`](./src/data) | Every word and setting |
-| [`src/app/`](./src/app) | The pages: `/`, `/trading/`, `/photography/`, `/contact/`, `/lost/` (every door on one page) and the page for a wrong address, which shows the same view |
+| [`src/app/`](./src/app) | The pages: `/`, `/trading/`, `/photography/`, `/contact/`, `/friends/` (a page of thanks), `/lost/` (every door on one page) and the page for a wrong address, which shows the same view |
 | [`src/components/`](./src/components) | The menu and the status bar (`chrome/`), the front page's layers (`home/`), the trading desk (`trading/`), the chair at the end of the trading page, a desk seen from the seat, modelled and lit where the device can draw it and drawn where it cannot (`desk/`), the lens and the film roll (`photo/`), the candles, crosshair and cursor (`fx/`), the contact sheet and viewer, the support window, the never-lost page's three buttons (`lost/`) |
 | [`src/lib/sessions.ts`](./src/lib/sessions.ts) | Turns his posted Eastern times into each visitor's own time, with the browser's own clock |
 | [`src/app/globals.css`](./src/app/globals.css) | The look. Every colour is mixed from the six values in `site.ts`: night first, and morning, a misty teal that is never plain white |
-| [`src/styles/`](./src/styles) | The menu (`chrome.css` lists what the bar shows at each screen width), the front page, the trading desk, the photography page, the never-lost page (`lost.css`), and what moves (`motion.css`, PARTY_MODE included) |
+| [`src/styles/`](./src/styles) | The menu (`chrome.css` lists what the bar shows at each screen width), the front page, the trading desk, the photography page, the never-lost page (`lost.css`), the friends page and the three drawings of his name (`friends.css`), and what moves (`motion.css`, PARTY_MODE included) |
 | [`src/lib/look.ts`](./src/lib/look.ts) | Night, morning and PARTY_MODE: set before the page is drawn, so it never flashes the wrong look |
 | [`scripts/check-links.py`](./scripts/check-links.py) | The link check, in plain Python |
-| [`scripts/make-share-cards.py`](./scripts/make-share-cards.py) | Draws the picture each page shows when its link is shared, into [`public/social/`](./public/social), and the site's icons from his mark in [`public/`](./public) (`npm run build`, then `npm run share-cards`, then commit them; what the icons are: [`PROVENANCE.md`](./PROVENANCE.md)) |
+| [`scripts/check-remembers.py`](./scripts/check-remembers.py) | Checks that the site keeps nothing on a device that is not on the cookie's list ([`src/data/remembers.ts`](./src/data/remembers.ts)), that one file alone touches the browser's storage, and that no cookie is set |
+| [`scripts/make-share-cards.py`](./scripts/make-share-cards.py) | Draws the picture each page shows when its link is shared, into [`public/social/`](./public/social), with his initials in the corner, and the site's icons from his mark in [`public/`](./public) (`npm run build`, then `npm run share-cards`, then commit them; what the icons are: [`PROVENANCE.md`](./PROVENANCE.md)) |
 | [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) | Builds and publishes on every change to `main` |
 | [`AGENTS.md`](./AGENTS.md) | How any AI helper behaves here |
 

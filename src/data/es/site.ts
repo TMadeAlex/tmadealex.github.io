@@ -192,9 +192,9 @@ export const site: Site = {
 
   footer: {
     lines: [
-      "Cada cifra y cita aquí es de TMade Alex, de sus páginas públicas, leídas el 23 de noviembre de 2026, y enlaza a donde se leyó. Sus citas quedan en inglés, como él las dijo, con una traducción debajo; las de videos son como las imprimen los subtítulos automáticos de YouTube.",
+      "Cada cifra y cita aquí es de TMade Alex, de sus páginas públicas, leídas el 23 de noviembre de 2026, y enlaza a donde se leyó. Sus citas quedan en inglés, como él las dijo, con una traducción debajo; las de videos son como las imprimen los subtítulos automáticos de YouTube. En la página de amigos, cada línea entre comillas es de esa persona, de su propia página, con el día en que se leyó.",
       "Nada en este sitio es asesoría financiera. Operar futuros implica un riesgo sustancial de pérdida.",
-      "Sin cookies, sin formularios, sin rastreo. Las imágenes vienen de este sitio, de su propio sitio de fotografía y, para las cuatro tarjetas de video, de YouTube; esos dos ven una visita, como cualquier servidor de imágenes. El aspecto que elijas, y cuánto dibuja el sitio, los recuerda solo tu propio navegador. Se pide a los buscadores que no lo listen.",
+      "Sin cookies, sin formularios, sin rastreo. Las imágenes vienen de este sitio, de su propio sitio de fotografía y, para las cuatro tarjetas de video, de YouTube; esos dos ven una visita, como cualquier servidor de imágenes. El aspecto que elijas, y cuánto dibuja el sitio, los recuerda solo tu propio navegador: la galleta de la esquina es un dibujo que muestra todo lo que guarda, y con un toque allí le pides al sitio que no guarde nada. Se pide a los buscadores que no lo listen.",
     ],
   },
 

@@ -49,6 +49,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "8 de diciembre de 2026",
     line: "Una luz fría sube por la pared del estudio bajo cada foto, y nada cuelga delante del arte.",
   },
+  "friends-and-three-marks": {
+    name: "Amigos, tres marcas y la galleta",
+    day: "12 de diciembre de 2026",
+    line: "Una página de agradecimiento a las personas que lo acompañan, cada uno de los tres dibujos de su nombre en un lugar propio, y una galleta que muestra todo lo que el sitio guarda.",
+  },
 };
 
 export const earlier: Earlier = {

@@ -5,22 +5,29 @@
 
 When a link to the site is pasted into a message, a chat or a post, the app shows a picture
 with it (an Open Graph card). This draws one card for each page, 1200 by 630 pixels, in his
-TRADERMADE colours, in English and in Spanish (og-*-es.png), and writes them to public/social/. It also draws his mark as PNG
-icons, from the two drawings in public/: "TA." (icon.svg) for a browser tab (public/icon-32.png), and "TMade" over
-"Alex." (icon-tmade-alex.svg) for phones and apps (public/apple-touch-icon.png, public/icon-512.png).
+TRADERMADE colours, in English and in Spanish (og-*-es.png), and writes them to public/social/. Each card carries his
+initials, "TA.", in its top right corner: the drawing in public/marks/, as it was drawn. It also draws his mark as PNG
+icons with a clear ground, from the drawings in public/marks/: "TA." for a browser tab (public/icon-32.png for a light
+tab bar, public/icon-32-on-dark.png for a dark one), and "TMade" over "Alex." for phones and apps
+(public/apple-touch-icon.png, public/icon-512.png, public/icon-512-on-dark.png).
 
 The words come from src/data (the same files as the site), the colours from src/data/site.ts,
 and the fonts from the built site, so nothing is fetched from anywhere. No photograph of his is
 drawn into a card: his pictures stay on his own site. The candles on the cards are made up, as
 everywhere on the site.
 
-Needs Google Chrome on this Mac; it runs without a window (headless). Run it again whenever the
-words or colours change, and commit the new pictures.
+Needs Google Chrome on this Mac; it runs without a window (headless), with a profile folder of its own that is
+thrown away afterwards, so it never touches a Chrome that is open. To draw with another Chromium instead, name it:
+
+    SHARE_CARDS_BROWSER=/path/to/chromium python3 -I scripts/make-share-cards.py
+
+Run it again whenever the words or colours change, and commit the new pictures.
 """
 
 from __future__ import annotations
 
 import html
+import os
 import pathlib
 import random
 import re
@@ -32,7 +39,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 OUT = ROOT / "public" / "social"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("SHARE_CARDS_BROWSER") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1200, 630
 
 
@@ -211,6 +218,7 @@ svg rect.down {{ stroke-width: 1.4; }} svg .avg {{ fill: none; stroke: {t['mid']
 .af {{ position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px; border: 2px solid {t['primary']}; border-radius: 6px; box-shadow: 0 0 22px {t['primary']}; }}
 .links {{ margin-top: 34px; display: grid; gap: 14px; list-style: none; }}
 .links li {{ display: flex; gap: 18px; align-items: baseline; font-size: 30px; font-weight: 500; }}
+.ta {{ position: absolute; right: 76px; top: 62px; height: 46px; width: auto; }}
 .links span {{ width: 150px; font: 500 15px "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in oklab, {t['tint']} 55%, {t['deep']}); }}
 </style></head><body><div class="card">
 <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -234,8 +242,32 @@ def iris() -> str:
     return f'<span class="aperture"><svg viewBox="-100 -100 200 200">{blades}</svg></span>'
 
 
+def initials() -> str:
+    """His initials, "TA.", for the top right corner of every card: the drawing in public/marks/ with white
+    letters, as it was drawn. The file is a square with the letters in its middle, so only its frame is set
+    here, to the letters and a hair of clear ground round them. No shape or colour is touched."""
+    svg = (ROOT / "public" / "marks" / "tmade-alex-ta-clear-on-dark.svg").read_text()
+    xs: list[float] = []
+    ys: list[float] = []
+    for d in re.findall(r'<path[^>]* d="([^"]+)"', svg):
+        numbers = [float(n) for n in re.findall(r"-?\d+\.?\d*", d)]
+        xs += numbers[0::2]
+        ys += numbers[1::2]
+    for cx, cy, r in re.findall(r'<circle[^>]*cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg):
+        xs += [float(cx) - float(r), float(cx) + float(r)]
+        ys += [float(cy) - float(r), float(cy) + float(r)]
+    if not xs or not ys:
+        fail("could not read his initials in public/marks/; has the drawing changed?")
+    pad = 6
+    box = f"{min(xs) - pad:.2f} {min(ys) - pad:.2f} {max(xs) - min(xs) + 2 * pad:.2f} {max(ys) - min(ys) + 2 * pad:.2f}"
+    svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{box}"', svg, count=1)
+    svg = re.sub(r' width="\d+" height="\d+"', "", svg, count=1)
+    return svg.replace("<svg ", '<svg class="ta" ', 1)
+
+
 def cards(w: dict) -> dict[str, str]:
     t = esc
+    ta = initials()
     roles = "".join(f"<li>{t(r)}</li>" for r in w["roles"])
     sx, px = w["suffix"], w["prefix"]
     return {
@@ -245,7 +277,7 @@ def cards(w: dict) -> dict[str, str]:
   <p class="kicker"><span class="kdot"></span>{t(w["kicker"])}</p>
   <h1 style="font-size:150px">{t(NAME)}<span class="dot"></span></h1>
   <ul class="roles">{roles}</ul>
-</div>{foot(px + "/" if px else "")}""",
+</div>{ta}{foot(px + "/" if px else "")}""",
         f"og-trading{sx}": f"""
 <div class="pane">
   <p class="tabs"><span class="on">{t(POSTED[0][0])}</span><span>{t(POSTED[1][0]) if len(POSTED) > 1 else ""}</span><span class="note">{t(w["illustration"])}</span></p>
@@ -256,32 +288,30 @@ def cards(w: dict) -> dict[str, str]:
   <p class="kicker"><span class="kdot"></span>{t(NAME)}</p>
   <h1 style="font-size:132px">{t(w["trading"])}<span class="dot"></span></h1>
   <p class="lead">{t(w["trading_lead"])}</p>
-</div>{foot(px + "/trading/")}""",
+</div>{ta}{foot(px + "/trading/")}""",
         f"og-photography{sx}": f"""
 <div class="lens"><span class="ring"></span>{iris()}<span class="af"></span></div>
 <div class="words">
   <p class="kicker"><span class="kdot"></span>{t(BYLINE)}</p>
   <h1 style="font-size:100px">{t(w["photography"])}<span class="dot"></span></h1>
   <p class="lead" style="max-width:520px">{t(w["photo_lead"])}</p>
-</div>{foot(px + "/photography/")}""",
+</div>{ta}{foot(px + "/photography/")}""",
         f"og-contact{sx}": f"""
 <div class="field">{candles(41, 64, 1100, 300)}</div>
 <div class="words">
   <p class="kicker"><span class="kdot"></span>{t(NAME)}</p>
   <h1 style="font-size:132px">{t(w["contact"])}<span class="dot"></span></h1>
   <ul class="links">{"".join(f"<li><span>{t(p)}</span>{t(h)}</li>" for p, h in HANDLES)}</ul>
-</div>{foot(px + "/contact/")}""",
+</div>{ta}{foot(px + "/contact/")}""",
     }
 
 
-def mark(drawing: str, size: int, clear: bool = False) -> str:
-    """One of his two marks in public/, at size px. A phone cuts its own corners, so its icons
-    carry the mark's darkest ground out to the edges; a tab icon (clear) keeps its corners clear."""
-    svg = (ROOT / "public" / drawing).read_text()
-    ground = "transparent" if clear else re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', svg)[-1]
+def mark(drawing: str, size: int) -> str:
+    """One of his marks in public/marks/, at size px, as it was drawn, on a clear ground."""
+    svg = (ROOT / "public" / "marks" / drawing).read_text()
     svg = re.sub(r' width="\d+" height="\d+"', f' width="{size}" height="{size}"', svg, count=1)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: {ground}; }}
+html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: transparent; }}
 svg {{ display: block; }}</style></head><body>
 {svg}</body></html>"""
 
@@ -290,7 +320,7 @@ def shoot(markup: str, target: pathlib.Path, width: int, height: int, work: path
     source = work / f"{target.stem}.html"
     source.write_text(markup)
     run = subprocess.run(
-        [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+        [CHROME, *([] if "headless" in pathlib.Path(CHROME).name else ["--headless=new"]), f"--user-data-dir={work / 'profile'}", "--no-first-run", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
          "--allow-file-access-from-files", f"--window-size={width},{height}", "--virtual-time-budget=4000",
          *(["--default-background-color=00000000"] if clear else []),
          f"--screenshot={target}", source.as_uri()],
@@ -303,7 +333,7 @@ def shoot(markup: str, target: pathlib.Path, width: int, height: int, work: path
 
 def main() -> None:
     if not pathlib.Path(CHROME).exists():
-        fail(f"Google Chrome is not at {CHROME}.")
+        fail(f"there is no browser at {CHROME}.")
     faces = font_faces()
     OUT.mkdir(parents=True, exist_ok=True)
     work = pathlib.Path(tempfile.mkdtemp(prefix="share-cards-"))
@@ -311,9 +341,12 @@ def main() -> None:
         for words in WORDS.values():
             for name, body in cards(words).items():
                 shoot(page(body, faces), OUT / f"{name}.png", W, H, work)
-        shoot(mark("icon.svg", 32, clear=True), ROOT / "public" / "icon-32.png", 32, 32, work, clear=True)
-        shoot(mark("icon-tmade-alex.svg", 180), ROOT / "public" / "apple-touch-icon.png", 180, 180, work)
-        shoot(mark("icon-tmade-alex.svg", 512), ROOT / "public" / "icon-512.png", 512, 512, work)
+        public = ROOT / "public"
+        shoot(mark("tmade-alex-ta-clear-on-light.svg", 32), public / "icon-32.png", 32, 32, work, clear=True)
+        shoot(mark("tmade-alex-ta-clear-on-dark.svg", 32), public / "icon-32-on-dark.png", 32, 32, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-dark.svg", 180), public / "apple-touch-icon.png", 180, 180, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-light.svg", 512), public / "icon-512.png", 512, 512, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-dark.svg", 512), public / "icon-512-on-dark.png", 512, 512, work, clear=True)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

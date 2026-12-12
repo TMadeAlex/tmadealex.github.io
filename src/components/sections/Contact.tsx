@@ -9,6 +9,7 @@ import {
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import Section from "@/components/Section";
+import Marks from "@/components/sections/Marks";
 import { content } from "@/data";
 import type { Locale } from "@/i18n/config";
 
@@ -53,6 +54,9 @@ export default function Contact({ locale = "en" }: { locale?: Locale }) {
           </ul>
         </Section>
       ))}
+
+      {/* His name, three ways: the three drawings of it, together (src/data/marks.ts). */}
+      <Marks locale={locale} />
 
       <Section id="colophon" title={contact.colophon.title} className="colophon">
         <div className="prose prose-small">

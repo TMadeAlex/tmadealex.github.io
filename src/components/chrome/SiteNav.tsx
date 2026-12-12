@@ -17,6 +17,7 @@ import {
   ChatsCircleIcon,
   CompassIcon,
   GithubLogoIcon,
+  HandHeartIcon,
   HandWavingIcon,
   HouseIcon,
   InstagramLogoIcon,
@@ -34,6 +35,7 @@ import {
 import type { ExternalLink, Graphics as GraphicsWords, NavLink } from "@/data/site";
 import GraphicsChoice from "@/components/chrome/GraphicsChoice";
 import LookToggle from "@/components/chrome/LookToggle";
+import Mark from "@/components/Mark";
 import ScrollJump from "@/components/chrome/ScrollJump";
 import { openRisk } from "@/components/chrome/RiskWindow";
 import { useLocale } from "@/i18n/client";
@@ -63,6 +65,8 @@ export interface NavBundle {
   links: NavLink[];
   /** The never-lost page: its address, the menu's word, and the fuller words for a screen reader. */
   lost: { href: string; door: string; label: string };
+  /** The friends page: its address and the menu's word. It is in the phone menu, the foot and the never-lost page. */
+  friends: { href: string; door: string };
   explore: { label: string; links: ExternalLink[] };
   source: {
     menu: string;
@@ -176,8 +180,8 @@ function NavDropdown({ id, label, icon: Icon, links, labelClass }: NavDropdownPr
 
 /**
  * The menu, fixed at the top of the screen on frosted glass, in the way the
- * Find Your Feathers and iamoneself sites lay theirs out: his name and the home
- * mark, the three pages as pills with their pictures (a glowing pill slides to
+ * Find Your Feathers and iamoneself sites lay theirs out: his name (the one-line
+ * drawing of it, src/components/Mark.tsx) and the home mark, the three pages as pills with their pictures (a glowing pill slides to
  * the page you are on), "Lost?" (the never-lost page: every door on one page),
  * Explore for his own pages elsewhere, GitHub (his home there and this site's
  * source), the night and morning looks, PARTY_MODE, and Support.
@@ -190,11 +194,12 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
   const pathname = usePathname();
   const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const locale = useLocale();
-  const { name, homeLabel, explore, source, look, party, graphics, languages, welcomeAgain, thisPage, words } = bundles[locale];
+  const { homeLabel, explore, source, look, party, graphics, languages, welcomeAgain, thisPage, words } = bundles[locale];
   const drawn = useGraphics();
   const links = bundles[locale].links.map((link) => ({ ...link, href: localizeHref(locale, link.href) }));
   const homeHref = localizeHref(locale, "/");
   const lost = { ...bundles[locale].lost, href: localizeHref(locale, bundles[locale].lost.href) };
+  const friends = { ...bundles[locale].friends, href: localizeHref(locale, bundles[locale].friends.href) };
   const twin = twinHref(here);
   const [scrolled, setScrolled] = useState(false);
   /* The panel is open on the page it was opened on; moving to another page closes it by itself. */
@@ -268,13 +273,19 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
     <header className={scrolled ? "nav-bar nav-bar-scrolled" : "nav-bar"}>
       <div className="frame nav-inner">
         <Link href={homeHref} className="brand nav-brand" aria-label={words.home} onClick={onHome}>
+          {/* His name as the one-line mark: "TMade Alex." in this site's own lettering, drawn once (src/data/marks.ts). */}
           <span className="nav-brand-word">
-            {name}
-            <span className="dot dot-breathe" aria-hidden="true" />
+            <Mark which="one-line" eager />
           </span>
           <HouseIcon weight="duotone" aria-hidden="true" className="nav-brand-home" />
           <span className="nav-brand-here" aria-hidden="true">
-            {here === homeHref ? homeLabel : here === lost.href ? lost.door : links.find((l) => l.href === here)?.label ?? ""}
+            {here === homeHref
+              ? homeLabel
+              : here === lost.href
+                ? lost.door
+                : here === friends.href
+                  ? friends.door
+                  : links.find((l) => l.href === here)?.label ?? ""}
           </span>
         </Link>
 
@@ -390,6 +401,12 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 </li>
               );
             })}
+            <li>
+              <Link href={friends.href} className="drawer-link" aria-current={here === friends.href ? "page" : undefined}>
+                <HandHeartIcon weight="duotone" aria-hidden="true" className="nav-icon" />
+                <span>{friends.door}</span>
+              </Link>
+            </li>
             <li>
               <Link href={lost.href} className="drawer-link" aria-current={here === lost.href ? "page" : undefined}>
                 <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />

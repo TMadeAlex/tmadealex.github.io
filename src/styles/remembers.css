@@ -1,0 +1,160 @@
+/*
+ * The cookie, and the card it opens: what this site remembers (src/components/chrome/Remembers.tsx).
+ *
+ * The cookie sits at the left end of the bar at the foot of every page, so it is at the bottom left of every
+ * screen. It is a drawing from the same family as every other picture on the bar: the site sets no cookies.
+ * The card is one of the site's windows (.support), with the list set the way a trading screen lists its
+ * settings: each item's real name in small monospace, then what it is for, then what is there now.
+ */
+@layer components {
+  .status-bar .status-cookie {
+    min-width: 2rem;
+    justify-content: center;
+    margin-left: -0.375rem;
+    cursor: pointer;
+  }
+
+  .status-bar .status-cookie svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  html:has(dialog.remembers-window[open]) {
+    overflow: hidden;
+  }
+
+  /* By morning the site's grounds are a little see-through. This card has a long list to read, so it stands on a
+     solid ground of the same colour: nothing of the page behind shows through it. */
+  .support.remembers-window {
+    background:
+      radial-gradient(120% 60% at 50% -12%, color-mix(in oklab, var(--dot) 20%, transparent), transparent 70%),
+      linear-gradient(var(--ground-2), var(--ground-2)),
+      var(--panel);
+  }
+
+  .remembers-window .support-card {
+    padding-bottom: 1rem;
+  }
+
+  .remembers-list {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+  }
+
+  .remembers-item {
+    padding: 0.75rem 0.875rem 0.8125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--ground) 80%, transparent);
+  }
+
+  .remembers-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+  }
+
+  .remembers-key {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .remembers-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .remembers-text {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .remembers-now {
+    margin-top: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+
+  .remembers-now strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .remembers-sub {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .remembers-fine,
+  .remembers-sent {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .remembers-list + .remembers-fine {
+    margin-top: 0.75rem;
+  }
+
+  .remembers-sent {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* The one button stays in sight at the foot of the card, however long the list is. */
+  .remembers-action {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 1rem;
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid var(--line-strong);
+    background:
+      linear-gradient(var(--ground-2), var(--ground-2)),
+      var(--panel);
+  }
+
+  .remembers-said {
+    flex: 1 1 14rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .remembers-said:empty {
+    display: none;
+  }
+
+  .remembers-button {
+    flex: none;
+    margin-left: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .remembers-window .support-card {
+      padding-inline: 1.75rem;
+    }
+
+    .remembers-action {
+      padding-inline: 1.75rem;
+    }
+  }
+}

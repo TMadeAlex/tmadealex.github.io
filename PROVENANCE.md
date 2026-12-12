@@ -54,19 +54,44 @@ repository (`logo/`). **None is chosen yet. The name is his, and they come down 
 
 | File | What it is | Where it shows |
 | --- | --- | --- |
-| `public/icon.svg` | "TA." | the browser tab |
-| `public/icon-32.png` | "TA.", 32 px, drawn from `icon.svg` | the tab, in a browser that does not take an SVG icon |
-| `public/icon-tmade-alex.svg` | "TMade" over "Alex." | the drawing the two below are made from |
-| `public/apple-touch-icon.png` | "TMade" over "Alex.", 180 px | a phone's home screen |
-| `public/icon-512.png` | "TMade" over "Alex.", 512 px | apps, and anywhere a large icon is asked for |
+| `public/marks/tmade-alex-ta-clear-on-light.svg`, `-on-dark.svg` | "TA.", with a clear ground | the browser tab: the deep teal letters on a light tab bar, the white ones on a dark one |
+| `public/icon-32.png`, `public/icon-32-on-dark.png` | "TA.", 32 px, drawn from those two | the tab, in a browser that does not take an SVG icon |
+| `public/apple-touch-icon.png` | "TMade" over "Alex.", 180 px, white letters on a clear ground | a phone's home screen (iOS paints a clear ground black) |
+| `public/icon-512.png`, `public/icon-512-on-dark.png` | "TMade" over "Alex.", 512 px, deep teal letters and white letters | apps, and anywhere a large icon is asked for |
+| `public/icon.svg`, `public/icon-tmade-alex.svg` | "TA." and "TMade" over "Alex.", each on the dark circle with its thin ring | **retired on 12 December 2026**: kept as they were drawn, no longer linked from any page. The icons were made from these until then |
 
-- **Why two.** A tab icon is 16 to 32 px, too small for "TMade Alex." to be read, so the tab shows his initials. From
-  180 px up, his name is shown in full.
-- **The lettering** is this site's: Poppins SemiBold, as the header sets "TMade Alex.", with the letters drawn as
-  outlines. **The colours** are this site's too: white letters and one dot in `#34d4d8`.
-- **The ground and the ring** are those of his community's TRADERMADE badge, measured from it, so the two read as
-  siblings. No part of the badge itself is in these files.
-- **The PNGs** are drawn from the two SVGs by `scripts/make-share-cards.py`.
+- **Clear grounds, from 12 December 2026** (Christopher's word): every place the site shows the mark as an icon uses
+  the drawing with a clear ground, in place of the one on its dark circle. The page tells the browser which form to
+  take by the browser's own light or dark setting. A browser that does not follow that takes one of the two, which may
+  be the faint one on its bar.
+- **Why two drawings.** A tab icon is 16 to 32 px, too small for "TMade Alex." to be read, so the tab shows his
+  initials. From 180 px up, his name is shown in full.
+- **The lettering** is this site's: Poppins SemiBold, as the header set "TMade Alex.", with the letters drawn as
+  outlines. **The colours** are this site's too: white letters with one dot in `#34d4d8`, or deep teal letters
+  (`#0c1719`) with the dot in `#249094`.
+- **The PNGs** are drawn from the files in `public/marks/` by `scripts/make-share-cards.py`.
+
+## His name, three ways: the three drawings, each in a place of its own
+
+All three candidates are used, so that none has to be chosen between (11 December 2026). The six files below are the
+letters and the dot of each candidate with a clear ground, in place of the dark circle and the thin ring: white
+letters with the cyan dot (`#34d4d8`) for the night look, and deep teal letters (`#0c1719`) with the teal dot
+(`#249094`) for the morning look. They were copied on 11 December 2026, byte for byte, from his brand shelf, the
+`brand-assets` repository, folder `logo/clear/`, as that folder stood at commit `c9e948e` (8 December 2026; it has
+been on that shelf's `main` since 12 December 2026). A helper drew them (Alfred · ClaudeCodeCLI · Anthropic [Opus-5.5]); how is told on
+that shelf's own `PROVENANCE.md`. **None is TMade Alex's choice yet. The name is his, and each comes down on his
+word.**
+
+| File in `public/marks/` | What it is | Where it shows |
+| --- | --- | --- |
+| `tmade-alex-one-line-clear-on-dark.svg`, `-on-light.svg` | candidate (a): "TMade Alex." on one line | the menu at the top of every page; the contact page |
+| `tmade-alex-two-lines-clear-on-dark.svg`, `-on-light.svg` | candidate (b): "TMade" over "Alex." | the contact page; the phone and app icons; and, from the same shelf, the top of his AstroLog and his tile there |
+| `tmade-alex-ta-clear-on-dark.svg`, `-on-light.svg` | candidate (c): "TA." | the browser tab; the foot of every page; the contact page; the top right corner of the eight share pictures in `public/social/` |
+
+- **Shown as drawn.** Each file is a square with the letters in its middle. The site shows it through a window the
+  size of the letters (`src/styles/friends.css`), and the share pictures set the drawing's frame to its letters
+  (`scripts/make-share-cards.py`). No shape and no colour is changed, and nothing is stretched.
+- **The three together** are on the contact page, under *His name, three ways* (`src/data/marks.ts`).
 
 ## Not used
 

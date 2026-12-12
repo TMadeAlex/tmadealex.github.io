@@ -1,6 +1,7 @@
 import Link from "next/link";
 import StatusBar from "@/components/chrome/StatusBar";
 import FooterNav from "@/components/chrome/FooterNav";
+import Mark from "@/components/Mark";
 import { ByLocale } from "@/i18n/client";
 import { localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
@@ -8,14 +9,14 @@ import { content } from "@/data";
 
 /** The quiet note at the very end of a page, in one language. */
 function EndNote({ locale }: { locale: Locale }) {
-  const { site } = content(locale);
+  const { site, friends } = content(locale);
   return (
     <footer className="frame site-footer">
       <div className="site-footer-grid">
         <div>
-          <Link href={localizeHref(locale, "/")} className="brand brand-small" aria-label={site.ui.home}>
-            {site.name}
-            <span className="dot" aria-hidden="true" />
+          {/* His initials, "TA.": the smallest of the three drawings of his name (src/data/marks.ts). */}
+          <Link href={localizeHref(locale, "/")} className="footer-mark" aria-label={site.ui.home}>
+            <Mark which="ta" />
           </Link>
           <FooterNav
             locale={locale}
@@ -29,6 +30,7 @@ function EndNote({ locale }: { locale: Locale }) {
             risk={site.status.risk}
             welcome={site.arrival.again}
             lost={{ href: site.lost.href, door: site.lost.door }}
+            friends={{ href: friends.href, door: friends.door }}
           />
         </div>
         <div className="footer-lines">
@@ -43,7 +45,7 @@ function EndNote({ locale }: { locale: Locale }) {
 
 /** The status bar fixed at the foot of the screen, in one language. */
 function Bar({ locale }: { locale: Locale }) {
-  const { site, schedule } = content(locale);
+  const { site, schedule, remembers } = content(locale);
   return (
     <StatusBar
       sessions={schedule.sessions}
@@ -54,6 +56,7 @@ function Bar({ locale }: { locale: Locale }) {
       source={site.source}
       welcome={{ label: site.arrival.again, short: site.arrival.againShort }}
       lost={{ href: localizeHref(locale, site.lost.href), door: site.lost.door, label: site.lost.doorLabel }}
+      cookie={remembers.label}
     />
   );
 }

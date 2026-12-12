@@ -8,6 +8,7 @@ import {
   ChatsCircleIcon,
   CodeIcon,
   GithubLogoIcon,
+  HandHeartIcon,
   HouseIcon,
   MapTrifoldIcon,
   PlanetIcon,
@@ -30,15 +31,17 @@ interface FooterNavProps {
   welcome: string;
   /** The never-lost page: every door of the site on one page. */
   lost: { href: string; door: string };
+  /** The friends page: a page of thanks to the people he stands beside. */
+  friends: { href: string; door: string };
 }
 
 /**
  * The links at the very end of each page, each with its picture, the page you
- * are on lit, as the menu at the top lights it, the never-lost page among
- * them. Then his GitHub home, this site's source and his AstroLog, the risk
+ * are on lit, as the menu at the top lights it, the friends page and the
+ * never-lost page among them. Then his GitHub home, this site's source and his AstroLog, the risk
  * window, and the welcome.
  */
-export default function FooterNav({ locale, homeLabel, links, github, risk, welcome, lost }: FooterNavProps) {
+export default function FooterNav({ locale, homeLabel, links, github, risk, welcome, lost, friends }: FooterNavProps) {
   const pathname = usePathname();
   const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const pages = [{ href: "/", label: homeLabel, icon: null }, ...links].map((link) => ({
@@ -46,6 +49,7 @@ export default function FooterNav({ locale, homeLabel, links, github, risk, welc
     href: localizeHref(locale, link.href),
   }));
   const lostHref = localizeHref(locale, lost.href);
+  const friendsHref = localizeHref(locale, friends.href);
 
   return (
     <ul className="footer-nav">
@@ -61,6 +65,12 @@ export default function FooterNav({ locale, homeLabel, links, github, risk, welc
           </li>
         );
       })}
+      <li>
+        <Link href={friendsHref} aria-current={here === friendsHref ? "page" : undefined} className="footer-link">
+          <HandHeartIcon weight="duotone" aria-hidden="true" />
+          {friends.door}
+        </Link>
+      </li>
       <li>
         <Link href={lostHref} aria-current={here === lostHref ? "page" : undefined} className="footer-link">
           <MapTrifoldIcon weight="duotone" aria-hidden="true" />

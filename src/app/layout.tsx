@@ -10,6 +10,7 @@ import CursorCandles from "@/components/fx/CursorCandles";
 import ArrivalKit from "@/components/chrome/ArrivalKit";
 import RiskWindow from "@/components/chrome/RiskWindow";
 import type { RiskWords } from "@/components/chrome/RiskWindow";
+import RemembersWindow from "@/components/chrome/Remembers";
 import type { Locale } from "@/i18n/config";
 import { ByLocale, HtmlLang } from "@/i18n/client";
 import { content } from "@/data";
@@ -50,16 +51,24 @@ export const metadata: Metadata = {
    */
   robots: site.indexable && !base ? { index: true, follow: true } : { index: false, follow: false },
   /*
-   * His mark, served from this site (public/; PROVENANCE.md says how it was drawn). In a browser tab, 16 to 32 px,
-   * only the short "TA." can be read, so the tab gets that; from 180 px up, phones and apps get "TMade" over "Alex.".
-   * The PNGs are drawn from the two SVGs by scripts/make-share-cards.py.
+   * His mark as an icon, served from this site: the drawings with a clear ground (public/marks/; PROVENANCE.md
+   * says where they came from). Each has two forms, deep teal letters for a light ground and white letters for a
+   * dark one, and the browser is told which to take by its own light or dark setting (`media`). In a browser tab,
+   * 16 to 32 px, only the short "TA." can be read, so the tab gets that; from 180 px up, phones and apps get
+   * "TMade" over "Alex.". The PNGs are drawn from those files by scripts/make-share-cards.py. The three drawings
+   * of his name, and where each one sits (the menu, the foot, the cards a shared link shows), are in
+   * src/data/marks.ts.
    */
   icons: {
     icon: [
-      { url: at("/icon.svg"), type: "image/svg+xml" },
-      { url: at("/icon-32.png"), sizes: "32x32", type: "image/png" },
-      { url: at("/icon-512.png"), sizes: "512x512", type: "image/png" },
+      { url: at("/marks/tmade-alex-ta-clear-on-light.svg"), type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: at("/marks/tmade-alex-ta-clear-on-dark.svg"), type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      { url: at("/icon-32.png"), sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: at("/icon-32-on-dark.png"), sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" },
+      { url: at("/icon-512.png"), sizes: "512x512", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: at("/icon-512-on-dark.png"), sizes: "512x512", type: "image/png", media: "(prefers-color-scheme: dark)" },
     ],
+    /* A phone paints a clear ground itself (iOS paints it black), so the phone's icon is the form with white letters. */
     apple: [{ url: at("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
   },
   referrer: "no-referrer",
@@ -157,6 +166,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {site.ready ? <CursorCandles /> : null}
           {site.ready ? <ArrivalKit words={{ en: site.arrival, es: es.arrival }} graphics={{ en: site.graphics, es: es.graphics }} /> : null}
           {site.ready ? <RiskWindow words={{ en: riskWords("en"), es: riskWords("es") }} /> : null}
+          {site.ready ? <RemembersWindow words={{ en: content("en").remembers, es: content("es").remembers }} /> : null}
         </Providers>
       </body>
     </html>
