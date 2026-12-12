@@ -7,8 +7,9 @@ When a link to the site is pasted into a message, a chat or a post, the app show
 with it (an Open Graph card). This draws one card for each page, 1200 by 630 pixels, in his
 TRADERMADE colours, in English and in Spanish (og-*-es.png), and writes them to public/social/. Each card carries his
 initials, "TA.", in its top right corner: the drawing in public/marks/, as it was drawn. It also draws his mark as PNG
-icons, from the two drawings in public/: "TA." (icon.svg) for a browser tab (public/icon-32.png), and "TMade" over
-"Alex." (icon-tmade-alex.svg) for phones and apps (public/apple-touch-icon.png, public/icon-512.png).
+icons with a clear ground, from the drawings in public/marks/: "TA." for a browser tab (public/icon-32.png for a light
+tab bar, public/icon-32-on-dark.png for a dark one), and "TMade" over "Alex." for phones and apps
+(public/apple-touch-icon.png, public/icon-512.png, public/icon-512-on-dark.png).
 
 The words come from src/data (the same files as the site), the colours from src/data/site.ts,
 and the fonts from the built site, so nothing is fetched from anywhere. No photograph of his is
@@ -305,14 +306,12 @@ def cards(w: dict) -> dict[str, str]:
     }
 
 
-def mark(drawing: str, size: int, clear: bool = False) -> str:
-    """One of his two marks in public/, at size px. A phone cuts its own corners, so its icons
-    carry the mark's darkest ground out to the edges; a tab icon (clear) keeps its corners clear."""
-    svg = (ROOT / "public" / drawing).read_text()
-    ground = "transparent" if clear else re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', svg)[-1]
+def mark(drawing: str, size: int) -> str:
+    """One of his marks in public/marks/, at size px, as it was drawn, on a clear ground."""
+    svg = (ROOT / "public" / "marks" / drawing).read_text()
     svg = re.sub(r' width="\d+" height="\d+"', f' width="{size}" height="{size}"', svg, count=1)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: {ground}; }}
+html, body {{ margin: 0; width: {size}px; height: {size}px; overflow: hidden; background: transparent; }}
 svg {{ display: block; }}</style></head><body>
 {svg}</body></html>"""
 
@@ -342,9 +341,12 @@ def main() -> None:
         for words in WORDS.values():
             for name, body in cards(words).items():
                 shoot(page(body, faces), OUT / f"{name}.png", W, H, work)
-        shoot(mark("icon.svg", 32, clear=True), ROOT / "public" / "icon-32.png", 32, 32, work, clear=True)
-        shoot(mark("icon-tmade-alex.svg", 180), ROOT / "public" / "apple-touch-icon.png", 180, 180, work)
-        shoot(mark("icon-tmade-alex.svg", 512), ROOT / "public" / "icon-512.png", 512, 512, work)
+        public = ROOT / "public"
+        shoot(mark("tmade-alex-ta-clear-on-light.svg", 32), public / "icon-32.png", 32, 32, work, clear=True)
+        shoot(mark("tmade-alex-ta-clear-on-dark.svg", 32), public / "icon-32-on-dark.png", 32, 32, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-dark.svg", 180), public / "apple-touch-icon.png", 180, 180, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-light.svg", 512), public / "icon-512.png", 512, 512, work, clear=True)
+        shoot(mark("tmade-alex-two-lines-clear-on-dark.svg", 512), public / "icon-512-on-dark.png", 512, 512, work, clear=True)
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
