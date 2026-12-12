@@ -77,8 +77,8 @@ All three candidates are used, so that none has to be chosen between (11 Decembe
 letters and the dot of each candidate with a clear ground, in place of the dark circle and the thin ring: white
 letters with the cyan dot (`#34d4d8`) for the night look, and deep teal letters (`#0c1719`) with the teal dot
 (`#249094`) for the morning look. They were copied on 11 December 2026, byte for byte, from his brand shelf, the
-`brand-assets` repository, folder `logo/clear/`, as that folder stood at commit `c9e948e` (8 December 2026, on the
-branch `alfred/a-clear-mark`). A helper drew them (Alfred · ClaudeCodeCLI · Anthropic [Opus-5.5]); how is told on
+`brand-assets` repository, folder `logo/clear/`, as that folder stood at commit `c9e948e` (8 December 2026; it has
+been on that shelf's `main` since 12 December 2026). A helper drew them (Alfred · ClaudeCodeCLI · Anthropic [Opus-5.5]); how is told on
 that shelf's own `PROVENANCE.md`. **None is TMade Alex's choice yet. The name is his, and each comes down on his
 word.**
 

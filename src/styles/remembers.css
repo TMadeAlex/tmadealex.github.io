@@ -23,6 +23,15 @@
     overflow: hidden;
   }
 
+  /* By morning the site's grounds are a little see-through. This card has a long list to read, so it stands on a
+     solid ground of the same colour: nothing of the page behind shows through it. */
+  .support.remembers-window {
+    background:
+      radial-gradient(120% 60% at 50% -12%, color-mix(in oklab, var(--dot) 20%, transparent), transparent 70%),
+      linear-gradient(var(--ground-2), var(--ground-2)),
+      var(--panel);
+  }
+
   .remembers-window .support-card {
     padding-bottom: 1rem;
   }
