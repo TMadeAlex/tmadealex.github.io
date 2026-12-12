@@ -31,6 +31,8 @@ import Cite, { Quote, Translation } from "@/components/Cite";
 import SessionChart from "@/components/schedule/SessionChart";
 import type { SessionWords } from "@/components/schedule/SessionChart";
 import DeskClock from "@/components/trading/DeskClock";
+import GraphicsChoice from "@/components/chrome/GraphicsChoice";
+import type { Graphics as GraphicsWords } from "@/data/site";
 import type { Session } from "@/data/schedule";
 import type { Figure, StreamName } from "@/data/trading";
 import type { Cited, Quote as QuoteData } from "@/data/sources";
@@ -126,6 +128,8 @@ interface ChairProps {
   links: Record<Lead, string>;
   close: string;
   locale: string;
+  /** The words of "How much it draws" (site.ts, graphics), for the choice that stays under the desk. */
+  graphics: GraphicsWords;
 }
 
 /** Whether an element is on the screen, or nearly, kept up to date. */
@@ -171,7 +175,7 @@ const clamp = (v: number, lo = -1, hi = 1) => Math.min(hi, Math.max(lo, v));
  * or with its arrow keys. Dragging across the four screens scrubs the replay.
  * Nothing is kept, and nothing is fetched from anywhere else.
  */
-export default function Chair({ words, desk, names, figures, risk, schedule, links, close, locale }: ChairProps) {
+export default function Chair({ words, desk, names, figures, risk, schedule, links, close, locale, graphics: graphicsWords }: ChairProps) {
   const still = useStill();
   const [open, setOpen] = useState<Kind | null>(null);
   const [pointed, setPointed] = useState<Kind | null>(null);
@@ -611,6 +615,16 @@ export default function Chair({ words, desk, names, figures, risk, schedule, lin
       <p className="sr-only" role="status">
         {offer ? words.slow.line : ""}
       </p>
+      {/*
+        * How much the site draws, always here under the desk: full, lighter or still. The offer above shows only
+        * while one build of the model is slow, and goes once a button is pressed or the model is built again (a
+        * new look, a new level, a drawing context the browser took back). So this stays, whatever the desk is
+        * doing, and it is the same choice as in the welcome and the menu. For a device that asks for less motion
+        * the drawing shows whatever is chosen, so "still" is marked.
+        */}
+      <div className="chair-graphics">
+        <GraphicsChoice words={graphicsWords} value={still ? "still" : graphics} variant="row" />
+      </div>
       <p className="chair-line" aria-hidden="true">
         {shown}
       </p>
