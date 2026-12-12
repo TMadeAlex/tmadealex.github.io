@@ -2,11 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { CodeIcon, GithubLogoIcon, MapTrifoldIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import { CodeIcon, CookieIcon, GithubLogoIcon, MapTrifoldIcon, ShieldCheckIcon } from "@phosphor-icons/react";
 import type { Session } from "@/data/schedule";
 import { occurrences } from "@/lib/sessions";
 import WelcomeAgain from "@/components/chrome/WelcomeAgain";
 import { openRisk } from "@/components/chrome/RiskWindow";
+import { openRemembers } from "@/components/chrome/Remembers";
 import { useLocale } from "@/i18n/client";
 
 interface StatusBarProps {
@@ -21,6 +22,8 @@ interface StatusBarProps {
   welcome: { label: string; short: string };
   /** The never-lost page: every door of the site on one page. */
   lost: { href: string; door: string; label: string };
+  /** What the cookie is called: it opens the card that shows what this site remembers. */
+  cookie: string;
 }
 
 const TICK = 30_000;
@@ -33,12 +36,13 @@ const serverNow = () => null;
 
 /**
  * The thin bar fixed at the foot of every page, like the status line of a
- * trading screen: the next scheduled session in the visitor's own time (or the
+ * trading screen: at its left end the cookie, which opens the card that shows
+ * what this site remembers; then the next scheduled session in the visitor's own time (or the
  * one scheduled now, and until when), the welcome, the risk line, the never-lost
  * page, his home on GitHub and this site's source there. It says what is
  * scheduled, never that a stream is live.
  */
-export default function StatusBar({ sessions, days, zone, posted, words, source, welcome, lost }: StatusBarProps) {
+export default function StatusBar({ sessions, days, zone, posted, words, source, welcome, lost, cookie }: StatusBarProps) {
   const now = useSyncExternalStore(subscribe, clientNow, serverNow);
   /* Days and times in the page's language: Spanish on /es/, the visitor's own otherwise. */
   const dateLocale = useLocale() === "es" ? "es" : undefined;
@@ -65,6 +69,10 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
 
   return (
     <aside className="status-bar" aria-label={words.label}>
+      {/* The cookie: a drawing with a bite missing. The site sets no cookies; this shows everything it keeps. */}
+      <button type="button" className="status-link status-cookie" onClick={openRemembers} aria-label={cookie} title={cookie} aria-haspopup="dialog">
+        <CookieIcon weight="duotone" aria-hidden="true" />
+      </button>
       <p className="status-session">
         <span className={current ? "status-dot status-dot-now" : "status-dot"} aria-hidden="true" />
         <span className="status-session-text">{line}</span>

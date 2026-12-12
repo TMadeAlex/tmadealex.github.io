@@ -15,6 +15,7 @@ import { gallery } from "./gallery";
 import { earlier } from "./earlier";
 import { friends } from "./friends";
 import { marks } from "./marks";
+import { remembers } from "./remembers";
 import { site as siteEs } from "./es/site";
 import { home as homeEs } from "./es/home";
 import { trading as tradingEs } from "./es/trading";
@@ -26,8 +27,9 @@ import { gallery as galleryEs } from "./es/gallery";
 import { earlier as earlierEs } from "./es/earlier";
 import { friends as friendsEs } from "./es/friends";
 import { marks as marksEs } from "./es/marks";
+import { remembers as remembersEs } from "./es/remembers";
 
-const en = { site, home, trading, photography, contact, support, schedule, gallery, earlier, friends, marks };
+const en = { site, home, trading, photography, contact, support, schedule, gallery, earlier, friends, marks, remembers };
 const es: typeof en = {
   site: siteEs,
   home: homeEs,
@@ -40,6 +42,7 @@ const es: typeof en = {
   earlier: earlierEs,
   friends: friendsEs,
   marks: marksEs,
+  remembers: remembersEs,
 };
 
 export type Content = typeof en;

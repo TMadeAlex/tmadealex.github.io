@@ -45,7 +45,7 @@ function EndNote({ locale }: { locale: Locale }) {
 
 /** The status bar fixed at the foot of the screen, in one language. */
 function Bar({ locale }: { locale: Locale }) {
-  const { site, schedule } = content(locale);
+  const { site, schedule, remembers } = content(locale);
   return (
     <StatusBar
       sessions={schedule.sessions}
@@ -56,6 +56,7 @@ function Bar({ locale }: { locale: Locale }) {
       source={site.source}
       welcome={{ label: site.arrival.again, short: site.arrival.againShort }}
       lost={{ href: localizeHref(locale, site.lost.href), door: site.lost.door, label: site.lost.doorLabel }}
+      cookie={remembers.label}
     />
   );
 }

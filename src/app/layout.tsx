@@ -10,6 +10,7 @@ import CursorCandles from "@/components/fx/CursorCandles";
 import ArrivalKit from "@/components/chrome/ArrivalKit";
 import RiskWindow from "@/components/chrome/RiskWindow";
 import type { RiskWords } from "@/components/chrome/RiskWindow";
+import RemembersWindow from "@/components/chrome/Remembers";
 import type { Locale } from "@/i18n/config";
 import { ByLocale, HtmlLang } from "@/i18n/client";
 import { content } from "@/data";
@@ -165,6 +166,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {site.ready ? <CursorCandles /> : null}
           {site.ready ? <ArrivalKit words={{ en: site.arrival, es: es.arrival }} graphics={{ en: site.graphics, es: es.graphics }} /> : null}
           {site.ready ? <RiskWindow words={{ en: riskWords("en"), es: riskWords("es") }} /> : null}
+          {site.ready ? <RemembersWindow words={{ en: content("en").remembers, es: content("es").remembers }} /> : null}
         </Providers>
       </body>
     </html>
