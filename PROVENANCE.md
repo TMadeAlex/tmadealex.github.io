@@ -68,6 +68,28 @@ repository (`logo/`). **None is chosen yet. The name is his, and they come down 
   siblings. No part of the badge itself is in these files.
 - **The PNGs** are drawn from the two SVGs by `scripts/make-share-cards.py`.
 
+## His name, three ways: the three drawings, each in a place of its own
+
+All three candidates are used, so that none has to be chosen between (11 December 2026). The six files below are the
+letters and the dot of each candidate with a clear ground, in place of the dark circle and the thin ring: white
+letters with the cyan dot (`#34d4d8`) for the night look, and deep teal letters (`#0c1719`) with the teal dot
+(`#249094`) for the morning look. They were copied on 11 December 2026, byte for byte, from his brand shelf, the
+`brand-assets` repository, folder `logo/clear/`, as that folder stood at commit `c9e948e` (8 December 2026, on the
+branch `alfred/a-clear-mark`). A helper drew them (Alfred · ClaudeCodeCLI · Anthropic [Opus-5.5]); how is told on
+that shelf's own `PROVENANCE.md`. **None is TMade Alex's choice yet. The name is his, and each comes down on his
+word.**
+
+| File in `public/marks/` | What it is | Where it shows |
+| --- | --- | --- |
+| `tmade-alex-one-line-clear-on-dark.svg`, `-on-light.svg` | candidate (a): "TMade Alex." on one line | the menu at the top of every page; the contact page |
+| `tmade-alex-two-lines-clear-on-dark.svg`, `-on-light.svg` | candidate (b): "TMade" over "Alex." | the contact page; and, from the same shelf, the top of his AstroLog |
+| `tmade-alex-ta-clear-on-dark.svg`, `-on-light.svg` | candidate (c): "TA." | the foot of every page; the contact page; the top right corner of the eight share pictures in `public/social/` |
+
+- **Shown as drawn.** Each file is a square with the letters in its middle. The site shows it through a window the
+  size of the letters (`src/styles/friends.css`), and the share pictures set the drawing's frame to its letters
+  (`scripts/make-share-cards.py`). No shape and no colour is changed, and nothing is stretched.
+- **The three together** are on the contact page, under *His name, three ways* (`src/data/marks.ts`).
+
 ## Not used
 
 - **His TRADERMADE art** (the wordmark, the Whop banner and avatar). The site draws on its colours and typefaces but

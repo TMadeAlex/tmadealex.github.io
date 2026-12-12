@@ -13,6 +13,8 @@ import { support } from "./support";
 import { schedule } from "./schedule";
 import { gallery } from "./gallery";
 import { earlier } from "./earlier";
+import { friends } from "./friends";
+import { marks } from "./marks";
 import { site as siteEs } from "./es/site";
 import { home as homeEs } from "./es/home";
 import { trading as tradingEs } from "./es/trading";
@@ -22,8 +24,10 @@ import { support as supportEs } from "./es/support";
 import { schedule as scheduleEs } from "./es/schedule";
 import { gallery as galleryEs } from "./es/gallery";
 import { earlier as earlierEs } from "./es/earlier";
+import { friends as friendsEs } from "./es/friends";
+import { marks as marksEs } from "./es/marks";
 
-const en = { site, home, trading, photography, contact, support, schedule, gallery, earlier };
+const en = { site, home, trading, photography, contact, support, schedule, gallery, earlier, friends, marks };
 const es: typeof en = {
   site: siteEs,
   home: homeEs,
@@ -34,6 +38,8 @@ const es: typeof en = {
   schedule: scheduleEs,
   gallery: galleryEs,
   earlier: earlierEs,
+  friends: friendsEs,
+  marks: marksEs,
 };
 
 export type Content = typeof en;

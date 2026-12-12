@@ -1,0 +1,437 @@
+/*
+ * The three drawings of his name (the marks), and the friends page.
+ *
+ * The marks are shown as they were drawn: a file with white letters for the night look and one with deep teal
+ * letters for the morning look (public/marks/). Each file is a square with the letters in its middle, so the
+ * square is shown through a window the size of the letters: nothing is stretched, cropped into or recoloured.
+ *
+ * The friends are tiles drawn the way his schedule draws a session: a lit box standing on a line, with a small
+ * monospace name over it. The row drifts slowly, as a tape would. For a device that asks for less motion, or a
+ * visitor who chose "still", the same tiles stand as a plain list: that is decided here, before the page is
+ * drawn, so nothing jumps.
+ */
+@layer components {
+  /* ---------------------------------------------------------------- the marks */
+
+  /*
+   * --mark-h is the height of the window, set where the mark is used. The four numbers of each drawing are
+   * measured from its file, in window heights: the window's width, the square's side, and how far the square
+   * is moved left and up so its letters fill the window (with a hair of clear ground round them).
+   */
+  .mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    overflow: hidden;
+    width: calc(var(--mark-h, 1em) * var(--mark-w));
+    height: var(--mark-h, 1em);
+  }
+
+  .mark img {
+    position: absolute;
+    top: calc(var(--mark-h, 1em) * var(--mark-y));
+    left: calc(var(--mark-h, 1em) * var(--mark-x));
+    width: calc(var(--mark-h, 1em) * var(--mark-s));
+    max-width: none;
+    height: calc(var(--mark-h, 1em) * var(--mark-s));
+  }
+
+  .mark-one-line {
+    --mark-w: 7.05091;
+    --mark-s: 7.78689;
+    --mark-x: -0.36793;
+    --mark-y: -3.39338;
+  }
+
+  .mark-two-lines {
+    --mark-w: 1.88331;
+    --mark-s: 2.06284;
+    --mark-x: -0.08977;
+    --mark-y: -0.53142;
+  }
+
+  .mark-ta {
+    --mark-w: 1.99845;
+    --mark-s: 2.18612;
+    --mark-x: -0.09384;
+    --mark-y: -0.59308;
+  }
+
+  /* White letters by night, deep teal letters by morning: the one that matches the look, never both. */
+  .mark .mark-on-light,
+  :root[data-theme="morning"] .mark .mark-on-dark {
+    display: none;
+  }
+
+  :root[data-theme="morning"] .mark .mark-on-light {
+    display: block;
+  }
+
+  /* At the top of every page: the one-line mark, the size the name was set in type (1.25rem Poppins SemiBold). */
+  .nav-brand-word .mark {
+    --mark-h: 1.038rem;
+    display: block;
+  }
+
+  /* At the foot of every page: his initials. */
+  .footer-mark {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-mark .mark {
+    --mark-h: 2.25rem;
+  }
+
+  /* On the contact page: the three together, each on its own small ground with one plain line. */
+  .marks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  .marks-item {
+    display: grid;
+    grid-template-rows: 7.5rem auto;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .marks-stage {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--glass-line);
+    background:
+      radial-gradient(18rem 9rem at 50% 0%, var(--glare), transparent 70%),
+      color-mix(in oklab, var(--ground) 62%, transparent);
+  }
+
+  .marks-stage .mark-one-line {
+    --mark-h: clamp(1.5rem, 2.6vw, 1.875rem);
+  }
+
+  .marks-stage .mark-two-lines {
+    --mark-h: 4.75rem;
+  }
+
+  .marks-stage .mark-ta {
+    --mark-h: 3.75rem;
+  }
+
+  .marks-words {
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .marks-name {
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .marks-where {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .marks-note {
+    margin-top: 1rem;
+    max-width: 46rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-faint);
+  }
+
+  /* ---------------------------------------------------------------- the friends page */
+
+  /* A shorter opening than the other pages', so the row is in sight on the first screen. */
+  .friends .page-title {
+    padding-block: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .friends .display {
+    font-size: clamp(2.75rem, 8.5vw, 5.75rem);
+  }
+
+  .friends-thanks {
+    margin-top: 0.875rem;
+    max-width: 40rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /*
+   * The row: as wide as the screen, with its two ends fading out. It is a strip that scrolls sideways, so a
+   * finger, a trackpad or the keyboard's own focus can move it too. Its bar is not drawn: the arrows under it
+   * do that work.
+   */
+  .friends-row {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(1rem, 5vw, 4rem);
+    scrollbar-width: none;
+    padding-block: 2.25rem 0;
+    mask-image: linear-gradient(to right, transparent 0, black clamp(1rem, 5vw, 4rem), black calc(100% - clamp(1rem, 5vw, 4rem)), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black clamp(1rem, 5vw, 4rem), black calc(100% - clamp(1rem, 5vw, 4rem)), transparent 100%);
+  }
+
+  .friends-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The line the tiles stand on, with the chart's faint levels behind them, as on the never-lost page. */
+  .friends-track {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    padding-inline: clamp(1rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line-strong);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(3.5rem - 1px),
+      color-mix(in oklab, var(--tone-tint) 5%, transparent) calc(3.5rem - 1px) 3.5rem
+    );
+  }
+
+  .friends-set {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .friend {
+    position: relative;
+    display: flex;
+    width: min(22rem, 78vw);
+    flex: none;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1rem 1rem 1.125rem;
+    border: 1px solid var(--dot);
+    border-radius: 3px;
+    background: var(--box-fill);
+    box-shadow: 0 0 24px -6px color-mix(in oklab, var(--tone-primary) 45%, transparent);
+  }
+
+  /* The name that person publishes under, over the box, as a session's name sits over its box on the schedule. */
+  .friend-as {
+    position: absolute;
+    bottom: calc(100% + 0.375rem);
+    left: -1px;
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+
+  /* A friend is a name set in type: no picture, no logo. */
+  .friend-name {
+    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .friend-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .friend-own blockquote {
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .friend-own .translation {
+    margin-top: 0.5rem;
+  }
+
+  .friend-beside-text {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .friend-read {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .friend .cite-plain {
+    text-decoration: none;
+  }
+
+  /* The link: the page that person publishes. It sits at the foot of the box, whatever the box holds. */
+  .friend-door {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ground) 55%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition:
+      border-color 160ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .friend-door svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--dot);
+  }
+
+  .friend-door:hover {
+    border-color: var(--dot);
+    box-shadow: var(--glow-dot);
+  }
+
+  /* Under the row: how it is ordered, and the three buttons that hold it or move it by one tile. */
+  .friends-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .friends-order {
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+
+  .friends-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .friends-button {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 160ms ease;
+  }
+
+  .friends-button svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--dot);
+  }
+
+  .friends-button:hover {
+    border-color: var(--dot);
+  }
+
+  /*
+   * Nothing moves by itself: the tiles stand as a plain list, the copies that let the row come round are not
+   * drawn, and neither are the buttons. Said twice, once for the device's own setting and once for the visitor's
+   * choice of "still" (data-graphics, set before the page is drawn).
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .friends-row {
+      overflow: visible;
+      padding-block: 0;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .friends-track {
+      display: block;
+      width: 100%;
+      max-width: 80rem;
+      margin-inline: auto;
+      border-bottom: 0;
+      background: none;
+    }
+
+    .friends-set {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      gap: 2.5rem 1rem;
+      padding-top: 2.25rem;
+    }
+
+    .friend {
+      width: auto;
+    }
+
+    .friends-copy,
+    .friends-buttons {
+      display: none;
+    }
+
+    .friend-door,
+    .friends-button {
+      transition: none;
+    }
+  }
+
+  :root[data-graphics="still"] .friends-row {
+    overflow: visible;
+    padding-block: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  :root[data-graphics="still"] .friends-track {
+    display: block;
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    border-bottom: 0;
+    background: none;
+  }
+
+  :root[data-graphics="still"] .friends-set {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 2.5rem 1rem;
+    padding-top: 2.25rem;
+  }
+
+  :root[data-graphics="still"] .friend {
+    width: auto;
+  }
+
+  :root[data-graphics="still"] .friends-copy,
+  :root[data-graphics="still"] .friends-buttons {
+    display: none;
+  }
+}

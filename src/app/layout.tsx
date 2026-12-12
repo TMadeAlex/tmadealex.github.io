@@ -52,7 +52,8 @@ export const metadata: Metadata = {
   /*
    * His mark, served from this site (public/; PROVENANCE.md says how it was drawn). In a browser tab, 16 to 32 px,
    * only the short "TA." can be read, so the tab gets that; from 180 px up, phones and apps get "TMade" over "Alex.".
-   * The PNGs are drawn from the two SVGs by scripts/make-share-cards.py.
+   * The PNGs are drawn from the two SVGs by scripts/make-share-cards.py. The three drawings of his name, and where
+   * each one sits (the menu, the foot, the cards a shared link shows), are in src/data/marks.ts.
    */
   icons: {
     icon: [

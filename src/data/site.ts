@@ -10,6 +10,8 @@
  *   photography.ts  the photography page
  *   gallery.ts      the pictures on the photography page (empty on main)
  *   contact.ts      the contact page: links only
+ *   marks.ts        his name, three ways: the three drawings of it, and where each sits
+ *   friends.ts      the friends page: the people he stands beside, each on a page of their own
  *   sources.ts      where every figure and quotation was read
  */
 
@@ -404,8 +406,8 @@ export const site: Site = {
   },
 
   /*
-   * The never-lost page. It lists every door of this site: the four pages, his own pages
-   * elsewhere, his home on GitHub, and the three windows that open from any page. It lives at
+   * The never-lost page. It lists every door of this site: the four pages and the friends page
+   * (its words are in friends.ts), his own pages elsewhere, his home on GitHub, and the three windows that open from any page. It lives at
    * /lost/ ("Lost?" in the menu, the phone menu, the status bar and the end note), and a wrong
    * address shows it too, under the words of notFound above. The lines about his pages say only
    * what those pages hold; nothing here is his words.
