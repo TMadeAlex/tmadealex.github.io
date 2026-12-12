@@ -1,15 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { FocusEvent, MouseEvent, PointerEvent } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, HandHeartIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import DeskPanel from "@/components/desk/DeskPanel";
 import { Translation } from "@/components/Cite";
 import type { Friend, Friends, Read } from "@/data/friends";
 import { useStill } from "@/lib/use-media";
 
-/** How fast the row drifts, in pixels a second. Slow enough to read a tile as it passes. */
-const SPEED = 26;
+/** How fast the row drifts, in pixels a second: slow enough to read a tile as it passes, and slower on a phone. */
+const SPEED = 20;
+const SPEED_NARROW = 13;
+/** How long the row waits, in thousandths of a second: as the page opens, after a mouse leaves it, after a finger lifts. */
+const WAIT = { open: 2600, mouse: 900, touch: 4500 };
 
 interface FriendsRowProps {
   people: Friend[];
@@ -77,7 +80,8 @@ function Tile({ person, words }: { person: Friend; words: Friends["row"] }) {
 /**
  * The friends, as tiles in a row that drifts slowly from right to left, the way a tape of the day's sessions
  * would. It holds still under the pointer, while the keyboard is inside it, while the card below is open, and
- * when "Hold the row still" is pressed. Every tile is reached with Tab, and the row brings it into sight.
+ * when "Hold the row still" is pressed. Every tile is reached with Tab, and the row brings the whole tile into
+ * sight. It opens with its first tile in place and sets off after a moment.
  *
  * Nothing drifts for a device that asks for less motion, or for a visitor who chose "still": the tiles then
  * stand as a plain list, and the buttons are not shown (src/styles/friends.css decides that before the page
@@ -96,6 +100,7 @@ export default function FriendsRow({ people, words, leave }: FriendsRowProps) {
   const fromRef = useRef<HTMLElement | null>(null);
   /* Why the row is holding still just now: the pointer, the keyboard, the card, or a press of an arrow. */
   const pause = useRef({ pointer: false, focus: false, until: 0 });
+  const opened = useRef(false);
   const moving = !still && !held;
 
   /* The width of the list and the gap after it: the distance after which the row has come round. */
@@ -125,6 +130,11 @@ export default function FriendsRow({ people, words, leave }: FriendsRowProps) {
     let frame = 0;
     let last = performance.now();
     let carry = 0;
+    /* The row opens with its first tile in place, and sets off after a moment. */
+    if (!opened.current) {
+      opened.current = true;
+      pause.current.until = last + WAIT.open;
+    }
     const step = (now: number) => {
       const passed = Math.min(now - last, 64);
       last = now;
@@ -132,7 +142,7 @@ export default function FriendsRow({ people, words, leave }: FriendsRowProps) {
       if (!p.pointer && !p.focus && now > p.until && !document.hidden) {
         const one = span();
         if (one > 0) {
-          carry += (SPEED * passed) / 1000;
+          carry += ((row.clientWidth < 640 ? SPEED_NARROW : SPEED) * passed) / 1000;
           const whole = Math.floor(carry);
           if (whole >= 1) {
             carry -= whole;
@@ -170,6 +180,29 @@ export default function FriendsRow({ people, words, leave }: FriendsRowProps) {
     setAway({ href: link.href, where: link.dataset.where ?? link.href });
   };
 
+  /*
+   * The keyboard has come to a tile: the row holds still, and brings the whole tile into sight. A link that was
+   * only clicked with a mouse does not hold the row afterwards: the pointer already does that while it is there.
+   */
+  const onFocus = (event: FocusEvent<HTMLDivElement>) => {
+    const row = rowRef.current;
+    const tile = (event.target as HTMLElement).closest<HTMLElement>(".friend");
+    if (!(event.target as HTMLElement).matches(":focus-visible")) return;
+    pause.current.focus = true;
+    if (!row || !tile) return;
+    const edge = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0;
+    const box = row.getBoundingClientRect();
+    const at = tile.getBoundingClientRect();
+    if (at.left < box.left + edge) row.scrollLeft -= box.left + edge - at.left;
+    else if (at.right > box.right - edge) row.scrollLeft += at.right - (box.right - edge);
+  };
+
+  /* The pointer has left: a mouse lets the row go on soon, a finger gives time to read what it stopped on. */
+  const onPointerLeave = (event: PointerEvent<HTMLDivElement>) => {
+    pause.current.pointer = false;
+    pause.current.until = Math.max(pause.current.until, performance.now() + (event.pointerType === "mouse" ? WAIT.mouse : WAIT.touch));
+  };
+
   const onClosed = () => {
     setAway(null);
     pause.current.until = performance.now() + 1200;
@@ -187,12 +220,8 @@ export default function FriendsRow({ people, words, leave }: FriendsRowProps) {
         onPointerEnter={() => {
           pause.current.pointer = true;
         }}
-        onPointerLeave={() => {
-          pause.current.pointer = false;
-        }}
-        onFocus={() => {
-          pause.current.focus = true;
-        }}
+        onPointerLeave={onPointerLeave}
+        onFocus={onFocus}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node)) pause.current.focus = false;
         }}

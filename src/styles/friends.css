@@ -144,7 +144,7 @@
     max-width: 46rem;
     font-size: 0.8125rem;
     line-height: 1.6;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   /* ---------------------------------------------------------------- the friends page */
@@ -155,11 +155,11 @@
   }
 
   .friends .display {
-    font-size: clamp(2.75rem, 8.5vw, 5.75rem);
+    font-size: clamp(2.75rem, 7.5vw, 5rem);
   }
 
   .friends-thanks {
-    margin-top: 0.875rem;
+    margin: 0.875rem auto 0;
     max-width: 40rem;
     font-size: 0.9375rem;
     line-height: 1.55;
@@ -245,7 +245,7 @@
     font-size: 0.6875rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .friend-own blockquote {
@@ -322,7 +322,7 @@
     font-family: var(--font-mono);
     font-size: 0.71875rem;
     letter-spacing: 0.04em;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .friends-buttons {
@@ -360,6 +360,17 @@
   }
 
   /*
+   * The card on the way out is the desk's own (DeskPanel). By morning the site's ground is a little see-through,
+   * and on this page there are words right behind the card, so here the card stands on a solid ground of the
+   * same colour: nothing shows through it.
+   */
+  .friends .chair-panel .chair-card {
+    background:
+      linear-gradient(var(--ground), var(--ground)),
+      var(--panel);
+  }
+
+  /*
    * Nothing moves by itself: the tiles stand as a plain list, the copies that let the row come round are not
    * drawn, and neither are the buttons. Said twice, once for the device's own setting and once for the visitor's
    * choice of "still" (data-graphics, set before the page is drawn).
@@ -383,7 +394,7 @@
 
     .friends-set {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
       gap: 2.5rem 1rem;
       padding-top: 2.25rem;
     }
@@ -421,7 +432,7 @@
 
   :root[data-graphics="still"] .friends-set {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: 2.5rem 1rem;
     padding-top: 2.25rem;
   }

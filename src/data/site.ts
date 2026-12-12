@@ -444,7 +444,7 @@ export const site: Site = {
   /* The foot of every page. */
   footer: {
     lines: [
-      "Every figure and quotation here is TMade Alex's own, from his public pages, read on 23 November 2026, and links to where it was read. Quotations from videos are as YouTube's automatic captions print them.",
+      "Every figure and quotation here is TMade Alex's own, from his public pages, read on 23 November 2026, and links to where it was read. Quotations from videos are as YouTube's automatic captions print them. On the friends page, each line in quotation marks is that person's own, from their own page, with the day it was read.",
       "Nothing on this site is financial advice. Trading futures involves substantial risk of loss.",
       "No cookies, no forms, no tracking. Pictures come from this site, from his own photography site and, for the four video cards, from YouTube; those two see a visit, as any picture server does. The look you choose, and how much the site draws, are remembered by your own browser only. Search engines are asked not to list it.",
     ],
