@@ -903,12 +903,12 @@
   }
 
   /*
-   * The time of day takes the room that is left, and gives way first: its words end in an ellipsis before any
-   * link is squeezed. On a phone it says the same thing shorter ("NY AM, Mon 09:00 ET").
+   * The time of day takes the room that is left. Where its long form would not fit, it says the same thing shorter
+   * ("NY AM, Mon 09:00 ET"), and that short form always has room for all of itself: the links slide beside it.
    */
   .status-session {
     display: flex;
-    min-width: 5.5rem;
+    min-width: 9.75rem;
     flex: 1 1 8rem;
     align-items: center;
     gap: 0.5rem;
@@ -924,14 +924,21 @@
     display: none;
   }
 
+  /* Wherever the long form would not fit, it steps out of sight (still measured) and the short form shows. */
+  .status-session-tight .status-session-long {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .status-session-tight .status-session-brief {
+    display: inline;
+  }
+
   /* On a phone the short form keeps room for all of itself ("NY AM, Mon 09:00 ET"); the links slide beside it. */
   @media (max-width: 39.99rem) {
     .status-bar {
       gap: 0.25rem 0.75rem;
-    }
-
-    .status-session {
-      min-width: 8.75rem;
     }
 
     .status-links {

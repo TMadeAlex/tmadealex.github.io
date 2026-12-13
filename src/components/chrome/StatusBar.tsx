@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   CaretLeftIcon,
@@ -80,7 +80,10 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
   /* Days and times in the page's language: Spanish on /es/, English otherwise. Always in his time zone. */
   const dateLocale = useLocale() === "es" ? "es" : "en-GB";
   const linksRef = useRef<HTMLDivElement>(null);
+  const sessionRef = useRef<HTMLParagraphElement>(null);
   const [overflow, setOverflow] = useState<"none" | "more" | "back">("none");
+  /* True when the long form of the time would not fit beside the links: the short form shows instead, whole. */
+  const [tight, setTight] = useState(false);
 
   useEffect(() => {
     const box = linksRef.current;
@@ -122,6 +125,17 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
     }
   }
 
+  useLayoutEffect(() => {
+    const p = sessionRef.current;
+    const long = p?.querySelector<HTMLElement>(".status-session-long");
+    if (!p || !long) return;
+    const measure = () => setTight(long.scrollWidth > p.clientWidth - 14);
+    measure();
+    const sized = new ResizeObserver(measure);
+    sized.observe(p);
+    return () => sized.disconnect();
+  }, [line]);
+
   const slide = () => {
     const box = linksRef.current;
     if (!box) return;
@@ -134,7 +148,7 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
       <button type="button" className="status-link status-cookie" onClick={openRemembers} aria-label={cookie} title={cookie} aria-haspopup="dialog">
         <CookieIcon weight="duotone" aria-hidden="true" />
       </button>
-      <p className="status-session" title={line}>
+      <p ref={sessionRef} className={tight ? "status-session status-session-tight" : "status-session"} title={line}>
         <span className={current ? "status-dot status-dot-now" : "status-dot"} aria-hidden="true" />
         <span className="status-session-text status-session-long">{line}</span>
         <span className="status-session-text status-session-brief" aria-hidden="true">
