@@ -2,7 +2,7 @@
 
 import type { Cited, Quote as QuoteData } from "@/data/sources";
 import { readOn, readWord, sources } from "@/data/sources";
-import { labels as labelsEs, readOn as readOnEs, readWord as readWordEs, translationLabel } from "@/data/es/sources";
+import { labels as labelsEs, readOn as readOnEs, readOnFor as readOnForEs, readWord as readWordEs, translationLabel } from "@/data/es/sources";
 import { citeHref, timecode } from "@/lib/cite";
 import { useLocale } from "@/i18n/client";
 
@@ -10,7 +10,8 @@ import { useLocale } from "@/i18n/client";
 function useLabel({ source, at }: Cited, dated: boolean) {
   const es = useLocale() === "es";
   const label = es ? labelsEs[source] : sources[source].label;
-  const when = dated ? `, ${es ? readWordEs : readWord} ${es ? readOnEs : readOn}` : "";
+  const day = es ? (readOnForEs[source] ?? readOnEs) : (sources[source] as { readOn?: string }).readOn ?? readOn;
+  const when = dated ? `, ${es ? readWordEs : readWord} ${day}` : "";
   return `${label}${at !== undefined ? `, ${timecode(at)}` : ""}${when}`;
 }
 

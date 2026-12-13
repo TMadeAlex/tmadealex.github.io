@@ -4,7 +4,7 @@ import { schedule as en } from "../schedule";
 
 export const schedule: typeof en = {
   ...en,
-  posted: { ...en.posted, translation: "Trading en vivo de lunes a viernes: NY AM de 9:30 a 11:30 a. m. + Asia de 8 a 10 p. m. EST" },
+  posted: { ...en.posted, translation: "Trading en vivo de lunes a viernes: NY AM de 9 a 11:30 a. m. + Asia de 8 a 10 p. m. EST" },
   words: {
     heading: "Cuándo opera en vivo",
     weekdays: "De lunes a viernes",

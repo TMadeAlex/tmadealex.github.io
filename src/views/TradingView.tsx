@@ -253,6 +253,11 @@ export default function TradingView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <p className="tools-renamed">
+          {trading.tools.renamed.text}{" "}
+          <span lang="en">“{trading.tools.renamed.quote}”</span>
+        </p>
+        <Translation text={trading.tools.renamed.translation} />
         <p className="tools-risk">
           {trading.tools.risk}{" "}
           <a href="#risk" className="text-link">

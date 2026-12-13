@@ -18,8 +18,8 @@ const words: Record<string, Partial<SupportWay> & { translation?: string; action
   },
   code: {
     place: "Su código",
-    title: "Ofertas de prop firms",
-    text: "De las descripciones de sus streams.",
+    title: "Las ofertas que él publica",
+    text: "Prop firms y otras ofertas, tal como él las nombra en sus propias páginas. Las descripciones de sus streams dicen:",
     translation: "Ofertas de prop firms: usa el código TMADE",
   },
 };

@@ -5,6 +5,11 @@ import type { SourceId } from "../sources";
 export const readOn = "23 de noviembre de 2026";
 export const readWord = "leído el";
 
+/** Las páginas leídas de nuevo después de ese día, con su propio día (como `readOn` en sources.ts). */
+export const readOnFor: Partial<Record<SourceId, string>> = {
+  xBio: "12 de diciembre de 2026",
+};
+
 /** The small label over a translation, on the Spanish pages. */
 export const translationLabel = "Traducción";
 

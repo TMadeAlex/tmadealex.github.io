@@ -69,7 +69,7 @@ export const trading = {
     /* The boot lines that type in above the desk while it rises into place. "Pull up" is his. */
     approach: {
       title: "Pulling up to the desk",
-      lines: ["NQ + ES", "NY AM 9:30–11:30 ET · Asia 8–10pm ET", "Charts, names, figures"],
+      lines: ["NQ + ES", "NY AM 9–11:30 ET · Asia 8–10pm ET", "Charts, names, figures"],
       ready: "Ready",
     },
     /* The red pill and the blue pill: how the made-up chart and the rain of numbers are coloured. */
@@ -266,38 +266,40 @@ export const trading = {
   },
 
   /*
-   * Two free Chrome extensions made in his community. Not his: each listing names
-   * its maker, @DroobyTrades from TraderMade. Every word in quotation marks is the
-   * listing's own, read on its Chrome Web Store page on 3 December 2026. No
-   * discount code is repeated here, and no picture from the store is shown.
+   * A free Chrome extension made in his community: Relay. Not his: its listing names its maker, @DroobyTrades from
+   * TraderMade. Every word in quotation marks, and the maker's and the "not official" lines, are the listing's own,
+   * read on its Chrome Web Store page on 12 December 2026. No discount code is repeated here, and no picture from
+   * the store is shown.
+   *
+   * Until 12 December 2026 this section showed two extensions by the same maker, "TMADE x My Funded Perps Hub and
+   * Copy Trader" and "TMADE Vest Account Hub and Copy Trader" (both read 3 December 2026). They are one tool now,
+   * named Relay: the Vest hub's listing is Relay's, and the My Funded Perps hub's listing says "TMADE x My Funded
+   * Perps Hub is now RELAY" (Christopher, 12 December 2026: "Relay is the new name of the combined extensions").
    */
   tools: {
-    title: "Two free tools",
-    text: "Chrome extensions from TraderMade, free, as each listing says. This site only points to them.",
-    warning:
-      "Both copy real orders between trading accounts and handle the sign-in details of those accounts. Read each listing in full before you install anything.",
+    title: "A free tool",
+    text: "A Chrome extension from TraderMade, free, as its listing says. This site only points to it.",
+    warning: "It copies real orders between trading accounts. Read its listing in full before you install anything.",
     kind: "Free Chrome extension",
     list: [
       {
-        id: "my-funded-perps",
-        name: "TMADE x My Funded Perps Hub and Copy Trader",
-        line: "Copy groups, P&L, locks, break-even + max loss lines, chart TP/SL tools, TMADE indicators.",
-        maker: "Made by @DroobyTrades from TraderMade.",
-        official: "Not an official MyFundedPerps product.",
-        href: "https://chromewebstore.google.com/detail/tmade-x-my-funded-perps-h/apmnlkkjfeebdcecohniolchkbeokogg",
-      },
-      {
-        id: "vest",
-        name: "TMADE Vest Account Hub and Copy Trader",
-        line: "Copy trades across your Vest accounts in groups, track P&L, request payouts.",
-        maker: "Made by @DroobyTrades from TraderMade.",
-        official: "Community-built, not an official Vest product.",
+        id: "relay",
+        name: "RELAY",
+        line: "Copy every trade across your Vest and MyFundedPerps accounts. One trade, every account.",
+        maker: "It is an independent tool made by @DroobyTrades from TraderMade.",
+        official: "It is not an official product of Vest or MyFundedPerps and is not affiliated with either firm.",
         href: "https://chromewebstore.google.com/detail/tmade-vest-account-hub-an/aamppkmjapgidepnpcllndndndcapmic",
       },
     ] as { id: string; name: string; line: string; translation?: string; maker: string; official: string; href: string }[],
+    /* Said under the tool: where the two older names went. The words in quotation marks are the older listing's own. */
+    renamed: {
+      text: "Relay is the new name of the two TMADE hubs this page showed before. The older listing says so itself:",
+      quote: "TMADE x My Funded Perps Hub is now RELAY",
+      translation: undefined as string | undefined,
+    },
     link: "Its listing on the Chrome Web Store",
     /* Said under each one: everything above it is the listing's own word. */
-    read: "As its listing says, read 3 December 2026",
+    read: "As its listing says, read 12 December 2026",
     risk: "Nothing on this site is financial advice. Trading futures involves substantial risk of loss.",
     riskLink: "The risk note",
   },

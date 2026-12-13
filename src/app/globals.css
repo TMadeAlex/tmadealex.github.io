@@ -1006,6 +1006,15 @@
     color: var(--ink-soft);
   }
 
+  /* Where the two older names went: Relay is what they are called now. */
+  .tools-renamed {
+    margin-top: 1.75rem;
+    max-width: 44rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
   @media (min-width: 44rem) {
     .tools {
       grid-template-columns: 1fr 1fr;

@@ -14,6 +14,8 @@ export interface Source {
   label: string;
   /** His own page. */
   href: string;
+  /** The day this page was read, when it was read again after the day below. */
+  readOn?: string;
 }
 
 /** The day these pages were read. Change it when a page is read again (and in es/sources.ts). */
@@ -23,7 +25,8 @@ export const readOn = "23 November 2026";
 export const readWord = "read";
 
 export const sources = {
-  xBio: { label: "His X bio", href: "https://x.com/tmadealex" },
+  /* Read again on 12 December 2026: the New York AM Session now starts at 9, and the payouts line is unchanged. */
+  xBio: { label: "His X bio", href: "https://x.com/tmadealex", readOn: "12 December 2026" },
   instagramBio: { label: "His Instagram bio", href: "https://www.instagram.com/tmadealex/" },
   youtube: { label: "His YouTube channel", href: "https://www.youtube.com/@TMadeAlex" },
   streamDescriptions: {
