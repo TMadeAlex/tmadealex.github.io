@@ -6,9 +6,11 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
+  GameControllerIcon,
   GlobeHemisphereWestIcon,
   HandHeartIcon,
   InstagramLogoIcon,
+  LinktreeLogoIcon,
   MegaphoneIcon,
   PauseIcon,
   PlayCircleIcon,
@@ -34,6 +36,8 @@ const placeIcons: Record<Place, Icon> = {
   x: XLogoIcon,
   youtube: YoutubeLogoIcon,
   video: PlayCircleIcon,
+  game: GameControllerIcon,
+  links: LinktreeLogoIcon,
   web: GlobeHemisphereWestIcon,
 };
 
@@ -41,7 +45,7 @@ interface FriendsRowProps {
   people: Friend[];
   words: Friends["row"];
   leave: Friends["leave"];
-  shout: Friends["shout"];
+  shouts: Friends["shouts"];
   /** "Jump to the bottom" and "Back to the top", for the button inside a card that scrolls. */
   jump: { bottom: string; top: string };
 }
@@ -55,12 +59,27 @@ function ReadLink({ source, read }: { source: Read; read: string }) {
   );
 }
 
-/** What a tile shows: the name in type, a small picture for each kind of page the card holds, and the cue. */
+/**
+ * A handle, with its @ drawn in an element of its own straight before the name. The two sit side by side with no
+ * space, so the page (and a screen reader) reads them as one handle, while no file holds an @ followed by a dotted
+ * name.
+ */
+function Handle({ name }: { name: string }) {
+  return (
+    <>
+      <span className="friend-at">@</span>
+      {name}
+    </>
+  );
+}
+
+/** What a tile shows: the name in type, the card's first line as a tease, a small picture for each kind of page, and the cue. */
 function TileFace({ person, more }: { person: Friend; more: string }) {
   const places = Array.from(new Set(person.links.map((link) => link.place)));
   return (
     <>
       <span className="friend-name">{person.name}</span>
+      <span className="friend-tease">{person.line}</span>
       <span className="friend-places" aria-hidden="true">
         {places.map((place) => {
           const PlaceIcon = placeIcons[place];
@@ -83,7 +102,9 @@ function TileFace({ person, more }: { person: Friend; more: string }) {
 function Tile({ person, more, copy }: { person: Friend; more: string; copy: boolean }) {
   return (
     <li className="friend">
-      {person.as ? <span className="friend-as">{person.as}</span> : null}
+      <span className="friend-as">
+        <Handle name={person.as} />
+      </span>
       {copy ? (
         <div className="friend-tile" data-friend={person.id}>
           <TileFace person={person} more={more} />
@@ -186,7 +207,7 @@ function FriendCard({ person, words, jump }: { person: Friend; words: Friends["r
  * website first opens the card the desk uses for its objects that lead away (DeskPanel): where the link leads,
  * then Go, a real link, and Stay.
  */
-export default function FriendsRow({ people, words, leave, shout, jump }: FriendsRowProps) {
+export default function FriendsRow({ people, words, leave, shouts, jump }: FriendsRowProps) {
   const still = useStill();
   const [held, setHeld] = useState(false);
   const [card, setCard] = useState<string | null>(null);
@@ -313,8 +334,18 @@ export default function FriendsRow({ people, words, leave, shout, jump }: Friend
     setCard(id);
   };
 
-  /* Any link on a card or in the shout-out leads away: the way-out card comes first, and says where. */
+  /*
+   * Any link on a card or in a shout-out leads away: the way-out card comes first, and says where. A shout-out's
+   * "With …" button opens that friend's card instead, growing out of the button.
+   */
   const onLeave = (event: MouseEvent<HTMLElement>) => {
+    const friend = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-friend]");
+    if (friend) {
+      tileRef.current = friend;
+      pause.current.card = true;
+      setCard(friend.dataset.friend ?? null);
+      return;
+    }
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href]");
     if (!link) return;
     event.preventDefault();
@@ -394,8 +425,8 @@ export default function FriendsRow({ people, words, leave, shout, jump }: Friend
         <div className="friends-track">{still ? set(false, "set") : [set(true, "before"), set(false, "set"), set(true, "after")]}</div>
       </div>
 
+      {/* Under the row, in the middle: the three buttons, and under them, quietly, how the row is ordered. */}
       <div className="frame friends-foot">
-        <p className="friends-order">{words.order}</p>
         <div className="friends-buttons">
           <button type="button" className="friends-button" aria-label={words.earlier} title={words.earlier} onClick={() => nudge(-1)}>
             <ArrowLeftIcon weight="bold" aria-hidden="true" />
@@ -408,38 +439,48 @@ export default function FriendsRow({ people, words, leave, shout, jump }: Friend
             <ArrowRightIcon weight="bold" aria-hidden="true" />
           </button>
         </div>
+        <p className="friends-order">{words.order}</p>
       </div>
 
-      {/* The shout-out: one line, in the partner's own words, with the risk note beside it. */}
-      <section className="frame friends-shout" aria-labelledby="friends-shout-name" onClick={onLeave}>
-        <div className="friends-shout-box">
-          <p className="friend-label">
-            <MegaphoneIcon weight="duotone" aria-hidden="true" />
-            {shout.kicker}
-          </p>
-          <h2 id="friends-shout-name" className="friends-shout-name">
-            {shout.name}
-          </h2>
-          <p className="friends-shout-line">{shout.line}</p>
-          <blockquote lang="en" className="friends-shout-quote">
-            <p>
-              <span aria-hidden="true">“</span>
-              {shout.quote}
-              <span aria-hidden="true">”</span>
+      {/* The two shout-outs, side by side: each in its own words, with the friend it goes with and the risk note. */}
+      <section className="frame friends-shouts" aria-label={shouts.map((one) => one.name).join(", ")} onClick={onLeave}>
+        {shouts.map((one) => (
+          <div key={one.id} className="friends-shout-box" aria-labelledby={`friends-shout-${one.id}`} role="group">
+            <p className="friend-label">
+              <MegaphoneIcon weight="duotone" aria-hidden="true" />
+              {one.kicker}
             </p>
-          </blockquote>
-          <Translation text={shout.translation} />
-          <p className="friend-read">
-            <span className="cite cite-plain">
-              {shout.source.label}, {words.read} {shout.source.readOn}
-            </span>
-          </p>
-          <a href={shout.source.href} rel="noopener noreferrer" className="friend-door" data-where={shout.where}>
-            <span>{shout.open}</span>
-            <ArrowUpRightIcon weight="bold" aria-hidden="true" />
-          </a>
-          <p className="friends-shout-note">{shout.note}</p>
-        </div>
+            <h2 id={`friends-shout-${one.id}`} className="friends-shout-name">
+              {one.name}
+            </h2>
+            <p className="friends-shout-line">{one.line}</p>
+            <blockquote lang="en" className="friends-shout-quote">
+              <p>
+                <span aria-hidden="true">“</span>
+                {one.quote}
+                <span aria-hidden="true">”</span>
+              </p>
+            </blockquote>
+            <Translation text={one.translation} />
+            <p className="friend-read">
+              <span className="cite cite-plain">
+                {one.source.label}, {words.read} {one.source.readOn}
+              </span>
+            </p>
+            <div className="friends-shout-doors">
+              <a href={one.source.href} rel="noopener noreferrer" className="friend-door" data-where={one.where}>
+                <span>{one.open}</span>
+                <ArrowUpRightIcon weight="bold" aria-hidden="true" />
+              </a>
+              <button type="button" className="friend-door friend-door-with" data-friend={one.with.friend} aria-haspopup="dialog">
+                <HandHeartIcon weight="duotone" aria-hidden="true" />
+                <span>{one.with.label}</span>
+              </button>
+            </div>
+            {one.with.note ? <p className="friends-shout-note">{one.with.note}</p> : null}
+            <p className="friends-shout-note">{one.note}</p>
+          </div>
+        ))}
       </section>
 
       {/* The card a tile opens. */}
@@ -449,7 +490,7 @@ export default function FriendsRow({ people, words, leave, shout, jump }: Friend
         variant="card"
         title={person?.name ?? ""}
         line={person?.line ?? ""}
-        sub={person?.as}
+        sub={person ? <Handle name={person.as} /> : undefined}
         icon={HandHeartIcon}
         leave={null}
         words={{ close: leave.close, back: leave.back, leave }}

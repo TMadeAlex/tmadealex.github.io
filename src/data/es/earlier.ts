@@ -49,6 +49,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "8 de diciembre de 2026",
     line: "Una luz fría sube por la pared del estudio bajo cada foto, y nada cuelga delante del arte.",
   },
+  "more-doors-for-every-friend": {
+    name: "Más puertas para cada amigo",
+    day: "12 de diciembre de 2026",
+    line: "La tarjeta de cada amigo abre más de sus propias páginas, cada recuadro tiene un nombre de usuario y una línea que invita, y dos saludos están lado a lado.",
+  },
   "friends-you-can-open": {
     name: "Amigos que se pueden abrir",
     day: "12 de diciembre de 2026",

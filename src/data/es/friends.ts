@@ -14,9 +14,7 @@ const today = "12 de diciembre de 2026";
 
 const collaborations = "Su canal de YouTube, en Collaborations";
 
-/* Para los cuatro nombrados por palabra del miembro que hizo este sitio. */
-/* "Amistad" y "su nombre": sin género, porque nadie lo ha dicho. */
-const onTheWord = "Una de las amistades de TMade Alex, con su nombre aquí por palabra del miembro de su comunidad que hizo este sitio.";
+/* Para los cuatro nombrados por palabra del miembro que hizo este sitio. "Su nombre": sin género, porque nadie lo ha dicho. */
 const word =
   "Su nombre está aquí por palabra del miembro de su comunidad que hizo este sitio, dada el 12 de diciembre de 2026. Para esta página aún no se ha leído una página pública que muestre a los dos juntos.";
 
@@ -29,9 +27,16 @@ const words: Record<
   { line: string; links: { label?: string; where: string }[]; translation?: string; why: string; whyLabel?: string; ownLabel?: string }
 > = {
   "clay-hodges": {
-    line: onTheWord,
-    links: [{ where: "Clay Hodges en Instagram." }],
+    line: "Fundador de Top One Trader y de Top One Futures.",
+    links: [
+      { where: "Clay Hodges en Instagram." },
+      { where: "Clay Hodges en X." },
+      { label: "Clay Hodges en YouTube", where: "el canal de Clay Hodges, en YouTube." },
+      { where: "Top One Futures, en toponefutures.com." },
+    ],
+    translation: "Fundador de Top One Trader / Futures",
     why: word,
+    ownLabel: "Clay Hodges en X",
   },
   drooby: {
     line: "Hace Relay, una herramienta independiente de TraderMade, y muestra cómo funciona en YouTube.",
@@ -39,43 +44,60 @@ const words: Record<
       { label: "Drooby en YouTube", where: "el canal de Drooby, en YouTube." },
       { label: "El tutorial de Relay", where: "el video de Drooby «Relay: Copy Trade Vest & MyFundedPerps From One Place (Full Demo)», en YouTube." },
       { where: "Relay, la herramienta que hace Drooby, en relayperps.app." },
+      { where: "Drooby's World, en droobysworld.com/play/TMADE." },
     ],
     translation: "Relay copia cada operación en tus cuentas de Vest y MyFundedPerps, en el momento en que la haces.",
     why: "Esa página dice que Relay es «an independent tool by TraderMade» (una herramienta independiente de TraderMade) y que está «Made by @droobytrades» (hecha por @droobytrades). TraderMade es la comunidad de TMade Alex.",
   },
   erkan: {
     line: "Publica como Market Athlete, con una casa en la web en marketathlete.github.io.",
-    links: [{ where: "la casa de Erkan, que publica como Market Athlete, en marketathlete.github.io." }, { where: "Erkan, Market Athlete, en X." }],
+    links: [
+      { where: "la casa de Erkan, que publica como Market Athlete, en marketathlete.github.io." },
+      { where: "Erkan, Market Athlete, en Instagram." },
+      { where: "Erkan, Market Athlete, en X." },
+      { label: "Market Athlete en YouTube", where: "el canal de Erkan, Market Athlete, en YouTube." },
+    ],
     translation: "Market Athlete une los mercados financieros y el fitness, e impulsa el éxito a través de la disciplina y el crecimiento.",
     why: "La bio de Erkan en X dice «Streamer @ TraderMade». TraderMade es la comunidad de TMade Alex.",
     whyLabel: "Erkan en X",
   },
   ike: {
-    line: onTheWord,
-    links: [{ where: "Ike en Instagram." }],
+    line: "Encuentra a Ike en Instagram, X, YouTube y Linktree.",
+    links: [
+      { where: "Ike en Instagram." },
+      { where: "Ike en X." },
+      { label: "Ike en YouTube", where: "el canal de Ike, en YouTube." },
+      { where: "la página de enlaces de Ike, en Linktree." },
+    ],
     why: word,
   },
   "luna-trades": {
     line: "Hace videos en YouTube, y aparece entre quienes colaboraron en un video del canal de TMade Alex.",
-    links: [{ where: "LunaTrades en Instagram." }, { label: "LunaTrades en YouTube", where: "el canal de LunaTrades, en YouTube." }],
+    links: [{ where: "LunaTrades en Instagram." }, { where: "LunaTrades en X." }, { label: "LunaTrades en YouTube", where: "el canal de LunaTrades, en YouTube." }],
     translation: "Dedicado a documentar mi camino hasta ser rentable como day trader.",
     why: "El canal de TMade Alex muestra un video hecho con otras personas, «Are Prop Firms Getting Better—or Just More Expensive?», y nombra a Luna Trades entre quienes colaboraron.",
     whyLabel: collaborations,
     ownLabel: "LunaTrades en YouTube",
   },
   roblesh: {
-    line: `Publica como TradeWellX. ${onTheWord}`,
+    line: "Publica como TradeWellX. Encuentra a TradeWellX en X.",
     links: [{ where: "TradeWellX, en X." }],
     why: word,
   },
   yush: {
-    line: onTheWord,
-    links: [{ where: "Yush en Instagram." }],
+    line: "Trader de futuros y educador de order flow, en yushcapital.co.",
+    links: [
+      { where: "Yush en Instagram." },
+      { where: "Yush en X." },
+      { label: "Yush en YouTube", where: "el canal de Yush, en YouTube." },
+      { where: "el sitio de Yush, en yushcapital.co." },
+    ],
+    translation: "Trader de futuros y educador de order flow",
     why: word,
   },
   zarb: {
     line: "La página propia de Zarb, iamzarb.com, ofrece una mentoría en grupo.",
-    links: [{ where: "Zarb en Instagram." }, { where: "la página de Zarb, en iamzarb.com." }],
+    links: [{ where: "Zarb en Instagram." }, { label: "Zarb en YouTube", where: "el canal de Zarb, en YouTube." }, { where: "la página de Zarb, en iamzarb.com." }],
     translation: "Una mentoría en grupo para traders serios de prop firms",
     why: "El canal de TMade Alex muestra un video hecho con otras personas, «Are Prop Firms Getting Better—or Just More Expensive?», y nombra a @iamzarb entre quienes colaboraron.",
     whyLabel: collaborations,
@@ -119,16 +141,30 @@ export const friends: Friends = {
     };
   }),
 
-  shout: {
-    ...en.shout,
-    kicker: "Un saludo",
-    line: "TheGexLab tiene una página para TMADE. En sus propias palabras:",
-    translation: "TMADE se ha asociado con THEGEXLAB",
-    source: { ...en.shout.source, readOn: today },
-    where: "la página de TheGexLab para TMADE, en thegexlab.com/tmade.",
-    open: "Abrir la página de TheGexLab",
-    note: "Esa página es de TheGexLab y nombra su código. Este sitio no gana nada con ella. Nada aquí es asesoría financiera: operar futuros implica un riesgo sustancial de pérdida.",
-  },
+  shouts: [
+    {
+      ...en.shouts[0],
+      kicker: "Un saludo",
+      line: "TheGexLab tiene una página para TMADE. En sus propias palabras:",
+      translation: "TMADE se ha asociado con THEGEXLAB",
+      source: { ...en.shouts[0].source, readOn: today },
+      where: "la página de TheGexLab para TMADE, en thegexlab.com/tmade.",
+      open: "Abrir la página de TheGexLab",
+      with: { ...en.shouts[0].with, label: "Con Yush", note: "«Con Yush» es palabra del miembro de su comunidad que hizo este sitio." },
+      note: "Esa página es de TheGexLab y nombra su código. Este sitio no gana nada con ella. Nada aquí es asesoría financiera: operar futuros implica un riesgo sustancial de pérdida.",
+    },
+    {
+      ...en.shouts[1],
+      kicker: "Un saludo",
+      line: "La herramienta de Drooby, en palabras del propio tutorial de Drooby:",
+      translation: "Relay es una extensión de navegador gratuita que copia una operación en todas tus cuentas de Vest y MyFundedPerps, y te da las herramientas para manejarlas en un solo lugar.",
+      source: { ...en.shouts[1].source, label: "el tutorial de Relay, en YouTube", readOn: today },
+      where: "el video de Drooby «Relay: Copy Trade Vest & MyFundedPerps From One Place (Full Demo)», en YouTube.",
+      open: "Ver el tutorial",
+      with: { ...en.shouts[1].with, label: "Con Drooby" },
+      note: "Relay copia órdenes reales entre cuentas de trading: lee su ficha completa antes de instalar nada. Nada aquí es asesoría financiera: operar futuros implica un riesgo sustancial de pérdida.",
+    },
+  ],
 
   row: {
     label: "Amigos, en fila",
@@ -147,10 +183,10 @@ export const friends: Friends = {
   note: {
     title: "Cómo se cuida esta página",
     paragraphs: [
-      "Alguien está aquí porque una página pública muestra a los dos juntos, o por palabra del miembro de su comunidad que hizo este sitio. Cada tarjeta dice cuál, con el día.",
+      "Alguien está aquí porque una página pública muestra a los dos juntos, o por palabra del miembro de su comunidad que hizo este sitio. Cada tarjeta dice cuál, con el día. El nombre de usuario sobre cada recuadro es el que esa persona usa en una de sus propias páginas.",
       "Una línea entre comillas es de la propia página de esa persona, palabra por palabra, en inglés, con la traducción debajo. Su trabajo le toca contarlo a cada quien, y aquí no se repite ninguna de sus cifras. Nada de una página de Instagram o de X se describe ni se copia: son enlaces, y nada más.",
       "No se copia la foto ni el logo de nadie. Un amigo es un nombre en letras, y enlaces a las páginas que esa persona publica.",
-      "Esta página agradece. No recomienda a una persona, un curso ni una herramienta, y nada en ella le da nada a nadie a través de este sitio. El único saludo, la página de TheGexLab, nombra su código, y lo dice.",
+      "Esta página agradece. No recomienda a una persona, un curso ni una herramienta, y nada en ella le da nada a nadie a través de este sitio. De los dos saludos, la página de TheGexLab nombra su código, y lo dice.",
       "Nada en este sitio es asesoría financiera. Operar futuros implica un riesgo sustancial de pérdida.",
     ],
   },

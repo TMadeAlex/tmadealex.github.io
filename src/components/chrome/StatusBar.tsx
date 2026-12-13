@@ -72,8 +72,9 @@ const serverNow = () => null;
  * financial advice"; then GitHub twice, on purpose: the cat for his home there, and </> for this site's source.
  * It says what is scheduled, never that a stream is live.
  *
- * On a screen too narrow for all of it, the links after the time slide sideways, and a small arrow at the end
- * of the strip shows the rest (and back). Nothing wraps, and the keyboard reaches every link.
+ * On a screen too narrow for all of it, the links after the time slide sideways: a small arrow on the right
+ * while there is more to the right, and one on the left once there is more to the left, each sliding that way.
+ * Nothing wraps, and the keyboard reaches every link.
  */
 export default function StatusBar({ sessions, days, zone, posted, words, source, welcome, lost, cookie }: StatusBarProps) {
   const now = useSyncExternalStore(subscribe, clientNow, serverNow);
@@ -81,7 +82,8 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
   const dateLocale = useLocale() === "es" ? "es" : "en-GB";
   const linksRef = useRef<HTMLDivElement>(null);
   const sessionRef = useRef<HTMLParagraphElement>(null);
-  const [overflow, setOverflow] = useState<"none" | "more" | "back">("none");
+  /* Whether there is more of the strip's links out of sight to the left, and to the right. */
+  const [more, setMore] = useState({ left: false, right: false });
   /* True when the long form of the time would not fit beside the links: the short form shows instead, whole. */
   const [tight, setTight] = useState(false);
 
@@ -89,8 +91,9 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
     const box = linksRef.current;
     if (!box) return;
     const update = () => {
-      if (box.scrollWidth - box.clientWidth < 2) setOverflow("none");
-      else setOverflow(box.scrollLeft + box.clientWidth >= box.scrollWidth - 2 ? "back" : "more");
+      const left = box.scrollLeft > 2;
+      const right = box.scrollLeft + box.clientWidth < box.scrollWidth - 2;
+      setMore((was) => (was.left === left && was.right === right ? was : { left, right }));
     };
     update();
     const sized = new ResizeObserver(update);
@@ -136,10 +139,11 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
     return () => sized.disconnect();
   }, [line]);
 
-  const slide = () => {
+  /* An arrow slides the links most of their width that way. */
+  const slide = (way: 1 | -1) => {
     const box = linksRef.current;
     if (!box) return;
-    box.scrollTo({ left: overflow === "back" ? 0 : box.scrollWidth, behavior: "smooth" });
+    box.scrollBy({ left: way * Math.max(48, box.clientWidth * 0.75), behavior: "smooth" });
   };
 
   return (
@@ -155,7 +159,15 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
           {brief}
         </span>
       </p>
-      <div ref={linksRef} className={overflow === "more" ? "status-links status-links-more" : "status-links"}>
+      {more.left ? (
+        <button type="button" className="status-link status-more status-more-left" onClick={() => slide(-1)} aria-label={words.back} title={words.back} tabIndex={-1}>
+          <CaretLeftIcon weight="bold" aria-hidden="true" />
+        </button>
+      ) : null}
+      <div
+        ref={linksRef}
+        className={`status-links${more.left ? " status-links-left" : ""}${more.right ? " status-links-right" : ""}`}
+      >
         <WelcomeAgain label={welcome.label} short={welcome.short} className="status-link status-welcome" />
         <Link href={lost.href} className="status-link status-lost" title={lost.label} aria-label={lost.label}>
           <MapTrifoldIcon weight="duotone" aria-hidden="true" />
@@ -182,18 +194,11 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
           <span className="status-source-word">{source.short}</span>
         </a>
       </div>
-      {overflow === "none" ? null : (
-        <button
-          type="button"
-          className="status-link status-more"
-          onClick={slide}
-          aria-label={overflow === "back" ? words.back : words.more}
-          title={overflow === "back" ? words.back : words.more}
-          tabIndex={-1}
-        >
-          {overflow === "back" ? <CaretLeftIcon weight="bold" aria-hidden="true" /> : <CaretRightIcon weight="bold" aria-hidden="true" />}
+      {more.right ? (
+        <button type="button" className="status-link status-more" onClick={() => slide(1)} aria-label={words.more} title={words.more} tabIndex={-1}>
+          <CaretRightIcon weight="bold" aria-hidden="true" />
         </button>
-      )}
+      ) : null}
     </aside>
   );
 }

@@ -30,15 +30,17 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 ## The friends page
 
 - `/friends/` is a page of thanks to the people the owner stands beside. It is not a page of referrals: no code, no
-  affiliate link, and no claim about how close anyone is. Its one shout-out (a partner's own page that names his
-  code) says so in plain words, with the risk note beside it.
+  affiliate link, and no claim about how close anyone is. Its two shout-outs (TheGexLab, a partner's own page that
+  names his code, and Relay, Drooby's tool) each say what they are in plain words, with the risk note beside them.
 - Someone is added when a public page shows the two side by side, or at the word of the member of his community
   who made this site (Christopher, 12 December 2026). Their card says which, with the day; a page that shows them
   side by side is named with the day it was read, and so is the page their own line was read on. Nothing comes
   from a message, a moment of a stream or a private server, and none of their figures is repeated.
-- Nobody's picture, avatar or logo is copied. A friend is a name set in type, and links to the pages they publish:
-  Instagram first, then X, then the rest. Nothing on an Instagram or X page is described or copied, and no handle
-  is written out with its dots.
+- Nobody's picture, avatar or logo is copied. A friend is a name set in type, the handle they are best known by
+  (kept in the data without its @; the page draws the @ in its own element, so no file holds an @ followed by a
+  dotted name, the shape of an email address), one short line, and links to the pages they publish:
+  Instagram first, then X, then YouTube, then the rest. Nothing on an Instagram or X page is described or copied,
+  but for a bio's own line quoted where it says what the card says.
 - One more friend is one more entry in `src/data/friends.ts`, with its Spanish words in `src/data/es/friends.ts`.
   Keep the list in the order of the alphabet. Every link on the page opens the stay-or-leave card first.
 
