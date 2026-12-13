@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { CookieIcon, XIcon } from "@phosphor-icons/react";
+import { CookieIcon, HandWavingIcon, XIcon } from "@phosphor-icons/react";
 import type { Kept, Remembers as RemembersWords } from "@/data/remembers";
 import { useLocale } from "@/i18n/client";
 import type { Locale } from "@/i18n/config";
@@ -133,7 +133,34 @@ export default function RemembersWindow({ words }: { words: Record<Locale, Remem
         </ul>
         <p className="remembers-fine">{t.beside.honours}</p>
 
+        <h3 className="remembers-sub">{t.fetched}</h3>
+        <ul className="remembers-list">
+          {t.fetchedFrom.map((h) => (
+            <li key={h.host} className="remembers-item">
+              <p className="remembers-head">
+                <code className="remembers-key">{h.host}</code>
+              </p>
+              <p className="remembers-text">{h.what}</p>
+            </li>
+          ))}
+        </ul>
         <p className="remembers-sent">{t.sent}</p>
+
+        {/* The way back to the welcome: the card closes, and the arrival opens again (WelcomeAgain's own event). */}
+        <p className="remembers-again">
+          <span>{t.welcomeLead}</span>
+          <button
+            type="button"
+            className="button remembers-welcome"
+            onClick={() => {
+              close();
+              window.dispatchEvent(new Event("tmade:arrival"));
+            }}
+          >
+            <HandWavingIcon weight="duotone" aria-hidden="true" />
+            {t.welcome}
+          </button>
+        </p>
       </div>
 
       {/* The one button, always in sight at the foot of the card, with what it just did said beside it. */}
