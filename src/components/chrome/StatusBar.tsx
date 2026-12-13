@@ -1,8 +1,18 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { CodeIcon, CookieIcon, GithubLogoIcon, MapTrifoldIcon, ShieldCheckIcon } from "@phosphor-icons/react";
+import {
+  CaretLeftIcon,
+  CaretRightIcon,
+  CodeIcon,
+  CookieIcon,
+  GithubLogoIcon,
+  MapTrifoldIcon,
+  PlanetIcon,
+  ShieldCheckIcon,
+  TreeStructureIcon,
+} from "@phosphor-icons/react";
 import type { Session } from "@/data/schedule";
 import { occurrences } from "@/lib/sessions";
 import WelcomeAgain from "@/components/chrome/WelcomeAgain";
@@ -14,10 +24,30 @@ interface StatusBarProps {
   sessions: Session[];
   days: number[];
   zone: string;
-  /** His times as he posts them, shown until the browser knows the visitor's own time. */
+  /** His times as he posts them, shown until the browser knows the time. */
   posted: string;
-  words: { label: string; next: string; until: string; scheduled: string; risk: string; riskHref: string; in: string; h: string; min: string };
-  source: { label: string; short: string; href: string; home: { label: string; short: string; href: string } };
+  words: {
+    label: string;
+    next: string;
+    until: string;
+    scheduled: string;
+    zone: string;
+    risk: string;
+    riskHref: string;
+    in: string;
+    h: string;
+    min: string;
+    more: string;
+    back: string;
+  };
+  source: {
+    label: string;
+    short: string;
+    href: string;
+    home: { label: string; short: string; href: string };
+    log: { label: string; short: string; href: string };
+    map: { label: string; short: string; href: string };
+  };
   /** The button that opens the welcome again. */
   welcome: { label: string; short: string };
   /** The never-lost page: every door of the site on one page. */
@@ -35,37 +65,68 @@ const clientNow = () => Math.floor(Date.now() / TICK) * TICK;
 const serverNow = () => null;
 
 /**
- * The thin bar fixed at the foot of every page, like the status line of a
- * trading screen: at its left end the cookie, which opens the card that shows
- * what this site remembers; then the next scheduled session in the visitor's own time (or the
- * one scheduled now, and until when), the welcome, the risk line, the never-lost
- * page, his home on GitHub and this site's source there. It says what is
- * scheduled, never that a stream is live.
+ * The thin strip fixed at the foot of every page, like the status line of a trading screen. In the order the
+ * three sister sites share: the cookie, which opens the card that shows what this site remembers; the time of
+ * day in this site's voice (the next scheduled session, or the one scheduled now and until when, in New York
+ * time, his own time zone); Welcome; "Lost?"; What changed (his AstroLog); Map (of his whole home); "Not
+ * financial advice"; then GitHub twice, on purpose: the cat for his home there, and </> for this site's source.
+ * It says what is scheduled, never that a stream is live.
+ *
+ * On a screen too narrow for all of it, the links after the time slide sideways, and a small arrow at the end
+ * of the strip shows the rest (and back). Nothing wraps, and the keyboard reaches every link.
  */
 export default function StatusBar({ sessions, days, zone, posted, words, source, welcome, lost, cookie }: StatusBarProps) {
   const now = useSyncExternalStore(subscribe, clientNow, serverNow);
-  /* Days and times in the page's language: Spanish on /es/, the visitor's own otherwise. */
-  const dateLocale = useLocale() === "es" ? "es" : undefined;
+  /* Days and times in the page's language: Spanish on /es/, English otherwise. Always in his time zone. */
+  const dateLocale = useLocale() === "es" ? "es" : "en-GB";
+  const linksRef = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState<"none" | "more" | "back">("none");
+
+  useEffect(() => {
+    const box = linksRef.current;
+    if (!box) return;
+    const update = () => {
+      if (box.scrollWidth - box.clientWidth < 2) setOverflow("none");
+      else setOverflow(box.scrollLeft + box.clientWidth >= box.scrollWidth - 2 ? "back" : "more");
+    };
+    update();
+    const sized = new ResizeObserver(update);
+    sized.observe(box);
+    box.addEventListener("scroll", update, { passive: true });
+    return () => {
+      sized.disconnect();
+      box.removeEventListener("scroll", update);
+    };
+  }, []);
 
   let line = posted;
+  let brief = posted;
   let current = false;
   if (now !== null) {
-    const time = new Intl.DateTimeFormat(dateLocale, { hour: "2-digit", minute: "2-digit" });
-    const weekday = new Intl.DateTimeFormat(dateLocale, { weekday: "short" });
+    const time = new Intl.DateTimeFormat(dateLocale, { hour: "2-digit", minute: "2-digit", timeZone: zone });
+    const weekday = new Intl.DateTimeFormat(dateLocale, { weekday: "short", timeZone: zone });
     const all = occurrences(now, sessions, days, zone);
     const during = all.find((o) => o.start <= now && o.end > now);
     const coming = all.find((o) => o.start > now);
     if (during) {
       current = true;
-      line = `${words.scheduled}: ${during.session.name}, ${words.until} ${time.format(during.end)}`;
+      line = `${words.scheduled}: ${during.session.name}, ${words.until} ${time.format(during.end)} ${words.zone}`;
+      brief = `${during.session.short}, ${words.until} ${time.format(during.end)} ET`;
     } else if (coming) {
       const minutes = Math.max(1, Math.round((coming.start - now) / 60_000));
       const h = Math.floor(minutes / 60);
       const m = minutes % 60;
       const wait = `${words.in} ${h > 0 ? `${h} ${words.h} ` : ""}${m} ${words.min}`;
-      line = `${words.next}: ${coming.session.name}, ${weekday.format(coming.start)} ${time.format(coming.start)} (${wait})`;
+      line = `${words.next}: ${coming.session.name}, ${weekday.format(coming.start)} ${time.format(coming.start)} ${words.zone} (${wait})`;
+      brief = `${coming.session.short}, ${weekday.format(coming.start)} ${time.format(coming.start)} ET`;
     }
   }
+
+  const slide = () => {
+    const box = linksRef.current;
+    if (!box) return;
+    box.scrollTo({ left: overflow === "back" ? 0 : box.scrollWidth, behavior: "smooth" });
+  };
 
   return (
     <aside className="status-bar" aria-label={words.label}>
@@ -73,27 +134,52 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
       <button type="button" className="status-link status-cookie" onClick={openRemembers} aria-label={cookie} title={cookie} aria-haspopup="dialog">
         <CookieIcon weight="duotone" aria-hidden="true" />
       </button>
-      <p className="status-session">
+      <p className="status-session" title={line}>
         <span className={current ? "status-dot status-dot-now" : "status-dot"} aria-hidden="true" />
-        <span className="status-session-text">{line}</span>
+        <span className="status-session-text status-session-long">{line}</span>
+        <span className="status-session-text status-session-brief" aria-hidden="true">
+          {brief}
+        </span>
       </p>
-      <WelcomeAgain label={welcome.label} short={welcome.short} className="status-link status-welcome" />
-      <button type="button" className="status-link status-risk" onClick={openRisk} aria-label={words.risk} title={words.risk}>
-        <ShieldCheckIcon weight="duotone" aria-hidden="true" />
-        <span className="status-risk-word">{words.risk}</span>
-      </button>
-      <Link href={lost.href} className="status-link status-lost" title={lost.label} aria-label={lost.label}>
-        <MapTrifoldIcon weight="duotone" aria-hidden="true" />
-        <span className="status-source-word">{lost.door}</span>
-      </Link>
-      <a href={source.home.href} rel="noopener noreferrer" className="status-link" title={source.home.label} aria-label={source.home.label}>
-        <GithubLogoIcon weight="duotone" aria-hidden="true" />
-        <span className="status-source-word">{source.home.short}</span>
-      </a>
-      <a href={source.href} rel="noopener noreferrer" className="status-link" title={source.label} aria-label={source.label}>
-        <CodeIcon weight="duotone" aria-hidden="true" />
-        <span className="status-source-word">{source.short}</span>
-      </a>
+      <div ref={linksRef} className={overflow === "more" ? "status-links status-links-more" : "status-links"}>
+        <WelcomeAgain label={welcome.label} short={welcome.short} className="status-link status-welcome" />
+        <Link href={lost.href} className="status-link status-lost" title={lost.label} aria-label={lost.label}>
+          <MapTrifoldIcon weight="duotone" aria-hidden="true" />
+          <span className="status-source-word">{lost.door}</span>
+        </Link>
+        <a href={source.log.href} rel="noopener noreferrer" className="status-link" title={source.log.label} aria-label={source.log.label}>
+          <PlanetIcon weight="duotone" aria-hidden="true" />
+          <span className="status-wide-word">{source.log.short}</span>
+        </a>
+        <a href={source.map.href} rel="noopener noreferrer" className="status-link" title={source.map.label} aria-label={source.map.label}>
+          <TreeStructureIcon weight="duotone" aria-hidden="true" />
+          <span className="status-wide-word">{source.map.short}</span>
+        </a>
+        <button type="button" className="status-link status-risk" onClick={openRisk} aria-label={words.risk} title={words.risk}>
+          <ShieldCheckIcon weight="duotone" aria-hidden="true" />
+          <span className="status-risk-word">{words.risk}</span>
+        </button>
+        <a href={source.home.href} rel="noopener noreferrer" className="status-link" title={source.home.label} aria-label={source.home.label}>
+          <GithubLogoIcon weight="duotone" aria-hidden="true" />
+          <span className="status-wide-word">{source.home.short}</span>
+        </a>
+        <a href={source.href} rel="noopener noreferrer" className="status-link" title={source.label} aria-label={source.label}>
+          <CodeIcon weight="duotone" aria-hidden="true" />
+          <span className="status-source-word">{source.short}</span>
+        </a>
+      </div>
+      {overflow === "none" ? null : (
+        <button
+          type="button"
+          className="status-link status-more"
+          onClick={slide}
+          aria-label={overflow === "back" ? words.back : words.more}
+          title={overflow === "back" ? words.back : words.more}
+          tabIndex={-1}
+        >
+          {overflow === "back" ? <CaretLeftIcon weight="bold" aria-hidden="true" /> : <CaretRightIcon weight="bold" aria-hidden="true" />}
+        </button>
+      )}
     </aside>
   );
 }

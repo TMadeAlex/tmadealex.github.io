@@ -194,7 +194,18 @@
     color: var(--ink-faint);
   }
 
-  .nav-source-word,
+  /* A thin rule between a menu's groups: this site's own pages first, then pages elsewhere. */
+  .nav-menu-group {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--glass-line);
+  }
+
+  .nav-menu-link[aria-current="page"] {
+    background: color-mix(in oklab, var(--dot) 12%, transparent);
+  }
+
+  .nav-menu-word,
   .nav-lost-word {
     display: none;
   }
@@ -332,6 +343,44 @@
     display: none;
   }
 
+  /* Contact, straight after Support: the same shape, quieter, lit while you are on the contact page. */
+  .contact-open {
+    display: inline-flex;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--glass-line);
+    border-radius: 999px;
+    background: var(--glass);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-1);
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 160ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .contact-open:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--dot) 50%, transparent);
+    box-shadow: var(--shadow-2);
+  }
+
+  .contact-open[aria-current="page"] {
+    border-color: color-mix(in oklab, var(--dot) 40%, transparent);
+    background: color-mix(in oklab, var(--dot) 12%, var(--glass));
+  }
+
+  .contact-open-word {
+    display: none;
+  }
+
   .nav-burger {
     width: 2.5rem;
   }
@@ -413,8 +462,9 @@
     }
   }
 
+  /* Explore and GitHub: their pictures alone while the bar is tight, their words once there is room (spec 15). */
   @media (min-width: 88rem) {
-    .nav-source-word {
+    .nav-menu-word {
       display: inline;
     }
   }
@@ -836,10 +886,14 @@
     color: var(--ink-faint);
   }
 
+  /*
+   * The time of day takes the room that is left, and gives way first: its words end in an ellipsis before any
+   * link is squeezed. On a phone it says the same thing shorter ("NY AM, Mon 09:00 ET").
+   */
   .status-session {
     display: flex;
-    min-width: 0;
-    flex: 1;
+    min-width: 5.5rem;
+    flex: 1 1 8rem;
     align-items: center;
     gap: 0.5rem;
   }
@@ -848,6 +902,20 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .status-session-brief {
+    display: none;
+  }
+
+  @media (max-width: 39.99rem) {
+    .status-session-long {
+      display: none;
+    }
+
+    .status-session-brief {
+      display: inline;
+    }
   }
 
   .status-dot {
@@ -863,12 +931,40 @@
     box-shadow: 0 0 10px var(--dot);
   }
 
+  /*
+   * The links after the time, in one row that never wraps. When the screen is too narrow for all of them they
+   * slide sideways (a finger, a trackpad, the keyboard's own focus, or the small arrow at the end of the strip),
+   * and the last one fades out to show there is more.
+   */
+  .status-links {
+    display: flex;
+    min-width: 0;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .status-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .status-links-more {
+    mask-image: linear-gradient(to right, black calc(100% - 1.75rem), transparent);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 1.75rem), transparent);
+  }
+
   .status-link {
     display: inline-flex;
     min-height: 2rem;
+    flex: none;
     align-items: center;
     gap: 0.375rem;
     color: var(--ink-faint);
+    white-space: nowrap;
     transition: color 150ms ease;
   }
 
@@ -882,8 +978,15 @@
     color: var(--dot);
   }
 
-  .status-risk,
-  .status-source-word {
+  .status-more {
+    margin-left: -0.5rem;
+    cursor: pointer;
+  }
+
+  /* The words beside the pictures, as the room allows. Each link keeps its name for a screen reader and as a tooltip. */
+  .status-risk-word,
+  .status-source-word,
+  .status-wide-word {
     display: none;
   }
 
@@ -894,8 +997,14 @@
   }
 
   @media (min-width: 56rem) {
-    .status-risk {
-      display: inline-flex;
+    .status-risk-word {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .status-wide-word {
+      display: inline;
     }
   }
 

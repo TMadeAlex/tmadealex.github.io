@@ -77,7 +77,8 @@ export const site: Site = {
     label: "Código en GitHub",
     short: "Código",
     home: { ...en.source.home, label: "TMadeAlex en GitHub" },
-    log: { ...en.source.log, label: "AstroLog: cada cambio" },
+    log: { ...en.source.log, label: "Qué cambió: su AstroLog", short: "Qué cambió" },
+    map: { ...en.source.map, label: "Mapa de su casa", short: "Mapa" },
   },
 
   labels: {
@@ -90,8 +91,11 @@ export const site: Site = {
     next: "Próxima sesión",
     until: "hasta las",
     scheduled: "Programada ahora",
+    zone: "hora de Nueva York",
     risk: "No es asesoría financiera",
     riskHref: "/es/trading/#risk",
+    more: "Más en esta franja",
+    back: "Volver al principio de esta franja",
   },
 
   look: {

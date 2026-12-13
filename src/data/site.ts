@@ -37,7 +37,7 @@ export interface NavLink {
 export interface ExternalLink {
   label: string;
   href: string;
-  icon?: "youtube" | "whop" | "x" | "instagram" | "camera" | "linkedin" | "github" | "code" | "log";
+  icon?: "youtube" | "whop" | "x" | "instagram" | "camera" | "linkedin" | "github" | "code" | "log" | "map";
 }
 
 /** The welcome on a first visit: three short steps, every choice kept in the visitor's own browser. */
@@ -126,10 +126,23 @@ export interface Site {
     href: string;
     home: ExternalLink & { short: string };
     log: ExternalLink & { short: string };
+    /** The map of his whole home, kept with the AstroLog. */
+    map: ExternalLink & { short: string };
   };
   labels: { support: string; empty: string };
-  /** The fixed bar at the foot of every page. */
-  status: { label: string; next: string; until: string; scheduled: string; risk: string; riskHref: string };
+  /** The fixed bar at the foot of every page. `zone` names the time zone its times are in. */
+  status: {
+    label: string;
+    next: string;
+    until: string;
+    scheduled: string;
+    zone: string;
+    risk: string;
+    riskHref: string;
+    /** The small arrow at the end of the strip, on a screen too narrow for all of it. */
+    more: string;
+    back: string;
+  };
   look: { night: string; morning: string; toNight: string; toMorning: string; heading: string };
   /** `label` is what the switch is called for a screen reader and in its tooltip; it starts with `name`. */
   party: { name: string; label: string; on: string; off: string; hint: string; heading: string };
@@ -260,7 +273,10 @@ export const site: Site = {
     line: "A member of TMade Alex's community set this site up as a gift. Alex decides what stays.",
   },
 
-  /* The menu. The name at the top left always goes to the front page. */
+  /*
+   * The menu. The name at the top left always goes to the front page. Contact is not one of the pills in the
+   * middle of the bar: it sits straight after Support (the three sister sites' shared bones, 12 December 2026).
+   */
   nav: [
     { href: "/trading/", label: "Trading", icon: "trading" },
     { href: "/photography/", label: "Photography", icon: "photography" },
@@ -288,10 +304,17 @@ export const site: Site = {
     home: { label: "TMadeAlex on GitHub", short: "TMadeAlex", href: "https://github.com/TMadeAlex", icon: "github" },
     /* His AstroLog: everything done to this home since it was set up, in plain words, newest first. */
     log: {
-      label: "AstroLog: every change",
-      short: "AstroLog",
+      label: "What changed: his AstroLog",
+      short: "What changed",
       href: "https://tmadealex.github.io/changelog-astro-public/",
       icon: "log",
+    },
+    /* The map of his whole home, kept with the AstroLog: every place in it, on one page. */
+    map: {
+      label: "Map of his home",
+      short: "Map",
+      href: "https://tmadealex.github.io/changelog-astro-public/map/",
+      icon: "map",
     },
   },
 
@@ -300,14 +323,20 @@ export const site: Site = {
     empty: "Nothing is here yet.",
   },
 
-  /* The thin bar fixed at the foot of every page. It shows his schedule, never whether a stream is live. */
+  /*
+   * The thin bar fixed at the foot of every page. It shows his schedule, never whether a stream is live, in
+   * New York time, his own time zone (Christopher, 12 December 2026). The trading page shows each visitor's own.
+   */
   status: {
     label: "Schedule and source",
     next: "Next scheduled",
     until: "until",
     scheduled: "Scheduled now",
+    zone: "New York time",
     risk: "Not financial advice",
     riskHref: "/trading/#risk",
+    more: "More in this strip",
+    back: "Back to the start of this strip",
   },
 
   /* The two looks. Night is the first design; morning is the same colours in daylight. */

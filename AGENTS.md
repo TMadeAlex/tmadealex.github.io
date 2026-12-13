@@ -29,12 +29,16 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 
 ## The friends page
 
-- `/friends/` is a page of thanks to the people the owner stands beside in public. It is not a page of referrals:
-  no code, no affiliate link, and no claim about how close anyone is.
-- Someone is added only when a public page shows the two side by side. That page is named on their tile with the
-  day it was read, and so is the page their own line was read on. Nothing comes from a message, a moment of a
-  stream or a private server, and none of their figures is repeated. A name with no such page waits.
-- Nobody's picture, avatar or logo is copied. A friend is a name set in type and a link to the page they publish.
+- `/friends/` is a page of thanks to the people the owner stands beside. It is not a page of referrals: no code, no
+  affiliate link, and no claim about how close anyone is. Its one shout-out (a partner's own page that names his
+  code) says so in plain words, with the risk note beside it.
+- Someone is added when a public page shows the two side by side, or at the word of the member of his community
+  who made this site (Christopher, 12 December 2026). Their card says which, with the day; a page that shows them
+  side by side is named with the day it was read, and so is the page their own line was read on. Nothing comes
+  from a message, a moment of a stream or a private server, and none of their figures is repeated.
+- Nobody's picture, avatar or logo is copied. A friend is a name set in type, and links to the pages they publish:
+  Instagram first, then X, then the rest. Nothing on an Instagram or X page is described or copied, and no handle
+  is written out with its dots.
 - One more friend is one more entry in `src/data/friends.ts`, with its Spanish words in `src/data/es/friends.ts`.
   Keep the list in the order of the alphabet. Every link on the page opens the stay-or-leave card first.
 
@@ -86,8 +90,10 @@ the next version can be looked at before it goes live. Both are served from a fo
   <day>. Back to today" (in Spanish on the Spanish pages).
 - **The list** is `src/data/earlier.ts` (Spanish: `src/data/es/earlier.ts`), oldest first. It is shown on one page,
   `/earlier/` and `/es/earlier/`.
-- **That page is quiet.** No other page links to it, and search engines are asked not to list it. One switch,
-  `linked` in `src/data/earlier.ts`, puts a door to it on the never-lost page. It changes only when the owner says so.
+- **That page is quiet until it is linked.** Search engines are asked not to list it. One switch, `linked` in
+  `src/data/earlier.ts`, puts a door to it in the GitHub menu at the top, in the foot of every page and on the
+  never-lost page; while it is off, no page links to it. It changes only when the owner says so. The preview, when
+  one is published, is a second entry in the GitHub menu; it never stands in for the earlier versions.
 - **Choose the moment with care.** A stop shows that day's words again, and other people's names with them. Never
   keep a version that says something the site later took back or corrected: keep the version after the correction, or
   leave that moment out. The two versions of 24 November 2026 are on the list for that reason with no stop.

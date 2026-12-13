@@ -49,6 +49,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "8 de diciembre de 2026",
     line: "Una luz fría sube por la pared del estudio bajo cada foto, y nada cuelga delante del arte.",
   },
+  "friends-you-can-open": {
+    name: "Amigos que se pueden abrir",
+    day: "12 de diciembre de 2026",
+    line: "Cada amigo abre una tarjeta con sus propias páginas, la fila de amigos no termina nunca, y la barra y el pie están ordenados como en los dos sitios hermanos.",
+  },
   "friends-and-three-marks": {
     name: "Amigos, tres marcas y la galleta",
     day: "12 de diciembre de 2026",
@@ -59,6 +64,7 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
 export const earlier: Earlier = {
   ...en,
   door: "Versiones anteriores de este sitio",
+  short: "Versiones anteriores",
   kicker: "Versiones anteriores",
   title: "Este sitio, como era",
   line: "Todas las versiones de este sitio, de la más antigua a la más nueva. Una versión guardada se abre tal como era en su día.",
@@ -75,6 +81,7 @@ export const earlier: Earlier = {
     ...en.preview,
     label: "Próximamente",
     name: "La vista previa",
+    short: "Vista previa",
     line: "Lo que se está preparando para este sitio. Aún no está al aire, y puede cambiar.",
     open: "Abrir la vista previa",
   },
