@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
  * The friends page: a page of thanks to the people TMade Alex stands beside. Each is a tile: a name set in type
  * and "Click to discover more". The tile opens a card: the name, one plain line, that person's own pages
  * (Instagram first, then X, then the rest), a line of their own where there is one, and why they are here.
- * Under the row, one shout-out. No picture, no logo, and nothing said in his name.
+ * Under the row, two shout-outs side by side. No picture, no logo, and nothing said in his name.
  *
  * The tiles drift in a row that never ends (src/components/friends/FriendsRow.tsx), and stand as a plain list
  * when nothing moves. Every word, and the list itself, is in src/data/friends.ts: one more friend is one more
@@ -36,7 +36,7 @@ export default function FriendsView({ locale }: { locale: Locale }) {
         people={friends.people}
         words={friends.row}
         leave={friends.leave}
-        shout={friends.shout}
+        shouts={friends.shouts}
         jump={{ bottom: site.ui.jumpBottom, top: site.ui.jumpTop }}
       />
 
