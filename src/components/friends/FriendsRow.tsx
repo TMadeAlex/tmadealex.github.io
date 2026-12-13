@@ -59,6 +59,20 @@ function ReadLink({ source, read }: { source: Read; read: string }) {
   );
 }
 
+/**
+ * A handle, with its @ drawn in an element of its own straight before the name. The two sit side by side with no
+ * space, so the page (and a screen reader) reads them as one handle, while no file holds an @ followed by a dotted
+ * name.
+ */
+function Handle({ name }: { name: string }) {
+  return (
+    <>
+      <span className="friend-at">@</span>
+      {name}
+    </>
+  );
+}
+
 /** What a tile shows: the name in type, the card's first line as a tease, a small picture for each kind of page, and the cue. */
 function TileFace({ person, more }: { person: Friend; more: string }) {
   const places = Array.from(new Set(person.links.map((link) => link.place)));
@@ -88,7 +102,9 @@ function TileFace({ person, more }: { person: Friend; more: string }) {
 function Tile({ person, more, copy }: { person: Friend; more: string; copy: boolean }) {
   return (
     <li className="friend">
-      <span className="friend-as">{person.as}</span>
+      <span className="friend-as">
+        <Handle name={person.as} />
+      </span>
       {copy ? (
         <div className="friend-tile" data-friend={person.id}>
           <TileFace person={person} more={more} />
@@ -474,7 +490,7 @@ export default function FriendsRow({ people, words, leave, shouts, jump }: Frien
         variant="card"
         title={person?.name ?? ""}
         line={person?.line ?? ""}
-        sub={person?.as}
+        sub={person ? <Handle name={person.as} /> : undefined}
         icon={HandHeartIcon}
         leave={null}
         words={{ close: leave.close, back: leave.back, leave }}

@@ -6,9 +6,11 @@
  * the name, the handle, the same line, and that person's own pages, Instagram first, then X, then YouTube, then
  * the rest.
  *
- *   as      the handle, with its @, shown over the tile and under the name on the card. Never one with a dot in
- *           it (this fleet's checks read a dotted handle as an email address): use the person's handle on another
- *           page instead (Christopher, 12 December 2026).
+ *   as      the handle the person is best known by, written here WITHOUT its @: the page draws the @ in an
+ *           element of its own, straight before the name, so it reads as one handle (to a screen reader too) while
+ *           no file holds an @ followed by a dotted name, the shape of an email address. So a dotted handle can be
+ *           shown as it really is (Christopher, 12 December 2026: "the Dotted handles can somehow be used
+ *           correctly so people know they are the real deals").
  *   line    one short line: from the person's own published words where there are any, otherwise a plain line
  *           of where to find them. It leads the card and teases on the tile.
  *   links   pages that person publishes, in the order the card shows them: Instagram first, then X, then
@@ -58,7 +60,7 @@ export interface Friend {
   id: string;
   /** The name on the tile and the card, set in type. */
   name: string;
-  /** The handle that person publishes under, with its @ and no dot, shown small over the tile and under the name on the card. */
+  /** The handle that person is best known by, without its @ (the page draws it), shown over the tile and under the name on the card. */
   as: string;
   /** One short line: it leads the card and teases on the tile. */
   line: string;
@@ -103,8 +105,8 @@ export const friends = {
     {
       id: "clay-hodges",
       name: "Clay Hodges",
-      /* The handle on X: the one on Instagram and YouTube has dots in it. */
-      as: "@claybhodges",
+      /* The handle on Instagram, the page Christopher gave first. */
+      as: "clay.b.hodges",
       line: "Founder of Top One Trader and Top One Futures.",
       links: [
         { place: "instagram", label: "Instagram", href: "https://www.instagram.com/clay.b.hodges/", where: "Clay Hodges on Instagram." },
@@ -122,7 +124,7 @@ export const friends = {
     {
       id: "drooby",
       name: "Drooby",
-      as: "@DroobyTrades",
+      as: "DroobyTrades",
       line: "Makes Relay, an independent tool by TraderMade, and shows how it works on YouTube.",
       links: [
         { place: "youtube", label: "Drooby on YouTube", href: "https://www.youtube.com/@DroobyTrades", where: "Drooby's channel, on YouTube." },
@@ -148,8 +150,8 @@ export const friends = {
     {
       id: "erkan",
       name: "Erkan",
-      /* Erkan's handle on YouTube: the one on Instagram has a dot in it. Both links are as Erkan's own house gives them (its contact room, read 12 December 2026). */
-      as: "@marketathlete",
+      /* Erkan's handle on Instagram. The Instagram and YouTube links are as Erkan's own house gives them (its contact room, read 12 December 2026). */
+      as: "market.athlete",
       line: "Publishes as Market Athlete, with a house on the web at marketathlete.github.io.",
       links: [
         {
@@ -175,7 +177,7 @@ export const friends = {
     {
       id: "ike",
       name: "Ike",
-      as: "@ForexIke",
+      as: "ForexIke",
       line: "Find Ike on Instagram, X, YouTube and Linktree.",
       links: [
         { place: "instagram", label: "Instagram", href: "https://www.instagram.com/forexike/", where: "Ike on Instagram." },
@@ -188,7 +190,7 @@ export const friends = {
     {
       id: "luna-trades",
       name: "LunaTrades",
-      as: "@luna_trades_",
+      as: "luna_trades_",
       line: "Makes videos on YouTube, and is named among the collaborators of a video on TMade Alex's channel.",
       links: [
         { place: "instagram", label: "Instagram", href: "https://www.instagram.com/luna_trades_/", where: "LunaTrades on Instagram." },
@@ -207,7 +209,7 @@ export const friends = {
     {
       id: "roblesh",
       name: "Roblesh",
-      as: "@TradeWellX",
+      as: "TradeWellX",
       line: "Publishes as TradeWellX. Find TradeWellX on X.",
       links: [{ place: "x", label: "X", href: "https://x.com/TradeWellX", where: "TradeWellX, on X." }],
       why: word,
@@ -215,7 +217,7 @@ export const friends = {
     {
       id: "yush",
       name: "Yush",
-      as: "@TraderYush",
+      as: "TraderYush",
       line: "A futures trader and order flow educator, at yushcapital.co.",
       links: [
         { place: "instagram", label: "Instagram", href: "https://www.instagram.com/traderyush_/", where: "Yush on Instagram." },
@@ -232,7 +234,7 @@ export const friends = {
     {
       id: "zarb",
       name: "Zarb",
-      as: "@iamzarb",
+      as: "iamzarb",
       line: "Zarb's own page, iamzarb.com, offers a group mentorship.",
       links: [
         { place: "instagram", label: "Instagram", href: "https://www.instagram.com/iamzarb_/", where: "Zarb on Instagram." },

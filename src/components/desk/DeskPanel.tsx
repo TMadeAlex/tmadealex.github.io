@@ -39,7 +39,7 @@ interface DeskPanelProps {
   /** The name its title and line are known by. Two panels open at once (a card, and the way out over it) each need their own. */
   id?: string;
   /** A small line straight under the title: a friend's handle. */
-  sub?: string;
+  sub?: ReactNode;
 }
 
 /**
