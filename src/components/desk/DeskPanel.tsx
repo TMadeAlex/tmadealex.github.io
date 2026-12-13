@@ -36,6 +36,8 @@ interface DeskPanelProps {
   /** The station's own bar, in place of the card's head. */
   bar?: ReactNode;
   children?: ReactNode;
+  /** The name its title and line are known by. Two panels open at once (a card, and the way out over it) each need their own. */
+  id?: string;
 }
 
 /**
@@ -51,7 +53,7 @@ interface DeskPanelProps {
  * out of that object as it opens; for a device that asks for less motion it
  * simply appears.
  */
-export default function DeskPanel({ open, variant, title, line, icon: PanelIcon, leave, words, from, still, onClosed, bar, children }: DeskPanelProps) {
+export default function DeskPanel({ open, variant, title, line, icon: PanelIcon, leave, words, from, still, onClosed, bar, children, id = "chair-panel" }: DeskPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const goRef = useRef<HTMLAnchorElement>(null);
   const fromRef = useRef(from);
@@ -95,8 +97,8 @@ export default function DeskPanel({ open, variant, title, line, icon: PanelIcon,
     <dialog
       ref={dialogRef}
       className={station ? "chair-station" : leave ? "chair-panel chair-panel-leave" : "chair-panel"}
-      aria-labelledby="chair-panel-title"
-      aria-describedby={leave ? "chair-panel-line" : undefined}
+      aria-labelledby={`${id}-title`}
+      aria-describedby={leave ? `${id}-line` : undefined}
       onClose={onClosed}
       onClick={onClick}
     >
@@ -108,7 +110,7 @@ export default function DeskPanel({ open, variant, title, line, icon: PanelIcon,
                 <ArrowLeftIcon weight="bold" aria-hidden="true" />
                 {words.back}
               </button>
-              <h2 id="chair-panel-title" className="term-brand">
+              <h2 id={`${id}-title`} className="term-brand">
                 {title}
                 <span className="dot" aria-hidden="true" />
               </h2>
@@ -117,7 +119,7 @@ export default function DeskPanel({ open, variant, title, line, icon: PanelIcon,
           ) : (
             <header className="chair-card-head">
               {PanelIcon ? <PanelIcon weight="duotone" aria-hidden="true" className="chair-card-icon" /> : null}
-              <h2 id="chair-panel-title" className="chair-card-title">
+              <h2 id={`${id}-title`} className="chair-card-title">
                 {title}
               </h2>
               <button type="button" className="chair-round" aria-label={words.close} onClick={shut}>
@@ -128,7 +130,7 @@ export default function DeskPanel({ open, variant, title, line, icon: PanelIcon,
 
           {leave ? (
             <div className="chair-leave">
-              <p id="chair-panel-line" className="chair-leave-line">
+              <p id={`${id}-line`} className="chair-leave-line">
                 <SignOutIcon weight="duotone" aria-hidden="true" className="chair-leave-icon" />
                 <span>
                   {words.leave.line} {leave.web ? words.leave.web : words.leave.page} <strong>{leave.where}</strong>

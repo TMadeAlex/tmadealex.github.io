@@ -6,12 +6,14 @@ import { content } from "@/data";
 import type { Locale } from "@/i18n/config";
 
 /**
- * The friends page: a page of thanks to the people TMade Alex stands beside in public. Each is a tile: a name
- * set in type, one line from that person's own page, the public page that shows the two side by side, and a
- * link to the page that person publishes. No picture, no logo, no code, and nothing said in his name.
+ * The friends page: a page of thanks to the people TMade Alex stands beside. Each is a tile: a name set in type
+ * and "Click to discover more". The tile opens a card: the name, one plain line, that person's own pages
+ * (Instagram first, then X, then the rest), a line of their own where there is one, and why they are here.
+ * Under the row, one shout-out. No picture, no logo, and nothing said in his name.
  *
- * The tiles drift in a row (src/components/friends/FriendsRow.tsx), and stand as a plain list when nothing
- * moves. Every word, and the list itself, is in src/data/friends.ts: one more friend is one more entry there.
+ * The tiles drift in a row that never ends (src/components/friends/FriendsRow.tsx), and stand as a plain list
+ * when nothing moves. Every word, and the list itself, is in src/data/friends.ts: one more friend is one more
+ * entry there.
  */
 export default function FriendsView({ locale }: { locale: Locale }) {
   const { site, friends } = content(locale);
@@ -30,7 +32,13 @@ export default function FriendsView({ locale }: { locale: Locale }) {
         }
       />
 
-      <FriendsRow people={friends.people} words={friends.row} leave={friends.leave} />
+      <FriendsRow
+        people={friends.people}
+        words={friends.row}
+        leave={friends.leave}
+        shout={friends.shout}
+        jump={{ bottom: site.ui.jumpBottom, top: site.ui.jumpTop }}
+      />
 
       <Section id="kept" title={friends.note.title}>
         <div className="prose prose-small">

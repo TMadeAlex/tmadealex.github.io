@@ -205,18 +205,50 @@
     gap: 1rem;
   }
 
+  /*
+   * A tile's width. A set has to be wider than the screen by more than one tile, or the same tile would show twice
+   * at once: n tiles, each a tile and a gap wide, must cover the screen and one tile more. So a tile is at least
+   * (the screen's width - n gaps) / (n - 1) wide; the row sets n (--friends-n) and n - 1 (--friends-gaps). With
+   * eight friends that only matters on a screen wider than about 1800 pixels: below that a tile is 15rem.
+   */
   .friend {
     position: relative;
     display: flex;
-    width: min(22rem, 78vw);
+    width: max(15rem, calc((100vw - var(--friends-n, 8) * 1rem) / var(--friends-gaps, 7) + 2px));
     flex: none;
+  }
+
+  /* The tile: a lit box standing on the line, as a session's box stands on his schedule. It opens the card. */
+  .friend-tile {
+    display: flex;
+    width: 100%;
+    min-height: 9.75rem;
     flex-direction: column;
-    gap: 0.875rem;
-    padding: 1rem 1rem 1.125rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0.875rem;
     border: 1px solid var(--dot);
     border-radius: 3px;
     background: var(--box-fill);
     box-shadow: 0 0 24px -6px color-mix(in oklab, var(--tone-primary) 45%, transparent);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      box-shadow 200ms ease,
+      border-color 160ms ease;
+  }
+
+  .friend-tile:hover {
+    box-shadow:
+      0 0 24px -6px color-mix(in oklab, var(--tone-primary) 45%, transparent),
+      var(--glow-dot);
+  }
+
+  .friend-tile:focus-visible {
+    outline: 2px solid var(--dot);
+    outline-offset: 3px;
   }
 
   /* The name that person publishes under, over the box, as a session's name sits over its box on the schedule. */
@@ -233,11 +265,45 @@
 
   /* A friend is a name set in type: no picture, no logo. */
   .friend-name {
-    font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.05;
     color: var(--ink);
+  }
+
+  /* One small picture for each kind of page the card holds: Instagram, X, YouTube, a video, a website. */
+  .friend-places {
+    display: flex;
+    gap: 0.375rem;
+    color: var(--ink-soft);
+  }
+
+  .friend-places svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .friend-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .friend-more svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    transition: transform 200ms ease;
+  }
+
+  .friend-tile:hover .friend-more svg {
+    transform: translateX(3px);
   }
 
   .friend-label {
@@ -246,6 +312,64 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
+  }
+
+  /* ---- the card a tile opens: the name, one plain line, their own pages, their own words, and why they are here */
+
+  .friend-card {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .friend-card-as {
+    margin-top: -0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .friend-links {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+  }
+
+  .friend-link {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ground) 55%, transparent);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition:
+      border-color 160ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .friend-link:hover {
+    border-color: var(--dot);
+    box-shadow: var(--glow-dot);
+  }
+
+  .friend-link-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--dot);
+  }
+
+  .friend-link-out {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    margin-left: auto;
+    color: var(--dot);
   }
 
   .friend-own blockquote {
@@ -260,9 +384,9 @@
     margin-top: 0.5rem;
   }
 
-  .friend-beside-text {
+  .friend-why-text {
     margin-top: 0.375rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.55;
     color: var(--ink-soft);
   }
@@ -272,18 +396,18 @@
     line-height: 1.4;
   }
 
-  .friend .cite-plain {
+  .friend-card .cite-plain,
+  .friends-shout .cite-plain {
     text-decoration: none;
   }
 
-  /* The link: the page that person publishes. It sits at the foot of the box, whatever the box holds. */
+  /* A link that leads away, drawn as a pill: on the shout-out. */
   .friend-door {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-top: auto;
     padding: 0 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -306,6 +430,63 @@
   .friend-door:hover {
     border-color: var(--dot);
     box-shadow: var(--glow-dot);
+  }
+
+  /* ---- the shout-out, under the row */
+
+  .friends-shout {
+    padding-block: 0 clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .friends-shout-box {
+    display: grid;
+    max-width: 40rem;
+    justify-items: start;
+    gap: 0.625rem;
+    padding: 1.25rem 1.25rem 1.375rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+  }
+
+  .friends-shout .friend-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .friends-shout .friend-label svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--dot);
+  }
+
+  .friends-shout-name {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .friends-shout-line {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .friends-shout-quote {
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  .friends-shout .friend-door {
+    margin-top: 0.375rem;
+  }
+
+  .friends-shout-note {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
   }
 
   /* Under the row: how it is ordered, and the three buttons that hold it or move it by one tile. */
@@ -409,6 +590,9 @@
     }
 
     .friend-door,
+    .friend-link,
+    .friend-tile,
+    .friend-more svg,
     .friends-button {
       transition: none;
     }
