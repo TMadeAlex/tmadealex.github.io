@@ -7,6 +7,7 @@ import {
   TrophyIcon,
   WarningIcon,
   WaveSineIcon,
+  YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import Holding from "@/components/Holding";
 import PageTitle from "@/components/PageTitle";
@@ -253,6 +254,11 @@ export default function TradingView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <p className="tools-renamed">
+          {trading.tools.renamed.text}{" "}
+          <span lang="en">“{trading.tools.renamed.quote}”</span>
+        </p>
+        <Translation text={trading.tools.renamed.translation} />
         <p className="tools-risk">
           {trading.tools.risk}{" "}
           <a href="#risk" className="text-link">
@@ -263,6 +269,31 @@ export default function TradingView({ locale }: { locale: Locale }) {
 
       <Section id="host" title={host.title} intro={<p>{host.text}</p>}>
         <Quote quote={host.quote} size="large" />
+        {/* Elsewhere: a video on another channel, by its title, channel, day and link only. */}
+        <div className="elsewhere">
+          <h3 className="elsewhere-title">{host.elsewhere.title}</h3>
+          <ul className="elsewhere-list">
+            {host.elsewhere.list.map((video) => (
+              <li key={video.id} className="elsewhere-item">
+                <p className="tool-kind">
+                  {video.channel} · {video.day}
+                </p>
+                <p className="elsewhere-name" lang="en">
+                  {video.title}
+                </p>
+                <Translation text={video.translation} />
+                <p className="elsewhere-note">{video.note}</p>
+                <p className="tool-action">
+                  <a href={video.href} rel="noopener noreferrer" className="text-link">
+                    <YoutubeLogoIcon weight="duotone" aria-hidden="true" className="text-link-icon" />
+                    {host.elsewhere.open}
+                    <ArrowUpRightIcon aria-hidden="true" className="text-link-icon" />
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <section id="chair" className="frame chair" aria-labelledby="chair-title">

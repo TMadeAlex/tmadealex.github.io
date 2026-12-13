@@ -33,9 +33,9 @@ export const schedule = {
       name: "New York AM Session",
       short: "NY AM",
       markets: "NQ + ES",
-      start: "09:30",
+      start: "09:00",
       end: "11:30",
-      posted: "9:30–11:30am ET",
+      posted: "9–11:30am ET",
     },
     {
       id: "asia",
@@ -48,9 +48,9 @@ export const schedule = {
     },
   ] as Session[],
 
-  /* His own words for the schedule, and where they were read. */
+  /* His own words for the schedule, and where they were read (his X bio, read again on 12 December 2026). */
   posted: {
-    text: "Live trading Monday-Friday NY AM 9:30-11:30am + Asia 8-10pm EST",
+    text: "Live trading Monday-Friday NY AM 9-11:30am + Asia 8-10pm EST",
     source: "xBio",
   } as Cited & { text: string; translation?: string },
 

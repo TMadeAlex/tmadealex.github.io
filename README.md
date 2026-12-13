@@ -18,7 +18,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact. [`/friends/`](https://tmadealex.github.io/friends/) is a page of thanks to the people he stands beside in public, each linked to a page that person publishes. One more address, [`/lost/`](https://tmadealex.github.io/lost/), lists every door of the site on one page (*Lost?* in the menu and in the bar at the foot of every page); a wrong address opens onto the same page, so nobody is left lost.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website at [tmadealex.github.io](https://tmadealex.github.io/), in TMade Alex's TRADERMADE colours. Four pages: the front page (who he is, when he trades live in each visitor's own time, where to watch free and where the community is), trading, photography and contact. [`/friends/`](https://tmadealex.github.io/friends/) is a page of thanks to the people he stands beside: a row of names that never ends, each opening a card with that person's own pages (in Explore at the top). One more address, [`/lost/`](https://tmadealex.github.io/lost/), lists every door of the site on one page (*Lost?* in the menu and in the bar at the foot of every page); a wrong address opens onto the same page, so nobody is left lost.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** TMade Alex. A member of his community set it up as a gift. Every page says so near its top, and says that Alex decides what stays.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Nothing. Everything below is how the site works and who holds the keys. None of it needs doing.
 
@@ -33,12 +33,12 @@ Every word and every setting lives in one folder, [`src/data`](./src/data). Noth
 | The name, the gift line, the menu, the colours, the footer, the never-lost page (`lost`) and the words for a wrong address (`notFound`), the small words on buttons, and the three switches | [`src/data/site.ts`](./src/data/site.ts) |
 | The front page | [`src/data/home.ts`](./src/data/home.ts) |
 | When he streams (in Eastern time; the site shows each visitor their own time) | [`src/data/schedule.ts`](./src/data/schedule.ts) |
-| The trading page: the sessions, the names used on stream, the figures, the risk note, and two free tools from his community (each as its own listing words it) | [`src/data/trading.ts`](./src/data/trading.ts) |
+| The trading page: the sessions, the names used on stream, the figures, the risk note, and a free tool from his community, Relay (as its own listing words it) | [`src/data/trading.ts`](./src/data/trading.ts) |
 | The photography page | [`src/data/photography.ts`](./src/data/photography.ts) |
 | The pictures in the photography gallery (the files themselves go in [`public/gallery/`](./public/gallery)) | [`src/data/gallery.ts`](./src/data/gallery.ts) |
 | The contact page: links only | [`src/data/contact.ts`](./src/data/contact.ts) |
 | His name, three ways: the three drawings of it, and where each one sits (the files are in [`public/marks/`](./public/marks)) | [`src/data/marks.ts`](./src/data/marks.ts) |
-| The friends page: one entry for each person, with the page each line was read on and the day | [`src/data/friends.ts`](./src/data/friends.ts) |
+| The friends page: one entry for each person, with their own pages, the page each line was read on and the day, and why they are there | [`src/data/friends.ts`](./src/data/friends.ts) |
 | What the site remembers: the list the cookie's card shows, and every word on that card | [`src/data/remembers.ts`](./src/data/remembers.ts) |
 | Where every figure and quotation was read | [`src/data/sources.ts`](./src/data/sources.ts) |
 | Everything above, in Spanish (see *In Spanish* below) | [`src/data/es/`](./src/data/es) |

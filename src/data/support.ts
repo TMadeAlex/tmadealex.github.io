@@ -54,11 +54,16 @@ export const support = {
       action: { kind: "link", label: "TRADERMADE on Whop", href: "https://whop.com/tradermade/" },
     },
     {
+      /*
+       * Deals of any kind he publishes himself, not only with prop firms (Christopher, 12 December 2026: "sometimes it
+       * worked for other deals like TradeCopia and such too"). Only his own words are quoted, and no deal is named
+       * here that he has not published.
+       */
       id: "code",
       icon: "code",
       place: "His code",
-      title: "Prop firm deals",
-      text: "From his stream descriptions.",
+      title: "Deals he publishes",
+      text: "Prop firms and other deals, as he names them on his own pages. His stream descriptions say:",
       quote: { text: "Prop firm deals: use code TMADE", source: "streamDescriptions" },
       action: { kind: "copy", code: "TMADE" },
     },

@@ -14,6 +14,7 @@ import {
   LinkedinLogoIcon,
   PlanetIcon,
   StorefrontIcon,
+  TreeStructureIcon,
   XLogoIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
@@ -37,6 +38,7 @@ const placeIcons = {
   github: GithubLogoIcon,
   code: CodeIcon,
   log: PlanetIcon,
+  map: TreeStructureIcon,
 };
 
 /** A short list of links that leave this site, each with its picture. */
@@ -137,7 +139,7 @@ export default function LostView({ locale, wrongAddress = false }: LostViewProps
       </Section>
 
       <Section id="behind" title={t.behind.title} intro={<p>{t.behind.intro}</p>}>
-        <Places links={[site.source.home, { label: site.source.label, href: site.source.href, icon: "code" }, site.source.log]} />
+        <Places links={[site.source.home, { label: site.source.label, href: site.source.href, icon: "code" }, site.source.log, site.source.map]} />
         {/* The door to the earlier versions of this site. Shown only when `linked` in src/data/earlier.ts is true. */}
         {earlier.linked ? (
           <p className="lost-earlier">

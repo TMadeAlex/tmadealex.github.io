@@ -40,15 +40,17 @@ const corrected = "Not kept as a version: one line on it was corrected on 3 Dece
 export const earlier = {
   /*
    * THE SWITCH. false: no page of this site links to the list; it is reached only by its own address
-   * (/earlier/). true: the never-lost page shows a door to it, under "Behind this site".
+   * (/earlier/). true: it is always one click away: in the GitHub menu at the top, in the foot of every page,
+   * and on the never-lost page, under "Behind this site" (the three sister sites' shared bones, 12 December 2026).
    * It changes only when TMade Alex says so. Switched on by Christopher on 7 December 2026, so that
    * TMade Alex can find it easily and switch it off himself if he would rather.
    */
   linked: true,
 
   href: "/earlier/",
-  /* The door on the never-lost page, shown only when `linked` is true. */
+  /* The door on the never-lost page, and its short name in the GitHub menu and the foot. Shown only when `linked` is true. */
   door: "Earlier versions of this site",
+  short: "Earlier versions",
 
   kicker: "Earlier versions",
   title: "This site, as it was",
@@ -128,6 +130,14 @@ export const earlier = {
       line: "A page of thanks to the people he stands beside, each of the three drawings of his name in a place of its own, and a cookie that shows everything the site keeps.",
       entry: `${log}/2026-12-12-friends-three-marks-and-the-cookie/`,
       open: true,
+    },
+    {
+      id: "friends-you-can-open",
+      name: "Friends you can open",
+      day: "12 December 2026",
+      line: "Each friend opens a card with their own pages, the row of friends never ends, and the bar and the foot are laid out as on the two sister sites.",
+      entry: `${log}/2026-12-12-friends-you-can-open-and-the-shared-bones/`,
+      open: true,
       now: true,
     },
   ] as Version[],
@@ -141,6 +151,8 @@ export const earlier = {
     there: process.env.NEXT_PUBLIC_PREVIEW === "1",
     label: "Coming",
     name: "The preview",
+    /* Its name in the GitHub menu. */
+    short: "Preview",
     line: "What is being made ready for this site. It is not live yet, and it may change.",
     href: "/preview/",
     open: "Open the preview",

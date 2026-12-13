@@ -55,7 +55,7 @@ export const trading: typeof en = {
     tape: "Sus palabras",
     approach: {
       title: "Llegando al escritorio",
-      lines: ["NQ + ES", "NY AM 9:30–11:30 ET · Asia 8–10 p. m. ET", "Gráficos, nombres, cifras"],
+      lines: ["NQ + ES", "NY AM 9–11:30 ET · Asia 8–10 p. m. ET", "Gráficos, nombres, cifras"],
       ready: "Listo",
     },
     pills: {
@@ -154,6 +154,19 @@ export const trading: typeof en = {
     title: "Del otro lado del escritorio",
     text: "También es anfitrión: Meet the Trader, en el canal de YouTube de FundedNext, donde conversa con otros traders sobre su camino.",
     quote: { ...en.host.quote, translation: "Muy bien, familia, bienvenidos al show. Bienvenidos a Meet the Traders." },
+    elsewhere: {
+      ...en.host.elsewhere,
+      title: "En otros lugares",
+      list: [
+        {
+          ...en.host.elsewhere.list[0],
+          translation: "De JP Morgan a CEO de Prop Firm Match: Kathy Lien explica qué sigue para PFM",
+          day: "12 de diciembre de 2026",
+          note: "En YouTube. La página del video lo nombra «Alex»; que es TMade Alex es palabra del miembro de su comunidad que hizo este sitio, que lo vio, dada el 12 de diciembre de 2026.",
+        },
+      ],
+      open: "Verlo en YouTube",
+    },
   },
 
   community: {
@@ -178,27 +191,25 @@ export const trading: typeof en = {
 
   tools: {
     ...en.tools,
-    title: "Dos herramientas gratis",
-    text: "Extensiones de Chrome de TraderMade, gratis, según cada ficha. Este sitio solo las señala.",
-    warning:
-      "Las dos copian órdenes reales entre cuentas de trading y manejan los datos de acceso de esas cuentas. Lee cada ficha completa antes de instalar nada.",
+    title: "Una herramienta gratis",
+    text: "Una extensión de Chrome de TraderMade, gratis, según su ficha. Este sitio solo la señala.",
+    warning: "Copia órdenes reales entre cuentas de trading. Lee su ficha completa antes de instalar nada.",
     kind: "Extensión de Chrome gratis",
     list: [
       {
         ...en.tools.list[0],
-        translation: "Grupos de copia, P&L, bloqueos, líneas de break-even y de pérdida máxima, herramientas TP/SL en el gráfico, indicadores de TMADE.",
-        maker: "Hecha por @DroobyTrades de TraderMade.",
-        official: "No es un producto oficial de MyFundedPerps.",
-      },
-      {
-        ...en.tools.list[1],
-        translation: "Copia operaciones entre tus cuentas de Vest en grupos, sigue el P&L, pide pagos.",
-        maker: "Hecha por @DroobyTrades de TraderMade.",
-        official: "Hecha por la comunidad, no es un producto oficial de Vest.",
+        translation: "Copia cada operación en tus cuentas de Vest y MyFundedPerps. Una operación, todas las cuentas.",
+        maker: "Es una herramienta independiente hecha por @DroobyTrades de TraderMade.",
+        official: "No es un producto oficial de Vest ni de MyFundedPerps, y no está afiliada a ninguna de las dos.",
       },
     ],
+    renamed: {
+      ...en.tools.renamed,
+      text: "Relay es el nuevo nombre de los dos hubs de TMADE que esta página mostraba antes. La ficha más antigua lo dice ella misma:",
+      translation: "TMADE x My Funded Perps Hub ahora es RELAY",
+    },
     link: "Su ficha en la Chrome Web Store (en inglés)",
-    read: "Según su ficha, leída el 3 de diciembre de 2026",
+    read: "Según su ficha, leída el 12 de diciembre de 2026",
     risk: "Nada en este sitio es asesoría financiera. Operar futuros implica un riesgo sustancial de pérdida.",
     riskLink: "La nota de riesgo",
   },
