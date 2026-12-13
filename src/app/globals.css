@@ -1006,6 +1006,47 @@
     color: var(--ink-soft);
   }
 
+  /* Elsewhere: a video on another channel where he sits on the other side of the desk. */
+  .elsewhere {
+    margin-top: 2.5rem;
+    max-width: 44rem;
+  }
+
+  .elsewhere-title {
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .elsewhere-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .elsewhere-item {
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+  }
+
+  .elsewhere-name {
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .elsewhere-note {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
   /* Where the two older names went: Relay is what they are called now. */
   .tools-renamed {
     margin-top: 1.75rem;

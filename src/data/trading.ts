@@ -243,6 +243,31 @@ export const trading = {
       source: "meetTheTrader",
       at: 28,
     } as Quote,
+
+    /*
+     * Elsewhere: a video on another channel where he sits on the other side of the desk. Its title, its channel,
+     * its day and its link, and nothing else: no quotation from it, no figure, nothing about the channel beyond the
+     * title.
+     *
+     * Kathy Lien on Prop Firm Match: the video's page (read 12 December 2026) names the one who sits down with her
+     * only as "Alex". That it is TMade Alex is Christopher's word of 12 December 2026, who watched it. The page
+     * below says so in its own way: the site does not name the member who made it.
+     */
+    elsewhere: {
+      title: "Elsewhere",
+      list: [
+        {
+          id: "pfm-kathy-lien",
+          title: "From JP Morgan to Prop Firm Match CEO: Kathy Lien Explains What is Next for PFM",
+          translation: undefined as string | undefined,
+          channel: "Prop Firm Match",
+          day: "12 December 2026",
+          href: "https://www.youtube.com/watch?v=8oHY1_wMNZI",
+          note: "On YouTube. The video's page names him “Alex”; that it is TMade Alex is the word of the member of his community who made this site, who watched it, given on 12 December 2026.",
+        },
+      ],
+      open: "Watch it on YouTube",
+    },
   },
 
   community: {

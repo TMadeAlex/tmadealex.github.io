@@ -154,6 +154,19 @@ export const trading: typeof en = {
     title: "Del otro lado del escritorio",
     text: "También es anfitrión: Meet the Trader, en el canal de YouTube de FundedNext, donde conversa con otros traders sobre su camino.",
     quote: { ...en.host.quote, translation: "Muy bien, familia, bienvenidos al show. Bienvenidos a Meet the Traders." },
+    elsewhere: {
+      ...en.host.elsewhere,
+      title: "En otros lugares",
+      list: [
+        {
+          ...en.host.elsewhere.list[0],
+          translation: "De JP Morgan a CEO de Prop Firm Match: Kathy Lien explica qué sigue para PFM",
+          day: "12 de diciembre de 2026",
+          note: "En YouTube. La página del video lo nombra «Alex»; que es TMade Alex es palabra del miembro de su comunidad que hizo este sitio, que lo vio, dada el 12 de diciembre de 2026.",
+        },
+      ],
+      open: "Verlo en YouTube",
+    },
   },
 
   community: {
