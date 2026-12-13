@@ -38,6 +38,8 @@ interface DeskPanelProps {
   children?: ReactNode;
   /** The name its title and line are known by. Two panels open at once (a card, and the way out over it) each need their own. */
   id?: string;
+  /** A small line straight under the title: a friend's handle. */
+  sub?: string;
 }
 
 /**
@@ -53,7 +55,7 @@ interface DeskPanelProps {
  * out of that object as it opens; for a device that asks for less motion it
  * simply appears.
  */
-export default function DeskPanel({ open, variant, title, line, icon: PanelIcon, leave, words, from, still, onClosed, bar, children, id = "chair-panel" }: DeskPanelProps) {
+export default function DeskPanel({ open, variant, title, line, icon: PanelIcon, leave, words, from, still, onClosed, bar, children, id = "chair-panel", sub }: DeskPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const goRef = useRef<HTMLAnchorElement>(null);
   const fromRef = useRef(from);
@@ -128,6 +130,7 @@ export default function DeskPanel({ open, variant, title, line, icon: PanelIcon,
             </header>
           )}
 
+          {sub && !station ? <p className="chair-card-sub">{sub}</p> : null}
           {leave ? (
             <div className="chair-leave">
               <p id={`${id}-line`} className="chair-leave-line">

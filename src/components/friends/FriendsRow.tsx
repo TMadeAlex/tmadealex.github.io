@@ -104,7 +104,6 @@ function FriendCard({ person, words, jump }: { person: Friend; words: Friends["r
   const linked = (href: string) => person.links.some((link) => link.href === href);
   return (
     <div className="friend-card">
-      {person.as ? <p className="friend-card-as">{person.as}</p> : null}
       <div className="friend-card-pages">
         <h3 className="friend-label">{words.pages}</h3>
         <ul className="friend-links">
@@ -450,6 +449,7 @@ export default function FriendsRow({ people, words, leave, shout, jump }: Friend
         variant="card"
         title={person?.name ?? ""}
         line={person?.line ?? ""}
+        sub={person?.as}
         icon={HandHeartIcon}
         leave={null}
         words={{ close: leave.close, back: leave.back, leave }}

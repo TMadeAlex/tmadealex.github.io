@@ -321,8 +321,9 @@
     gap: 1.5rem;
   }
 
-  .friend-card-as {
-    margin-top: -0.75rem;
+  /* The handle, straight under the name (DeskPanel's `sub`). */
+  .chair-card-sub {
+    margin: 0.125rem 0 0 2.375rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.06em;

@@ -161,7 +161,7 @@ export default function StatusBar({ sessions, days, zone, posted, words, source,
         </button>
         <a href={source.home.href} rel="noopener noreferrer" className="status-link" title={source.home.label} aria-label={source.home.label}>
           <GithubLogoIcon weight="duotone" aria-hidden="true" />
-          <span className="status-wide-word">{source.home.short}</span>
+          <span className="status-home-word">{source.home.short}</span>
         </a>
         <a href={source.href} rel="noopener noreferrer" className="status-link" title={source.label} aria-label={source.label}>
           <CodeIcon weight="duotone" aria-hidden="true" />
