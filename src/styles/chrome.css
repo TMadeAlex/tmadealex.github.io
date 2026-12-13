@@ -205,8 +205,7 @@
     background: color-mix(in oklab, var(--dot) 12%, transparent);
   }
 
-  .nav-menu-word,
-  .nav-lost-word {
+  .nav-menu-word {
     display: none;
   }
 
@@ -405,9 +404,8 @@
    *   32rem         the word "Support"
    *   40rem         the word "Contact"
    *   under 72rem   all of these with the menu button and its panel
-   *   72rem         the pages, the map of every door, Explore and GitHub as pictures, the language, the look,
-   *                 Support, and Contact as a picture again
-   *   78rem         the word "Lost?" beside its map
+   *   72rem         the pages, Explore and GitHub as pictures, the language, the look, Support, and Contact as a
+   *                 picture again ("Lost?" is in Explore and the foot since 12 December, not in the bar itself)
    *   80rem         the PARTY_MODE button
    *   88rem         the words "Explore" and "GitHub" (spec 15: pictures alone while the bar is tight)
    *   92rem         the word "PARTY_MODE"
@@ -459,12 +457,6 @@
   @media (min-width: 72rem) and (max-width: 91.99rem) {
     .nav-pill {
       padding-inline: 0.6rem;
-    }
-  }
-
-  @media (min-width: 78rem) {
-    .nav-lost-word {
-      display: inline;
     }
   }
 
@@ -988,9 +980,20 @@
     display: none;
   }
 
-  .status-links-more {
+  /* The side with more out of sight fades out, and has its arrow. */
+  .status-links-right {
     mask-image: linear-gradient(to right, black calc(100% - 1.75rem), transparent);
     -webkit-mask-image: linear-gradient(to right, black calc(100% - 1.75rem), transparent);
+  }
+
+  .status-links-left {
+    mask-image: linear-gradient(to right, transparent, black 1.75rem);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 1.75rem);
+  }
+
+  .status-links-left.status-links-right {
+    mask-image: linear-gradient(to right, transparent, black 1.75rem, black calc(100% - 1.75rem), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 1.75rem, black calc(100% - 1.75rem), transparent);
   }
 
   .status-link {
@@ -1017,6 +1020,11 @@
   .status-more {
     margin-left: -0.5rem;
     cursor: pointer;
+  }
+
+  .status-more-left {
+    margin-left: 0;
+    margin-right: -0.5rem;
   }
 
   /* The words beside the pictures, as the room allows. Each link keeps its name for a screen reader and as a tooltip. */

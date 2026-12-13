@@ -222,8 +222,9 @@ function NavDropdown({ id, label, icon: PillIcon, groups, labelClass }: NavDropd
  * The menu, fixed at the top of the screen on frosted glass, laid out as the three sister sites lay theirs
  * (Erkan's house, Rhebe's ride and this one share where things are): his name (the one-line drawing of it,
  * src/components/Mark.tsx), the home mark, and after a pipe the page you are on; the pages as pills with their
- * pictures (a glowing pill slides to the page you are on); "Lost?" (the never-lost page: every door on one
- * page); Explore (the friends page and the never-lost page, then his own pages elsewhere); GitHub (his home
+ * pictures (a glowing pill slides to the page you are on); Explore (the friends page and "Lost?", the never-lost
+ * page with every door on one page, then his own pages elsewhere: since 12 December "Lost?" lives there and in the
+ * foot, not in the bar itself); GitHub (his home
  * there, this site's source, what changed, the map of his home, the earlier versions of this site, and the
  * preview when one is published); the language, the night and morning looks, PARTY_MODE, Support, and Contact
  * straight after it. When the bar is tight, Explore and GitHub show their pictures alone.
@@ -368,21 +369,6 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 </li>
               );
               })}
-            <li>
-              <Link
-                href={lost.href}
-                aria-current={here === lost.href ? "page" : undefined}
-                aria-label={lost.label}
-                title={lost.label}
-                className="nav-pill nav-pill-lost"
-              >
-                {here === lost.href ? (
-                  <motion.span layoutId="nav-here" className="nav-pill-here" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-                ) : null}
-                <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />
-                <span className="nav-lost-word">{lost.door}</span>
-              </Link>
-            </li>
           </ul>
 
           <span className="nav-rule" aria-hidden="true" />
@@ -468,12 +454,6 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 </li>
               );
             })}
-            <li>
-              <Link href={lost.href} className="drawer-link" aria-current={here === lost.href ? "page" : undefined}>
-                <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />
-                <span>{lost.door}</span>
-              </Link>
-            </li>
           </ul>
 
           <p className="drawer-heading drawer-sub">{explore.label}</p>
@@ -482,6 +462,12 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
               <Link href={friends.href} className="drawer-link" aria-current={here === friends.href ? "page" : undefined}>
                 <HandHeartIcon weight="duotone" aria-hidden="true" className="nav-icon" />
                 <span>{friends.door}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href={lost.href} className="drawer-link" aria-current={here === lost.href ? "page" : undefined}>
+                <MapTrifoldIcon weight="duotone" aria-hidden="true" className="nav-icon" />
+                <span>{lost.door}</span>
               </Link>
             </li>
             {explore.links.map((link) => (
