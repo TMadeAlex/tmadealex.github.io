@@ -1,0 +1,18 @@
+/* The replay page's own look, scoped to .replay. It takes its words' colour and its theme from the site; only the
+   button wears the home's colour, chosen so its words read on it (contrast checked when written). */
+.replay{--btn:#1f7f82;--btn-ink:#ffffff;width:100%;max-width:62rem;margin:0 auto;padding:2.5rem 1.25rem 3rem;box-sizing:border-box}
+.replay .replay-kicker{margin:0 0 .25rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.replay h1{margin:0 0 .5rem;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.15}
+.replay .replay-lede{margin:0 0 1.25rem;max-width:46rem;line-height:1.55}
+.replay .replay-calm{margin:0 0 1rem;padding:.6rem .8rem;border-left:4px solid var(--btn);background:color-mix(in srgb,currentColor 7%,transparent);border-radius:6px;max-width:46rem;line-height:1.5}
+.replay .replay-calm[hidden]{display:none}
+.replay .replay-scene{margin:0 0 1.6rem;padding:0;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:14px;overflow:hidden}
+.replay .replay-scene img{display:block;width:100%;height:auto}
+.replay figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.75rem 1rem .9rem;line-height:1.45}
+.replay .replay-words{flex:1 1 20rem;min-width:0}
+.replay .replay-name{display:block;font-weight:700}
+.replay .replay-alt{display:block;opacity:.82;font-size:.92rem}
+.replay .replay-btn{flex:0 0 auto;font:inherit;font-weight:700;font-size:.95rem;padding:.55rem 1rem;min-height:44px;border-radius:999px;border:2px solid color-mix(in srgb,currentColor 35%,var(--btn));background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.replay .replay-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.replay .replay-say{flex:1 0 100%;min-height:1.2em;margin:0;font-size:.9rem;opacity:.82}
+.replay .replay-note{opacity:.82;font-size:.9rem;max-width:46rem;line-height:1.5}
