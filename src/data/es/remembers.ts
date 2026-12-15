@@ -27,7 +27,7 @@ const words: Record<string, { name: string; text: string }> = {
   },
   "tmadealex-arrival": {
     name: "La bienvenida",
-    text: "Que la bienvenida ya se mostró aquí una vez, para que no se abra sola otra vez: la cifra «1».",
+    text: "Que la bienvenida ya se mostró aquí, para que no se abra sola otra vez: la cifra de su ronda, «2». Cuando cambia la forma de recordarla, la ronda sube y todos ven la bienvenida una vez más.",
   },
   "tmadealex-remember": {
     name: "Tu respuesta",

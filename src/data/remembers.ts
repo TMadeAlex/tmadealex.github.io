@@ -68,7 +68,7 @@ export const remembers = {
     {
       key: "tmadealex-arrival",
       name: "The welcome",
-      text: "That the welcome has been shown here once, so it does not open by itself again: the figure “1”.",
+      text: "That the welcome has been shown here, so it does not open by itself again: the figure of its round, “2”. When the way it is remembered changes, the round goes up and everyone is shown the welcome once more.",
       shown: true,
     },
   ] as Kept[],
