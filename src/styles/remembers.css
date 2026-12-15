@@ -116,6 +116,28 @@
     border-top: 1px solid var(--line);
   }
 
+  /* The way back to the welcome, under the card's words (Dec 13). */
+  .remembers-again {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .remembers-again span {
+    flex: 1 1 15rem;
+  }
+
+  .remembers-welcome {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
   /* The one button stays in sight at the foot of the card, however long the list is. */
   .remembers-action {
     position: sticky;

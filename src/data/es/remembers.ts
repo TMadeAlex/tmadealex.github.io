@@ -66,6 +66,15 @@ export const remembers: Remembers = {
   nothing: "nada",
   kept: "hay algo guardado",
 
+  fetched: "Lo que se trae de otros sitios",
+  fetchedFrom: [
+    { host: "images.squarespace-cdn.com", what: "sus fotos en la página de fotografía, mostradas desde su propio sitio de fotografía (Squarespace sirve sus imágenes desde aquí)" },
+    { host: "i.ytimg.com", what: "las cuatro imágenes de video de la portada: las miniaturas propias de YouTube de los videos que abren" },
+  ],
+
+  welcomeLead: "La bienvenida de tu primera visita, donde elegiste el idioma, el aspecto y la primera puerta, se vuelve a abrir desde aquí, y desde Bienvenida otra vez en la barra al pie de cada página.",
+  welcome: "Bienvenida otra vez",
+
   sent: "No se envía nada a ninguna parte, y no se usan cookies: la galleta de la esquina es un dibujo. No hay rastreadores ni formularios. Una página le pide a este sitio sus archivos, a su propio sitio de fotografía sus fotos y a YouTube cuatro imágenes de video; esos dos ven una visita, como cualquier servidor de imágenes.",
 
   ask: "Pedirle a este sitio que no recuerde",

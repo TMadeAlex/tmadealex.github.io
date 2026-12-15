@@ -111,6 +111,18 @@ export const remembers = {
   nothing: "nothing",
   kept: "something is kept",
 
+  /* What is fetched from elsewhere (the pattern's 1.1 row, Christopher's word of Dec 12), each address with what comes
+     from it. Checked against the built pages. */
+  fetched: "What is fetched from elsewhere",
+  fetchedFrom: [
+    { host: "images.squarespace-cdn.com", what: "his photographs on the photography page, shown from his own photography site (Squarespace serves its pictures from here)" },
+    { host: "i.ytimg.com", what: "the four video pictures on the front page: YouTube's own thumbnails of the videos they open" },
+  ],
+
+  /* The way back to the welcome, from the card (Christopher's word of Dec 12: "without having to go incognito"). */
+  welcomeLead: "The welcome of your first visit, where you chose the language, the look and the first door, opens again from here, and from Welcome again in the bar at the foot of every page.",
+  welcome: "Welcome again",
+
   sent: "Nothing is sent anywhere, and no cookies are set: the cookie in the corner is a drawing. There are no trackers and no forms. A page asks this site for its files, his own photography site for his photographs and YouTube for four video pictures; those two see a visit, as any picture server does.",
 
   /* The one button, and what it says once it has been pressed. */
