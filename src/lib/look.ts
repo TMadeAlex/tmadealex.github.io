@@ -32,8 +32,14 @@ const LOOK_KEY = "tmadealex-look";
 const PARTY_KEY = "tmadealex-party";
 const PILL_KEY = "tmadealex-pill";
 const GRAPHICS_KEY = "tmadealex-graphics";
-/** That the welcome has been shown once: the figure "1". */
+/** That the welcome has been shown, as the figure of its round. */
 const ARRIVAL_KEY = "tmadealex-arrival";
+/**
+ * The welcome's round (Christopher, Dec 14, 2026: everyone meets each welcome "once more"). Before, the figure "1"
+ * was kept; a visitor with an earlier round is shown the welcome once more, and then it is remembered as before.
+ * Raise it to show the welcome to everyone once more again.
+ */
+const ARRIVAL_ROUND = "2";
 /** The visitor's answer, kept only after they ask the site not to remember: the one word "no". */
 const REMEMBER_KEY = "tmadealex-remember";
 
@@ -83,7 +89,7 @@ function remember(key: string, value: string | null) {
 export function arrivedBefore(): boolean | null {
   if (!mayRemember()) return null;
   try {
-    return localStorage.getItem(ARRIVAL_KEY) === "1";
+    return localStorage.getItem(ARRIVAL_KEY) === ARRIVAL_ROUND;
   } catch {
     return null;
   }
@@ -91,7 +97,7 @@ export function arrivedBefore(): boolean | null {
 
 /** Keeps that the welcome has been shown, so it does not open by itself again. */
 export function rememberArrival() {
-  remember(ARRIVAL_KEY, "1");
+  remember(ARRIVAL_KEY, ARRIVAL_ROUND);
 }
 
 /**
