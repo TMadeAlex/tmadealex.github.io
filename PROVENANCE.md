@@ -56,7 +56,11 @@ repository (`logo/`). **None is chosen yet. The name is his, and they come down 
 | --- | --- | --- |
 | `public/marks/tmade-alex-ta-clear-on-light.svg`, `-on-dark.svg` | "TA.", with a clear ground | the browser tab: the deep teal letters on a light tab bar, the white ones on a dark one |
 | `public/icon-32.png`, `public/icon-32-on-dark.png` | "TA.", 32 px, drawn from those two | the tab, in a browser that does not take an SVG icon |
-| `public/apple-touch-icon.png` | "TMade" over "Alex.", 180 px, white letters on a clear ground | a phone's home screen (iOS paints a clear ground black) |
+| `public/apple-touch-icon-night.png`, `public/phone-night-192.png`, `-512.png` | "TMade" over "Alex.", white letters on the night ground `#0c1719`, filled to the edges, the letters inside Android's safe zone (15 December 2026, Christopher's lean) | a phone's home screen and the manifest: **the live form** (`PHONE_ICON` in `src/data/phone-icon.ts`) |
+| `public/apple-touch-icon-morning.png`, `public/phone-morning-192.png`, `-512.png` | the same letters in deep teal on the morning ground `#d5eaec` | kept for a swap: one word in `src/data/phone-icon.ts` |
+| `public/apple-touch-icon.png` | a copy of the night form | for pages that name no phone icon. `scripts/make-share-cards.py` still draws this file with a clear ground: after running it, copy the live form back over it |
+| `public/phone-monochrome-512.png` | the letters' outline in white on a clear ground | the manifest's single-colour picture, for phones that tint icons to their theme |
+| `public/marks/tmade-alex-ta-clear-light-or-dark.svg` | "TA." in one file holding both clear forms, picking one by the device's setting | the tab, for Firefox (which skips `media`) |
 | `public/icon-512.png`, `public/icon-512-on-dark.png` | "TMade" over "Alex.", 512 px, deep teal letters and white letters | apps, and anywhere a large icon is asked for |
 | `public/icon.svg`, `public/icon-tmade-alex.svg` | "TA." and "TMade" over "Alex.", each on the dark circle with its thin ring | **retired on 12 December 2026**: kept as they were drawn, no longer linked from any page. The icons were made from these until then |
 

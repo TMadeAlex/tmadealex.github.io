@@ -19,6 +19,7 @@ import { shareMetadata } from "@/lib/share";
 import { site } from "@/data/site";
 import "./globals.css";
 import { at, base } from "@/lib/base";
+import { PHONE_ICON } from "@/data/phone-icon";
 
 /*
  * The two typefaces of his TRADERMADE art: a round geometric sans for words, and
@@ -61,6 +62,8 @@ export const metadata: Metadata = {
    */
   icons: {
     icon: [
+      /* One SVG holding both forms, which picks one itself: Firefox reads that, though it skips `media` below. */
+      { url: at("/marks/tmade-alex-ta-clear-light-or-dark.svg"), type: "image/svg+xml" },
       { url: at("/marks/tmade-alex-ta-clear-on-light.svg"), type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
       { url: at("/marks/tmade-alex-ta-clear-on-dark.svg"), type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
       { url: at("/icon-32.png"), sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
@@ -68,8 +71,10 @@ export const metadata: Metadata = {
       { url: at("/icon-512.png"), sizes: "512x512", type: "image/png", media: "(prefers-color-scheme: light)" },
       { url: at("/icon-512-on-dark.png"), sizes: "512x512", type: "image/png", media: "(prefers-color-scheme: dark)" },
     ],
-    /* A phone paints a clear ground itself (iOS paints it black), so the phone's icon is the form with white letters. */
-    apple: [{ url: at("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
+    /* A phone's home screen: "TMade" over "Alex." on its own ground, filled to the edges, so neither iOS (which
+       paints a clear ground black) nor Android (which sets it on white) changes it. Which form is live is one word,
+       PHONE_ICON in src/data/phone-icon.ts; the manifest (src/app/manifest.ts) follows the same word. */
+    apple: [{ url: at(`/apple-touch-icon-${PHONE_ICON}.png`), sizes: "180x180", type: "image/png" }],
   },
   referrer: "no-referrer",
   ...(site.ready ? shareMetadata("home", site.name) : {}),
