@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/earlier/more-doors-for-every-friend/_next/static/chunks/1ua2kfq9s-me6.js"
+4:"/earlier/more-doors-for-every-friend/_next/static/chunks/3khzuc4k2_wun.js"
+5:"/earlier/more-doors-for-every-friend/_next/static/chunks/3d9d-8tw9c0jg.js"
+6:"/earlier/more-doors-for-every-friend/_next/static/chunks/0m2jvyurvwq_s.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:"/earlier/more-doors-for-every-friend/_next/static/chunks/1dd8wo_7abrsg.js"
+e:I[34980,["$3","$4","$5","$6","$d"],"default"]
+f:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4","$5","$6"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+:HL["/earlier/more-doors-for-every-friend/_next/static/chunks/3v0420bx0w84d.css","style"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"lang":"en"}],[["$","link","0",{"rel":"stylesheet","href":"/earlier/more-doors-for-every-friend/_next/static/chunks/3v0420bx0w84d.css","precedence":"next"}],["$","script","script-0",{"src":"/earlier/more-doors-for-every-friend/_next/static/chunks/1dd8wo_7abrsg.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$b"}}]]
+1:[["children",{"s":"replay","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0c1719","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#d5eaec","media":"(prefers-color-scheme: light)"}],["$","meta","4",{"name":"color-scheme","content":"dark light"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Play it again | TMade Alex"}],["$","meta","1",{"name":"description","content":"The pictures on the GitHub page of TMade Alex, each with a button that plays it again."}],["$","link","2",{"rel":"manifest","href":"/earlier/more-doors-for-every-friend/manifest.webmanifest"}],["$","meta","3",{"name":"referrer","content":"no-referrer"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow"}],["$","link","5",{"rel":"canonical","href":"https://tmadealex.github.io/replay/"}],["$","link","6",{"rel":"alternate","hrefLang":"en","href":"https://tmadealex.github.io/replay/"}],["$","link","7",{"rel":"alternate","hrefLang":"es","href":"https://tmadealex.github.io/es/replay/"}],["$","link","8",{"rel":"alternate","hrefLang":"x-default","href":"https://tmadealex.github.io/replay/"}],["$","meta","9",{"property":"og:title","content":"TMade Alex"}],["$","meta","10",{"property":"og:description","content":"Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Set up as a gift by a member of his community."}],["$","meta","11",{"property":"og:url","content":"https://tmadealex.github.io/"}],["$","meta","12",{"property":"og:site_name","content":"TMade Alex"}],["$","meta","13",{"property":"og:locale","content":"en_GB"}],["$","meta","14",{"property":"og:image","content":"https://tmadealex.github.io/social/og-home.png"}],["$","meta","15",{"property":"og:image:type","content":"image/png"}],["$","meta","16",{"property":"og:image:width","content":"1200"}],["$","meta","17",{"property":"og:image:height","content":"630"}],["$","meta","18",{"property":"og:image:alt","content":"TMade Alex, in his TRADERMADE colours: futures trader, live streamer, teacher, entertainer, host of TMade and fashion photographer, over a line of candles."}],["$","meta","19",{"property":"og:locale:alternate","content":"es_US"}],["$","meta","20",{"property":"og:type","content":"website"}],["$","meta","21",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","22",{"name":"twitter:title","content":"TMade Alex"}],["$","meta","23",{"name":"twitter:description","content":"Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Set up as a gift by a member of his community."}],["$","meta","24",{"name":"twitter:image","content":"https://tmadealex.github.io/social/og-home.png"}],["$","meta","25",{"name":"twitter:image:alt","content":"TMade Alex, in his TRADERMADE colours: futures trader, live streamer, teacher, entertainer, host of TMade and fashion photographer, over a line of candles."}],["$","link","26",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/marks/tmade-alex-ta-clear-light-or-dark.svg","type":"image/svg+xml"}],["$","link","27",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/marks/tmade-alex-ta-clear-on-light.svg","type":"image/svg+xml","media":"(prefers-color-scheme: light)"}],["$","link","28",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/marks/tmade-alex-ta-clear-on-dark.svg","type":"image/svg+xml","media":"(prefers-color-scheme: dark)"}],["$","link","29",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/icon-32.png","sizes":"32x32","type":"image/png","media":"(prefers-color-scheme: light)"}],["$","link","30",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/icon-32-on-dark.png","sizes":"32x32","type":"image/png","media":"(prefers-color-scheme: dark)"}],["$","link","31",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/icon-512.png","sizes":"512x512","type":"image/png","media":"(prefers-color-scheme: light)"}],"$L17","$L18","$L19"]}]}],null]}],"$L1a"]}],"p":"$@1b","v":null,"s":"$b"}},"a":"$@1c","u":"$@1d","b":"icvTs-rgiGtZQhBSbcuOY"}
+1e:I[27201,["$3","$4","$5","$6"],"IconMark"]
+11:null
+17:["$","link","32",{"rel":"icon","href":"/earlier/more-doors-for-every-friend/icon-512-on-dark.png","sizes":"512x512","type":"image/png","media":"(prefers-color-scheme: dark)"}]
+18:["$","link","33",{"rel":"apple-touch-icon","href":"/earlier/more-doors-for-every-friend/apple-touch-icon-night.png","sizes":"180x180","type":"image/png"}]
+19:["$","$L1e","34",{}]
+1a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+1d:true
+b:300
+b:C
+1c:0
+9:"$undefined"
+12:"$undefined"
+1b:"$undefined"
