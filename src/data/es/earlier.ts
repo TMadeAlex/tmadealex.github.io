@@ -49,6 +49,11 @@ const words: Record<string, { name: string; day: string; line: string; note?: st
     day: "8 de diciembre de 2026",
     line: "Una luz fría sube por la pared del estudio bajo cada foto, y nada cuelga delante del arte.",
   },
+  "support-as-a-page": {
+    name: "Apoyo, en una página",
+    day: "24 de diciembre de 2026",
+    line: "La lista de la ventana de Apoyo tiene su propia página, en inglés y en español, y Apoyar está al final de cada página.",
+  },
   "more-doors-for-every-friend": {
     name: "Más puertas para cada amigo",
     day: "12 de diciembre de 2026",
