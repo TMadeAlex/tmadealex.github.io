@@ -9,7 +9,7 @@ import { content } from "@/data";
 
 /** The quiet note at the very end of a page, in one language. */
 function EndNote({ locale }: { locale: Locale }) {
-  const { site, friends, earlier } = content(locale);
+  const { site, friends, support, earlier } = content(locale);
   return (
     <footer className="frame site-footer">
       <div className="site-footer-grid">
@@ -33,6 +33,7 @@ function EndNote({ locale }: { locale: Locale }) {
             welcome={site.arrival.again}
             lost={{ href: site.lost.href, door: site.lost.door }}
             friends={{ href: friends.href, door: friends.door }}
+            support={{ href: support.href, label: support.button }}
           />
         </div>
         <div className="footer-lines">

@@ -149,7 +149,7 @@ export default function LostView({ locale, wrongAddress = false }: LostViewProps
       </Section>
 
       <Section id="every-page" title={t.always.title} intro={<p>{t.always.intro}</p>}>
-        <LostWindows words={{ support: support.button, welcome: site.arrival.again, risk: site.status.risk }} />
+        <LostWindows supportHref={localizeHref(locale, support.href)} words={{ support: support.button, welcome: site.arrival.again, risk: site.status.risk }} />
       </Section>
     </div>
   );

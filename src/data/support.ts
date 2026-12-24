@@ -1,5 +1,6 @@
 /*
- * The Support window, opened from the button at the top of every page.
+ * Support: the one list behind both the Support window (opened from the button at the top of every page and from
+ * the foot of every page) and the Support page (/support/, and /es/support/). One component draws it for both.
  *
  * It lists the ways TMade Alex already offers, each on a page of his own, with
  * his own words beside them. It takes no payment, holds nothing, connects to no
@@ -28,7 +29,9 @@ export interface SupportWay {
 }
 
 export const support = {
-  /* The button at the top of every page. */
+  /* The page that shows the same list. */
+  href: "/support/",
+  /* The button at the top of every page, and the link in the foot. */
   button: "Support",
   kicker: "Support",
   title: "Back TMade Alex",
@@ -77,7 +80,7 @@ export const support = {
       "When TMade Alex adds a wallet address of his own, it appears here with a button to copy it. Until then there is nothing to send to.",
   },
 
-  /* The small print at the foot of the window. */
+  /* The small print at the foot of the list. */
   foot: "This site sells nothing, holds nothing and connects to no wallet. No link here earns the person who set it up anything. Nothing here is financial advice.",
 
   /* Words on buttons, and for screen readers. */

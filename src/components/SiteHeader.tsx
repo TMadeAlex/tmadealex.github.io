@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 
 /** The menu's words in one language, from site.ts or es/site.ts. */
 function bundle(locale: Locale): NavBundle {
-  const { site, friends, earlier } = content(locale);
+  const { site, friends, support, earlier } = content(locale);
   const contact = site.nav.find((link) => link.icon === "contact");
   return {
     name: site.name,
@@ -17,6 +17,7 @@ function bundle(locale: Locale): NavBundle {
     lost: { href: site.lost.href, door: site.lost.door, label: site.lost.doorLabel },
     friends: { href: friends.href, door: friends.door },
     contact: { href: contact?.href ?? "/contact/", label: contact?.label ?? "Contact" },
+    support: { href: support.href, label: support.button },
     explore: site.explore,
     source: site.source,
     /* The earlier versions are always one click away while their list is linked; the preview only while one is published. */
