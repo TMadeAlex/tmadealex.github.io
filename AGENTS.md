@@ -18,7 +18,7 @@ This repository is a person's own small website. It is served by GitHub Pages. T
 ## Change words only in `src/data`
 
 - Every word and every setting lives in `src/data/`: `site.ts`, `home.ts`, `schedule.ts`, `trading.ts`,
-  `photography.ts`, `gallery.ts`, `contact.ts`, `marks.ts`, `friends.ts`, `remembers.ts` and `sources.ts`. A change to what the site says is a change to those
+  `photography.ts`, `gallery.ts`, `contact.ts`, `support.ts`, `marks.ts`, `friends.ts`, `remembers.ts` and `sources.ts`. A change to what the site says is a change to those
   files and nothing else.
 - Leave the pages, the components, the styles, the workflow and the scripts alone unless you are asked to change them
   by name. If a request seems to need it, say what you would change and why, before you change it.
@@ -77,6 +77,10 @@ This repository is a person's own small website. It is served by GitHub Pages. T
   more simply and leaves out the cursor candles and the rain of numbers. Nothing flashes, in PARTY_MODE or anywhere.
 - The candles drawn on the pages (the front page, the trading desk, the cursor, the replay at the chair) are made up and say so where it
   matters. They are never presented as market data or as anyone's trades.
+- **Support is one list** (`support.ts`, Spanish in `es/support.ts`), shown twice by one component: as the window that
+  opens from the button at the top and from the foot of every page, and as the page `/support/` (`/es/support/`). Only
+  ways the owner publishes on a page of his own go on it. No helper supplies, invents or guesses an address, a handle or
+  a code.
 - No wallet connection, no custody, no checkout and no minting. The support panel shows the owner's own address and
   a button that copies it. That is all it will ever do.
 - No new package without saying which one, why, and what it loads.

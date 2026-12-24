@@ -7,7 +7,7 @@
 export type Locale = "en" | "es";
 
 /** Pages with a Spanish twin under /es/ ("/" is the front page). */
-export const ES_ROUTES = ["/", "/trading", "/photography", "/contact", "/friends", "/lost", "/earlier", "/replay"];
+export const ES_ROUTES = ["/", "/trading", "/photography", "/contact", "/friends", "/support", "/lost", "/earlier", "/replay"];
 
 /** Which language an address is in. */
 export function localeFromPath(path: string | null | undefined): Locale {

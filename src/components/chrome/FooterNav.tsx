@@ -19,6 +19,7 @@ import {
 import type { NavLink } from "@/data/site";
 import WelcomeAgain from "@/components/chrome/WelcomeAgain";
 import { openRisk } from "@/components/chrome/RiskWindow";
+import SupportLink from "@/components/support/SupportLink";
 import { localizeHref } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
@@ -42,15 +43,17 @@ interface FooterNavProps {
   lost: { href: string; door: string };
   /** The friends page: a page of thanks to the people he stands beside. */
   friends: { href: string; door: string };
+  /** Support: opens the same window as the button at the top; without JavaScript, the page. */
+  support: { href: string; label: string };
 }
 
 /**
  * The links at the very end of each page, each with its picture, the page you are on lit, as the menu at the top
- * lights it: the pages, the friends page and the never-lost page; then this site as it was (the earlier
+ * lights it: the pages, Support, the friends page and the never-lost page; then this site as it was (the earlier
  * versions), what changed (his AstroLog) and the map of his home; then GitHub twice, on purpose: the cat for his
  * home there and </> for this site's source; the risk window, and the welcome.
  */
-export default function FooterNav({ locale, homeLabel, links, github, risk, welcome, lost, friends, earlier }: FooterNavProps) {
+export default function FooterNav({ locale, homeLabel, links, github, risk, welcome, lost, friends, support, earlier }: FooterNavProps) {
   const pathname = usePathname();
   const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const pages = [{ href: "/", label: homeLabel, icon: null }, ...links].map((link) => ({
@@ -75,6 +78,9 @@ export default function FooterNav({ locale, homeLabel, links, github, risk, welc
           </li>
         );
       })}
+      <li>
+        <SupportLink href={localizeHref(locale, support.href)} label={support.label} className="footer-link" />
+      </li>
       <li>
         <Link href={friendsHref} aria-current={here === friendsHref ? "page" : undefined} className="footer-link">
           <HandHeartIcon weight="duotone" aria-hidden="true" />

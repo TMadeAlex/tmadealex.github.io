@@ -11,6 +11,7 @@
  *   gallery.ts      the pictures on the photography page (empty on main)
  *   contact.ts      the contact page: links only
  *   marks.ts        his name, three ways: the three drawings of it, and where each sits
+ *   support.ts      the ways he already offers: the Support window and the page /support/, one list
  *   friends.ts      the friends page: the people he stands beside, each on a page of their own
  *   remembers.ts    what the site keeps on a visitor's device: the list the cookie's card shows
  *   sources.ts      where every figure and quotation was read

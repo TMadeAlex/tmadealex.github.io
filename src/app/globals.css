@@ -1555,6 +1555,23 @@
     margin-top: 1.5rem;
   }
 
+  /* The same list as a page of its own (/support/): one column, a little larger to read. */
+  .support-page {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-bottom: 5rem;
+  }
+
+  .support-page .support-ways {
+    margin-top: 0;
+    gap: 1rem;
+  }
+
+  .support-page .support-text,
+  .support-page .support-foot {
+    font-size: 0.9375rem;
+  }
+
   .support-way {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

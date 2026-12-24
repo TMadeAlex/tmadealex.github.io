@@ -74,6 +74,8 @@ export interface NavBundle {
   friends: { href: string; door: string };
   /** The contact page: in the bar straight after Support. */
   contact: { href: string; label: string };
+  /** The Support page: named after the pipe when a visitor is on it. */
+  support: { href: string; label: string };
   explore: { label: string; links: ExternalLink[] };
   source: {
     menu: string;
@@ -346,7 +348,9 @@ export default function SiteNav({ bundles, support }: SiteNavProps) {
                 ? lost.door
                 : here === friends.href
                   ? friends.door
-                  : links.find((l) => l.href === here)?.label ?? ""}
+                  : here === localizeHref(locale, bundles[locale].support.href)
+                    ? bundles[locale].support.label
+                    : links.find((l) => l.href === here)?.label ?? ""}
           </span>
         </Link>
 
