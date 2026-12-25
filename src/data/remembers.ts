@@ -131,6 +131,9 @@ export const remembers = {
   /* What the card says when it is opened again after that. */
   standing: "This site has been asked not to remember. It keeps only your answer.",
   undo: "Let this site remember again",
+  /* The two round buttons at the foot of the card, while the card is longer than its window. */
+  up: "To the top of this card",
+  down: "To the foot of this card",
   undone: "This site remembers again: the look and your other choices as they stand now.",
 
   /* A browser's Global Privacy Control signal counts as the same answer. */

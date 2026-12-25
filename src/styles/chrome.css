@@ -771,11 +771,30 @@
       0 0 16px var(--dot);
   }
 
-  .scroll-top {
+  .scroll-ends {
     position: fixed;
     right: clamp(0.75rem, 3vw, 1.5rem);
     bottom: calc(var(--status-h) + env(safe-area-inset-bottom, 0px) + 0.875rem);
     z-index: 55;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .scroll-ends[hidden] {
+    display: none;
+  }
+
+  .scroll-top[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .scroll-top[aria-disabled="true"] .scroll-top-icon {
+    color: var(--ink-soft);
+    opacity: 0.6;
+  }
+
+  .scroll-top {
+    position: relative;
     display: grid;
     width: 3rem;
     height: 3rem;
