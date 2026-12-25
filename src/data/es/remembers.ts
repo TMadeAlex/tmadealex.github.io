@@ -81,6 +81,8 @@ export const remembers: Remembers = {
   asked: "Listo. Este sitio borró todo lo de arriba, y desde ahora solo guarda tu respuesta. Cada visita empieza con el aspecto que pide tu dispositivo, y la bienvenida está a un toque en la barra de abajo.",
   standing: "A este sitio se le pidió que no recuerde. Solo guarda tu respuesta.",
   undo: "Dejar que este sitio recuerde otra vez",
+  up: "Al principio de esta tarjeta",
+  down: "Al final de esta tarjeta",
   undone: "Este sitio recuerda otra vez: el aspecto y tus otras elecciones como están ahora.",
 
   signal: "Este navegador envía la señal Global Privacy Control. Este sitio la toma como la misma respuesta: borró todo lo de arriba y no guarda nada, ni siquiera la respuesta. Cada visita empieza con el aspecto que pide tu dispositivo, y la bienvenida está a un toque en la barra de abajo.",

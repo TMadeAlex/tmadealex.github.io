@@ -147,8 +147,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <SiteHeader />
           {site.ready ? (
             <ByLocale
-              en={<ScrollProgress label={site.ui.toTop} cue={{ word: site.ui.scrollCue, label: site.ui.scrollCueLabel }} />}
-              es={<ScrollProgress label={es.ui.toTop} cue={{ word: es.ui.scrollCue, label: es.ui.scrollCueLabel }} />}
+              en={<ScrollProgress label={site.ui.toTop} foot={site.ui.jumpBottom} cue={{ word: site.ui.scrollCue, label: site.ui.scrollCueLabel }} />}
+              es={<ScrollProgress label={es.ui.toTop} foot={es.ui.jumpBottom} cue={{ word: es.ui.scrollCue, label: es.ui.scrollCueLabel }} />}
             />
           ) : null}
           <main id="main" className="site-main" tabIndex={-1}>

@@ -170,6 +170,36 @@
     margin-left: auto;
   }
 
+  /* Up and down, in the bar that stays at the card's foot (my-template patterns/the-cookie, 1.2). */
+  .remembers-ends {
+    display: flex;
+    flex: none;
+    gap: 0.375rem;
+  }
+
+  .remembers-end {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--dot) 55%, transparent);
+    border-radius: 50%;
+    color: var(--dot);
+    cursor: pointer;
+  }
+
+  .remembers-end svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .remembers-end[aria-disabled="true"] {
+    border-color: var(--line-strong);
+    color: var(--ink-soft);
+    opacity: 0.6;
+    cursor: default;
+  }
+
   @media (min-width: 40rem) {
     .remembers-window .support-card {
       padding-inline: 1.75rem;

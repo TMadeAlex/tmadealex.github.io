@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { CookieIcon, HandWavingIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowUpIcon, CookieIcon, HandWavingIcon, XIcon } from "@phosphor-icons/react";
 import type { Kept, Remembers as RemembersWords } from "@/data/remembers";
 import { useLocale } from "@/i18n/client";
 import type { Locale } from "@/i18n/config";
-import { askNotToRemember, keptNow, mayRemember, rememberAgain, sendsSignal } from "@/lib/look";
+import { askNotToRemember, keptNow, mayRemember, rememberAgain, sendsSignal, wantsStill } from "@/lib/look";
 
 /** Opens the card from the cookie in the bar at the foot of every page. */
 export function openRemembers() {
@@ -55,6 +55,9 @@ export default function RemembersWindow({ words }: { words: Record<Locale, Remem
   const [found, setFound] = useState<Found>({ kept: null, may: true, signal: false });
   /* What the button just did, said once under the list. */
   const [said, setSaid] = useState<"asked" | "undone" | null>(null);
+  /* Whether the card is longer than its window, and which of its ends is in view. */
+  const [long, setLong] = useState(false);
+  const [end, setEnd] = useState<"top" | "foot" | null>("top");
 
   const names = [...t.items, t.answer, ...t.beside.items].map((item) => item.key);
   const look = () => setFound({ kept: keptNow(names), may: mayRemember(), signal: sendsSignal() });
@@ -73,8 +76,28 @@ export default function RemembersWindow({ words }: { words: Record<Locale, Remem
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
+    if (!open || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    /* The card opens at its top each time. */
+    dialog.scrollTop = 0;
+    const ends = () => {
+      const most = dialog.scrollHeight - dialog.clientHeight;
+      setLong(most >= 24);
+      setEnd(dialog.scrollTop < 4 ? "top" : dialog.scrollTop > most - 4 ? "foot" : null);
+    };
+    dialog.addEventListener("scroll", ends, { passive: true });
+    const sized = new ResizeObserver(ends);
+    sized.observe(dialog);
+    return () => {
+      dialog.removeEventListener("scroll", ends);
+      sized.disconnect();
+    };
   }, [open]);
+
+  const go = (to: "top" | "foot") => {
+    const dialog = dialogRef.current;
+    dialog?.scrollTo({ top: to === "top" ? 0 : dialog.scrollHeight, behavior: wantsStill() ? "auto" : "smooth" });
+  };
 
   const close = () => {
     dialogRef.current?.close();
@@ -179,6 +202,17 @@ export default function RemembersWindow({ words }: { words: Record<Locale, Remem
             </button>
           </>
         )}
+        {/* Up and down, while the card is longer than its window: last in the Tab order, and over no word. */}
+        {long ? (
+          <span className="remembers-ends">
+            <button type="button" className="remembers-end" onClick={() => go("top")} aria-label={t.up} title={t.up} aria-disabled={end === "top"}>
+              <ArrowUpIcon weight="bold" aria-hidden="true" />
+            </button>
+            <button type="button" className="remembers-end" onClick={() => go("foot")} aria-label={t.down} title={t.down} aria-disabled={end === "foot"}>
+              <ArrowDownIcon weight="bold" aria-hidden="true" />
+            </button>
+          </span>
+        ) : null}
       </div>
     </dialog>
   );
