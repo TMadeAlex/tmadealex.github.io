@@ -52,7 +52,7 @@ export const site: Site = {
   },
 
   gift: {
-    line: "Un miembro de la comunidad de TMade Alex creó este sitio como regalo. Alex decide qué se queda.",
+    line: "No oficial: un amigo de la comunidad de TMade Alex creó este sitio, no TMade Alex. Las páginas propias de TMade Alex son las verdaderas, y con una palabra se entrega o se retira.",
   },
 
   nav: [

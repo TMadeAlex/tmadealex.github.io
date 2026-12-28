@@ -271,7 +271,7 @@ export const site: Site = {
    * by: { name: "...", href: "https://..." }; {name} becomes a link to it.
    */
   gift: {
-    line: "A member of TMade Alex's community set this site up as a gift. Alex decides what stays.",
+    line: "Unofficial: a friend in TMade Alex's community set this site up, not TMade Alex. TMade Alex's own pages are the real ones, and one word hands it over or takes it down.",
   },
 
   /*
