@@ -211,7 +211,7 @@ export const site: Site = {
       path: "/",
       image: "/social/og-home.png",
       description:
-        "Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Set up as a gift by a member of his community.",
+        "Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Unofficial: set up as a gift by a member of his community.",
       alt: "TMade Alex, in his TRADERMADE colours: futures trader, live streamer, teacher, entertainer, host of TMade and fashion photographer, over a line of candles.",
     },
     trading: {
@@ -239,7 +239,7 @@ export const site: Site = {
 
   /* What a search result or a shared link would say. */
   description:
-    "TMade Alex: futures trader, streamer and host of TMade, and a fashion photographer in New York. Set up as a gift by a member of his community.",
+    "TMade Alex: futures trader, streamer and host of TMade, and a fashion photographer in New York. Unofficial: set up as a gift by a member of his community.",
 
   /* His colours, sampled from his TRADERMADE art. The whole site is drawn from these six values. */
   tone: {
@@ -413,7 +413,7 @@ export const site: Site = {
     back: "Back",
     done: "Let's go",
     skip: "Skip",
-    small: "Set up as a gift by a member of his community. Nothing here is financial advice. Your choices stay in this browser.",
+    small: "Unofficial: set up as a gift by a member of his community, not by TMade Alex. Nothing here is financial advice. Your choices stay in this browser.",
     again: "Welcome again",
     againShort: "Welcome",
   },
