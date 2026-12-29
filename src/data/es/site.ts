@@ -15,7 +15,7 @@ export const site: Site = {
   language: "es",
 
   description:
-    "TMade Alex: trader de futuros, streamer y anfitrión de TMade, y fotógrafo de moda en Nueva York. No oficial: creado como regalo por un miembro de su comunidad.",
+    "TMade Alex: trader de futuros, streamer y anfitrión de TMade, y fotógrafo de moda en Nueva York. No oficial: creado como regalo por un miembro de su comunidad, y todavía buscando su encaje.",
 
   share: {
     home: {
@@ -23,7 +23,7 @@ export const site: Site = {
       path: "/es/",
       image: "/social/og-home-es.png",
       description:
-        "Trader de futuros, streamer en vivo y anfitrión de TMade, y fotógrafo de moda en Nueva York. En vivo de lunes a viernes. No oficial: creado como regalo por un miembro de su comunidad.",
+        "Trader de futuros, streamer en vivo y anfitrión de TMade, y fotógrafo de moda en Nueva York. En vivo de lunes a viernes. No oficial: creado como regalo por un miembro de su comunidad, y todavía buscando su encaje.",
       alt: "TMade Alex, en sus colores de TRADERMADE: trader de futuros, streamer, educador, animador, anfitrión de TMade y fotógrafo de moda, sobre una línea de velas.",
     },
     trading: {
@@ -52,7 +52,7 @@ export const site: Site = {
   },
 
   gift: {
-    line: "No oficial: un amigo de la comunidad de TMade Alex creó este sitio, no TMade Alex. Las páginas propias de TMade Alex son las verdaderas, y con una palabra se entrega o se retira.",
+    line: "No oficial: un amigo de la comunidad de TMade Alex creó este sitio, no TMade Alex. Las páginas propias de TMade Alex son las verdaderas. Este todavía busca su encaje con lo que hace TMade Alex, y con una palabra se entrega o se retira.",
   },
 
   nav: [

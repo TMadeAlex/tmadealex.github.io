@@ -1,3 +1,7 @@
+> **Unofficial: set up by a friend in TMade Alex's community, not by TMade Alex.** It is still finding its fit with what TMade Alex is doing, and becomes TMade Alex's only if TMade Alex takes the keys.
+> TMade Alex's own pages, such as [YouTube @TMadeAlex](https://www.youtube.com/@TMadeAlex), are the real ones. One word from TMade Alex hands
+> this home over or takes it down.
+
 <!-- readme-standard: 2026-11-02 -->
 <div align="center">
 

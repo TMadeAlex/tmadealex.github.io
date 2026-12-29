@@ -211,7 +211,7 @@ export const site: Site = {
       path: "/",
       image: "/social/og-home.png",
       description:
-        "Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Unofficial: set up as a gift by a member of his community.",
+        "Futures trader, live streamer and host of TMade, and a fashion photographer in New York. Live streams Monday-Friday. Unofficial: set up as a gift by a member of his community, and still finding its fit.",
       alt: "TMade Alex, in his TRADERMADE colours: futures trader, live streamer, teacher, entertainer, host of TMade and fashion photographer, over a line of candles.",
     },
     trading: {
@@ -239,7 +239,7 @@ export const site: Site = {
 
   /* What a search result or a shared link would say. */
   description:
-    "TMade Alex: futures trader, streamer and host of TMade, and a fashion photographer in New York. Unofficial: set up as a gift by a member of his community.",
+    "TMade Alex: futures trader, streamer and host of TMade, and a fashion photographer in New York. Unofficial: set up as a gift by a member of his community, and still finding its fit.",
 
   /* His colours, sampled from his TRADERMADE art. The whole site is drawn from these six values. */
   tone: {
@@ -271,7 +271,7 @@ export const site: Site = {
    * by: { name: "...", href: "https://..." }; {name} becomes a link to it.
    */
   gift: {
-    line: "Unofficial: a friend in TMade Alex's community set this site up, not TMade Alex. TMade Alex's own pages are the real ones, and one word hands it over or takes it down.",
+    line: "Unofficial: a friend in TMade Alex's community set this site up, not TMade Alex. TMade Alex's own pages are the real ones. This one is still finding its fit, and one word hands it over or takes it down.",
   },
 
   /*
@@ -413,7 +413,7 @@ export const site: Site = {
     back: "Back",
     done: "Let's go",
     skip: "Skip",
-    small: "Unofficial: set up as a gift by a member of his community, not by TMade Alex. Nothing here is financial advice. Your choices stay in this browser.",
+    small: "Unofficial: set up as a gift by a member of his community, not by TMade Alex, and still finding its fit. Nothing here is financial advice. Your choices stay in this browser.",
     again: "Welcome again",
     againShort: "Welcome",
   },
@@ -423,7 +423,7 @@ export const site: Site = {
     title: "A place is being kept here.",
     lines: ["This site waits for TMade Alex.", "Nothing is asked of anyone, and nothing is expected."],
     gift: {
-      line: "A member of his community set this place up as a gift. TMade Alex decides what stays.",
+      line: "Unofficial: a member of his community set this place up as a gift. It becomes TMade Alex’s only if TMade Alex takes the keys. TMade Alex decides what stays.",
     },
   },
 
